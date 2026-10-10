@@ -12,9 +12,8 @@ int main(int argc, char *argv[])
     // startupPage.startTimer();
     // startupPage.exec();
 
-    // 程序的主界面
-    chengmiaoPlayer chengmiaoPlayer;
-    chengmiaoPlayer.show();
-
+    // chengmiaoPlayer实例通过getInstance获取
+    chengmiaoPlayer* chengmiaoPlayer = chengmiaoPlayer::getInstance();
+    chengmiaoPlayer->show();
     return a.exec();
 }

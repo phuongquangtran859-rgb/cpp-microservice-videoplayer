@@ -22,8 +22,10 @@ class chengmiaoPlayer : public QWidget
     Q_OBJECT
 
 public:
-    explicit chengmiaoPlayer(QWidget *parent = nullptr);
     ~chengmiaoPlayer() override;
+
+    // 获取实例
+    static chengmiaoPlayer* getInstance();
 
 private slots:
     void onSwitchPage(int pageId);
@@ -36,6 +38,9 @@ private:
     void mouseMoveEvent(QMouseEvent* event);
 
 private:
+    // 将构造函数私有化
+    chengmiaoPlayer(QWidget* parent = nullptr);
+
     // 设置界面的UI部分
     void initUI();
 
@@ -48,5 +53,7 @@ private:
 private:
     Ui::chengmiaoPlayer *ui;
     QPoint dragPos;
+    // 添加单例实例
+    static chengmiaoPlayer* instance;
 };
 #endif // CHENGMIAOPLAYER_H

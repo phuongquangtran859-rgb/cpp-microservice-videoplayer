@@ -24,9 +24,9 @@ public:
     void mouseMoveEvent(QMouseEvent* event);
 
 private slots:
-    void onVolumeBtnClicked();
-
-    void onSpeedBtnClicked();
+    void onVolumeBtnClicked(); // 音量调节
+    void onSpeedBtnClicked(); // 倍速播放
+    void onLkeImageBtnClicked(); // 点赞
 
 private:
     void moveWindows(const QPoint& point);
