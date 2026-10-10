@@ -34,6 +34,16 @@ qt_add_executable(chengmiaoPlayer
     modifymyselfdialog.h modifymyselfdialog.cpp modifymyselfdialog.ui
     newpassworddialog.h newpassworddialog.cpp newpassworddialog.ui
     uploadvideopage.h uploadvideopage.cpp uploadvideopage.ui
+    adminwidget.h adminwidget.cpp adminwidget.ui
+    checktable.h checktable.cpp checktable.ui
+    roletable.h roletable.cpp roletable.ui
+    checktableitem.h checktableitem.cpp checktableitem.ui
+    roletableitem.h roletableitem.cpp roletableitem.ui
+    edituserdialog.h edituserdialog.cpp edituserdialog.ui
+    pagebutton.h pagebutton.cpp
+    paginator.h paginator.cpp
+    login.h login.cpp login.ui
+    toast.h toast.cpp
 
 
 
