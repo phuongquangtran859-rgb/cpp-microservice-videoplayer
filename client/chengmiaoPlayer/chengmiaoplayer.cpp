@@ -18,6 +18,17 @@ chengmiaoPlayer::~chengmiaoPlayer()
     delete ui;
 }
 
+// 初始化实例指针, 并获取实例
+chengmiaoPlayer* chengmiaoPlayer::instance = nullptr;
+chengmiaoPlayer *chengmiaoPlayer::getInstance()
+{
+    if (instance == nullptr)
+    {
+        instance = new chengmiaoPlayer();
+    }
+    return instance;
+}
+
 void chengmiaoPlayer::onSwitchPage(int pageId)
 {
     ui->stackedWidget->setCurrentIndex(pageId);

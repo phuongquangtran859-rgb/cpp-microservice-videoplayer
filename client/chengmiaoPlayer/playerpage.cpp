@@ -1,5 +1,7 @@
 #include "playerpage.h"
 #include "ui_playerpage.h"
+#include "login.h"
+#include "toast.h"
 #include <QMouseEvent>
 
 PlayerPage::PlayerPage(QWidget *parent)
@@ -18,6 +20,7 @@ PlayerPage::PlayerPage(QWidget *parent)
     connect(ui->quitBtn, &QPushButton::clicked, this, &QWidget::close);
     connect(ui->volumeBtn, &QPushButton::clicked, this, &PlayerPage::onVolumeBtnClicked);
     connect(ui->speedBtn, &QPushButton::clicked, this, &PlayerPage::onSpeedBtnClicked);
+    connect(ui->likeImageBtn, &QPushButton::clicked, this, &PlayerPage::onLkeImageBtnClicked);
 }
 
 PlayerPage::~PlayerPage()
@@ -68,6 +71,13 @@ void PlayerPage::onSpeedBtnClicked()
 {
     moveWindows(mapToGlobal(QPoint(0, 0)));
     playSpeed->show();
+}
+
+void PlayerPage::onLkeImageBtnClicked()
+{
+    // 检测用户是否登录，登录时才能点赞
+    Login* login = new Login();
+    Toast::showMessage("先登录，登录完成之后才能点赞", login);
 }
 
 void PlayerPage::moveWindows(const QPoint &point)
