@@ -44,6 +44,9 @@ qt_add_executable(chengmiaoPlayer
     paginator.h paginator.cpp
     login.h login.cpp login.ui
     toast.h toast.cpp
+    mpv/mpv/render_gl.h mpv/mpv/stream_cb.h mpv/client.h mpv/mpvplayer.cpp mpv/mpvplayer.h mpv/render.h mpv/render_gl.h mpv/stream_cb.h
+    mpv/mpvplayer.h mpv/mpvplayer.cpp
+    bulletscreenitem.h bulletscreenitem.cpp
 
 
 
@@ -55,6 +58,9 @@ target_link_libraries(chengmiaoPlayer
         Qt::Core
         Qt::Widgets
 )
+
+set(MPV_DLL ${CMAKE_CURRENT_SOURCE_DIR}/mpv/dll/libmpv-2.dll) #设置mpv库⽬录
+target_link_libraries(chengmiaoPlayer PRIVATE Qt${QT_VERSION_MAJOR}::Widgets ${MPV_DLL})
 
 install(TARGETS chengmiaoPlayer
     BUNDLE  DESTINATION .
