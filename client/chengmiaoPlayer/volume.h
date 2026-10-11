@@ -15,6 +15,9 @@ public:
     explicit Volume(QWidget *parent = nullptr);
     ~Volume();
 
+signals:
+    void setVolume(int volumeRatio); // 该信号通知PlayerPage⻚⾯，完成⾳量调节设置
+
 private:
     bool eventFilter(QObject* watched, QEvent* event);
 
@@ -22,6 +25,7 @@ private:
 
 private:
     Ui::Volume *ui;
+    int volumeRatio; // 保存音量数值大小
 };
 
 #endif // VOLUME_H

@@ -1,6 +1,7 @@
 #include "videobox.h"
 #include "ui_videobox.h"
 #include "util.h"
+#include <QDir>
 
 VideoBox::VideoBox(QWidget *parent)
     : QWidget(parent)
@@ -29,7 +30,7 @@ bool VideoBox::eventFilter(QObject *watched, QEvent *event)
         if (event->type() == QEvent::MouseButtonPress)
         {
             // 显示播放窗口
-            playerPage->show();
+            onPlayClicked();
             return true;
         }
     }
@@ -41,4 +42,12 @@ void VideoBox::onPlayClicked()
 {
     // 显示播放窗口
     playerPage->show();
+
+    // mpv库测试，视频放在当前目录下videos目录中
+    QDir dir = QDir::current(); // qtcreate中拿到的是exe所在目录
+    dir.cdUp();
+    dir.cdUp();
+    QString videoPath = dir.absolutePath();
+    videoPath += "/videos/111.m3u8";
+    playerPage->startPlaying(videoPath);
 }

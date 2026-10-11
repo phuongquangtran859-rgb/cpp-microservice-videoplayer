@@ -15,6 +15,12 @@ public:
     explicit PlaySlider(QWidget *parent = nullptr);
     ~PlaySlider();
 
+    // 设置播放进度
+    void setPlayStep(double stepRatio);
+
+signals:
+    void setPlayProgress(double playRatio);
+
 private:
     // 重写基类中的鼠标按下、释放、移动事件
     void mousePressEvent(QMouseEvent* event);

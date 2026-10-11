@@ -23,6 +23,9 @@ void PlaySlider::mousePressEvent(QMouseEvent *event)
     {
         playProgress = event->pos().x();
         moveSlider();
+
+        // 设置播放进度信号
+        emit setPlayProgress((double)playProgress / ui->inLine->width());
         return;
     }
 
@@ -66,6 +69,13 @@ void PlaySlider::mouseMoveEvent(QMouseEvent *event)
 
         moveSlider();
     }
+}
+
+void PlaySlider::setPlayStep(double stepRatio)
+{
+    playProgress = stepRatio * ui->inLine->width();
+    LOG() << playProgress << " ratio: " << stepRatio;
+    moveSlider();
 }
 
 void PlaySlider::moveSlider()
