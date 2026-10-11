@@ -25,7 +25,13 @@ BarrageEdit::BarrageEdit(QWidget *parent)
     connect(sendBSBtn, &QPushButton::clicked, this, &BarrageEdit::onSendBsBtnClicked);
 }
 
+void BarrageEdit::onSendBulletScreenBtn()
+{
+    emit sendBulletScreen(this->text());
+}
+
 void BarrageEdit::onSendBsBtnClicked()
 {
     LOG() << "发送弹幕: " << text();
+    onSendBulletScreenBtn();
 }
