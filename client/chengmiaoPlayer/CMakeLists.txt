@@ -47,6 +47,9 @@ qt_add_executable(chengmiaoPlayer
     mpv/mpv/render_gl.h mpv/mpv/stream_cb.h mpv/client.h mpv/mpvplayer.cpp mpv/mpvplayer.h mpv/render.h mpv/render_gl.h mpv/stream_cb.h
     mpv/mpvplayer.h mpv/mpvplayer.cpp
     bulletscreenitem.h bulletscreenitem.cpp
+    model/datacenter.h model/datacenter.cpp
+    model/data.h
+    model/data.cpp
 
 
 
