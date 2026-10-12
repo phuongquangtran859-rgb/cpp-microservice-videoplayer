@@ -2,6 +2,7 @@
 #include "ui_uploadvideopage.h"
 #include "chengmiaoplayer.h"
 #include "util.h"
+#include "model/datacenter.h"
 #include <QFileDialog>
 
 UploadVideoPage::UploadVideoPage(QWidget *parent)
@@ -10,10 +11,17 @@ UploadVideoPage::UploadVideoPage(QWidget *parent)
 {
     ui->setupUi(this);
 
+    // 获取所有分类，并更新到界面
+    auto dataCenter = model::DataCenter::getInstance();
+    auto kindAndTag = dataCenter->getKindAndTagsClassPtr();
+    ui->kinds->addItems(kindAndTag->getAllKinds());
+    ui->kinds->setCurrentIndex(-1);
+
     connect(ui->commitBtn, &QPushButton::clicked, this, &UploadVideoPage::onCommitVideoClicked);
     connect(ui->videoTitle, &QLineEdit::textChanged, this, &UploadVideoPage::onLineEditTextChanged);
     connect(ui->plainTextEdit, &QPlainTextEdit::textChanged, this, &UploadVideoPage::onPlainEditTextChanged);
     connect(ui->changeButton, &QPushButton::clicked, this, &UploadVideoPage::onChangeButtonClicked);
+    connect(ui->kinds, &QComboBox::currentTextChanged, this, &UploadVideoPage::onUpdateTags);
 }
 
 UploadVideoPage::~UploadVideoPage()
@@ -92,5 +100,62 @@ void UploadVideoPage::onChangeButtonClicked()
     QPixmap pixmap(fileName);
     pixmap = pixmap.scaled(ui->imageLabel->size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
     ui->imageLabel->setPixmap(pixmap);
+}
+
+void UploadVideoPage::onUpdateTags(const QString &kind)
+{
+    addTagsByKind(kind);
+}
+
+void UploadVideoPage::addTagsByKind(const QString &kind)
+{
+    // 1. 清空旧标签和末尾的弹性空白，避免切换分类时留下布局项
+    QList<QPushButton*> tagBtnList = ui->tagWidget->findChildren<QPushButton*>();
+    for (auto& tagBtn : tagBtnList)
+    {
+        // removeWidget：只是将元素从布局器中移除了，并不会真正的删除按钮
+        ui->tagLayout->removeWidget(tagBtn);
+        delete tagBtn;
+    }
+
+    // 获取到空白间距并将其删除掉
+    QLayoutItem* spaceItem = ui->tagLayout->itemAt(ui->tagLayout->count() - 1);
+    ui->tagLayout->removeItem(spaceItem);
+
+    // 2. 根据kind获取标签--注意：如果key不存在直接返回
+    if (kind.isEmpty())
+    {
+        return;
+    }
+    auto kindAndTagPtr = model::DataCenter::getInstance()->getKindAndTagsClassPtr();
+    auto tags = kindAndTagPtr->getTagsByKind(kind);
+
+    // 3. 创建该标签对应的按钮
+    for (auto& tag : tags.keys())
+    {
+        QPushButton* tagBtn = new QPushButton(ui->tagWidget);
+        tagBtn->setFixedSize(98, 49);
+        tagBtn->setText(tag);
+        tagBtn->setCheckable(true); // 设置按钮的状态为选中和未选中两种状态
+        // QPushButton:checked 当按钮选中时
+        // QPushButton:unchecked 当按钮未选中时
+        tagBtn->setStyleSheet("QPushButton {"
+                              "border: 1px solid #3ECEFE;"
+                              "border-radius: 4px;"
+                              "color: #3ECEFE;"
+                              "font-family: 微软雅黑;"
+                              "font-size: 16px;"
+                              "background-color: #FFFFFF;}"
+                              "QPushButton:checked {"
+                              "background-color: #3ECEFE;"
+                              "color: #FFFFFF;}"
+                              "QPushButton:unchecked {"
+                              "background-color: #FFFFFF;"
+                              "color: #3ECEFE;}");
+        ui->tagLayout->addWidget(tagBtn);
+    }
+    // 由布局自动分配剩余空间，将标签按钮排列在左侧
+    ui->tagLayout->insertSpacing(tags.size(), ui->tagWidget->width() - (98 + 20) * tags.size());
+    ui->tagLayout->setSpacing(20);
 }
 
