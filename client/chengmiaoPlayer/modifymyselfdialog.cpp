@@ -2,6 +2,8 @@
 #include "ui_modifymyselfdialog.h"
 #include "util.h"
 #include "newpassworddialog.h"
+#include "./model/datacenter.h"
+#include "toast.h"
 
 ModifyMyselfDialog::ModifyMyselfDialog(QWidget *parent)
     : QDialog(parent)
@@ -10,6 +12,12 @@ ModifyMyselfDialog::ModifyMyselfDialog(QWidget *parent)
     ui->setupUi(this);
     setWindowFlag(Qt::FramelessWindowHint);
     ui->passwordWidget->hide();
+
+    // 加载用户邮箱 和 昵称 到界面
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    ui->phoneNumberLabel->setText(hidePhoneNumber(myselfInfo->phoneNum));
+    ui->nickNameEdit->setText(myselfInfo->nickname);
 
     connect(ui->submitBtn, &QPushButton::clicked, this, &ModifyMyselfDialog::onSubmitBtnClicked);
     connect(ui->cancelBtn, &QPushButton::clicked, this, &ModifyMyselfDialog::onCancelBtnClicked);
@@ -24,7 +32,29 @@ ModifyMyselfDialog::~ModifyMyselfDialog()
 
 void ModifyMyselfDialog::onSubmitBtnClicked()
 {
-    LOG() << "提交";
+    auto dataCenter = model::DataCenter::getInstance();
+    // 修改密码
+    if (!newPassword.isEmpty())
+    {
+        dataCenter->setPasswordAsync(newPassword);
+    }
+
+    // 修改昵称
+    // trimmed(): 去除字符串起始和末尾的空白字符
+    const QString nickname = ui->nickNameEdit->text().trimmed();
+    if (nickname.size() > 16)
+    {
+        Toast::showMessage("昵称最多16个汉字!!!");
+        return;
+    }
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (nickname != myselfInfo->nickname)
+    {
+        dataCenter->setNicknameAsync(nickname);
+    }
+
+    // 关闭对话框
+    close();
 }
 
 void ModifyMyselfDialog::onCancelBtnClicked()
@@ -59,6 +89,8 @@ void ModifyMyselfDialog::showPasswordDlg()
         return;
     }
 
+    // 保存当前密码
+    newPassword = password;
     LOG() << "新密码已经设置: " << password;
 
     // 隐藏修改密码按钮, 显示已经修改

@@ -3,7 +3,8 @@
 
 #include <QDialog>
 
-namespace Ui {
+namespace Ui
+{
 class ModifyMyselfDialog;
 }
 
@@ -20,12 +21,12 @@ private slots:
     void onCancelBtnClicked();
     void onPasswordBtnClicked();
     void onChangePasswordBtnClicked();
-
-private:
     void showPasswordDlg();
 
 private:
     Ui::ModifyMyselfDialog *ui;
+    // 新修改的密码. 通过 NewPasswordDialog 传进来的
+    QString newPassword;
 };
 
 #endif // MODIFYMYSELFDIALOG_H

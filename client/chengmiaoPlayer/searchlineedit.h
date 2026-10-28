@@ -13,6 +13,8 @@ private slots:
     void onSearchBtnClicked();
 
 signals:
+    // 发送搜索信号给首页
+    void searchVideos(const QString& searchText);
 };
 
 #endif // SEARCHLINEEDIT_H

@@ -1,4 +1,6 @@
 #include "data.h"
+#include "util.h"
+#include <QJsonArray>
 
 namespace model
 {
@@ -58,6 +60,188 @@ namespace model
     int KindAndTag::getTagId(QString kind, QString tag) const
     {
         return tagIds[kind][tag];
+    }
+
+    void VideoInfo::loadVideoInfo(const QJsonObject &videoInfoJson)
+    {
+        videoId = videoInfoJson["videoId"].toString();
+        userId = videoInfoJson["userId"].toString();
+        userAvatarId = videoInfoJson["userAvatarId"].toString();
+        nickName = videoInfoJson["nickname"].toString();
+        videoFileId = videoInfoJson["videoFileId"].toString();
+        photoFileId = videoInfoJson["photoFileId"].toString();
+        likeCount = videoInfoJson["likeCount"].toInteger();
+        playCount = videoInfoJson["playCount"].toInteger();
+        videoSize = videoInfoJson["videoSize"].toInteger();
+        videoDesc = videoInfoJson["videoDesc"].toString();
+        videoTitle = videoInfoJson["videoTitle"].toString();
+        videoDuration = videoInfoJson["videoDuration"].toInteger();
+        videoUpTime = videoInfoJson["videoUpTime"].toString();
+        // 视频状态
+        videoStatus = videoInfoJson["videoStatus"].toInt();
+        // 审核者id
+        checkerId = videoInfoJson["checkerId"].toString();
+        // 审核者昵称
+        checkerName = videoInfoJson["checkerName"].toString();
+        // 审核者头像id
+        checkerAvatar = videoInfoJson["checkerAvatar"].toString();
+    }
+
+    VideoList::VideoList()
+        : pageIndex(1) // 分页器是从第1页开始的
+        , videoTotalCount(0)
+    {
+
+    }
+
+    void VideoList::setPageIndex(int pageIndex)
+    {
+        this->pageIndex = pageIndex;
+    }
+
+    int VideoList::getPageIndex() const
+    {
+        return pageIndex;
+    }
+
+    int VideoList::getVideoCount() const
+    {
+        return videoInfos.size();
+    }
+
+    void VideoList::setVideoTotalCount(int videoTotalCount)
+    {
+        this->videoTotalCount = videoTotalCount;
+    }
+
+    int64_t VideoList::getVideoTotalCount() const
+    {
+        return videoTotalCount;
+    }
+
+    void VideoList::addVideo(const VideoInfo &videoInfo)
+    {
+        videoInfos.append(videoInfo);
+    }
+
+    const QList<VideoInfo> &VideoList::getVideoList() const
+    {
+        return videoInfos;
+    }
+
+    void VideoList::clearVideoList()
+    {
+        videoInfos.clear();
+        pageIndex = 1;
+        videoTotalCount = 0;
+    }
+
+    void VideoList::incrementPlayNum(const QString &videoId)
+    {
+        for (auto& videoInfo : videoInfos)
+        {
+            if (videoInfo.videoId == videoId)
+            {
+                videoInfo.playCount++;
+                return;
+            }
+        }
+    }
+
+    void VideoList::updateLikeNumber(const QString &videoId, int64_t likeCount)
+    {
+        for (auto& videoInfo : videoInfos)
+        {
+            if (videoInfo.videoId == videoId)
+            {
+                videoInfo.likeCount = likeCount;
+                return;
+            }
+        }
+    }
+
+    // 弹幕信息
+    void BarrageInfo::loadBarrageInfo(QJsonObject &barrageJson)
+    {
+        barrageId = barrageJson["barrageId"].toString();
+        userId =  barrageJson["userId"].toString();
+        playTime = barrageJson["barrageTime"].toInteger();
+        text = barrageJson["barrageContent"].toString();
+    }
+
+    void UserInfo::loadUserInfo(const QJsonObject &userInfoJson)
+    {
+        userId = userInfoJson["userId"].toString(); // 用户Id
+        email = userInfoJson["email"].toString();  // 邮箱
+        phoneNum = userInfoJson["phoneNum"].toString(); // 电话号码
+        nickname = userInfoJson["nickname"].toString(); // 用户昵称
+        // 角色类型：普通用户 普通管理员 超级管理员 临时用户
+        roleType.clear();
+        QJsonArray roleTypeArray = userInfoJson["roleType"].toArray();
+        for (int i = 0; i < roleTypeArray.size(); i++)
+        {
+            roleType.append(roleTypeArray[i].toInt());
+        }
+        // 身份类型：B端用户 C端用户
+        identityType.clear();
+        QJsonArray identityTypeArray = userInfoJson["identityType"].toArray();
+        for (int i = 0; i < identityTypeArray.size(); i++)
+        {
+            identityType.append(identityTypeArray[i].toInt());
+        }
+        likeCount = userInfoJson["likeCount"].toInteger(); // 点赞数
+        playCount = userInfoJson["playCount"].toInteger(); // 播放数
+        followedCount = userInfoJson["followedCount"].toInteger(); // 关注数：当前用户关注其他用户的数量
+        followerCount = userInfoJson["followerCount"].toInteger(); // 粉丝数：其他用户管理当前用户的数量
+        userStatus = userInfoJson["userStatus"].toInt(); // 用户状态：管理员页面需要用到--启用和禁止
+        isFollowing = userInfoJson["isFollowing"].toBool(); // 是否被关注：主要在其他用户信息中使用
+        userMemo = userInfoJson["userMemo"].toString(); // 用户备注信息：新增管理员时需要用到
+        userCTime = userInfoJson["userCTime"].toString(); // 用户创建的时间
+        avatarFileId = userInfoJson["avatarFileId"].toString(); // 用户头像id
+    }
+
+    bool UserInfo::isBUser() const
+    {
+        for (auto idType : identityType)
+        {
+            if (idType == BUser)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    bool UserInfo::isTempUser() const
+    {
+        for (auto role : roleType)
+        {
+            if (role == TempUser)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void UserInfo::buildTempUserInfo()
+    {
+        userId = ""; // 用户Id
+        email = ""; // 邮箱
+        nickname = "临时用户"; // 用户昵称
+        roleType.clear();
+        roleType.append(TempUser);
+        identityType.clear();
+        identityType.append(CUser);
+        likeCount = 0; // 点赞数
+        playCount = 0; // 播放数
+        followedCount = 0; // 关注数：当前用户关注其他用户的数量
+        followerCount = 0; // 粉丝数：其他用户管理当前用户的数量
+        userStatus = 0; // 用户状态：管理员页面需要用到-启用和禁止
+        isFollowing = 0; // 是否被关注：主要在其他用户信息中使用
+        userMemo = ""; // 用户备注信息：新增管理员时需要用到
+        userCTime = ""; // 用户创建的时间
+        avatarFileId = ""; // 用户头像id
     }
 
 } // end model

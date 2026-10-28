@@ -37,9 +37,7 @@
    <item>
     <widget class="QWidget" name="imageBox" native="true">
      <property name="styleSheet">
-      <string notr="true">#imageBox{
-	border-image:url(&quot;:/images/homePage/videoImage.png&quot;);
-}</string>
+      <string notr="true"/>
      </property>
      <layout class="QVBoxLayout" name="verticalLayout_2">
       <property name="spacing">
@@ -341,7 +339,7 @@
 }</string>
         </property>
         <property name="text">
-         <string>【北京旅游攻略】一条视频告诉你去了北京该怎么玩</string>
+         <string/>
         </property>
         <property name="wordWrap">
          <bool>true</bool>
@@ -400,9 +398,7 @@
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true">#userIcon{
-	border-image:url(&quot;:/images/homePage/touxiang.png&quot;);
-}</string>
+         <string notr="true"/>
         </property>
         <property name="text">
          <string/>
@@ -412,14 +408,14 @@
       <item>
        <widget class="QLabel" name="userNickName">
         <property name="text">
-         <string>用户昵称.</string>
+         <string/>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QLabel" name="loadupTime">
         <property name="text">
-         <string>9-16</string>
+         <string/>
         </property>
        </widget>
       </item>

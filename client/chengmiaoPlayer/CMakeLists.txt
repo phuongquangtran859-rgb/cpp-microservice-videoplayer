@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(chengmiaoPlayer LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
 
 INCLUDE_DIRECTORIES(
     ${PROJECT_SOURCE_DIR}
@@ -50,6 +50,10 @@ qt_add_executable(chengmiaoPlayer
     model/datacenter.h model/datacenter.cpp
     model/data.h
     model/data.cpp
+    netclient/netclient.h netclient/netclient.cpp
+    test/TestHttp.h
+    test/TestJson.h
+    confirmdialog.h confirmdialog.cpp
 
 
 
@@ -63,7 +67,7 @@ target_link_libraries(chengmiaoPlayer
 )
 
 set(MPV_DLL ${CMAKE_CURRENT_SOURCE_DIR}/mpv/dll/libmpv-2.dll) #设置mpv库⽬录
-target_link_libraries(chengmiaoPlayer PRIVATE Qt${QT_VERSION_MAJOR}::Widgets ${MPV_DLL})
+target_link_libraries(chengmiaoPlayer PRIVATE Qt${QT_VERSION_MAJOR}::Widgets ${MPV_DLL} Qt6::Network)
 
 install(TARGETS chengmiaoPlayer
     BUNDLE  DESTINATION .
