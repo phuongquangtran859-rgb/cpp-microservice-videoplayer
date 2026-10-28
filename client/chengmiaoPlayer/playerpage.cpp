@@ -1,7 +1,9 @@
 #include "playerpage.h"
 #include "ui_playerpage.h"
-#include "login.h"
+#include "util.h"
 #include "toast.h"
+#include "./model/datacenter.h"
+#include "chengmiaoplayer.h"
 #include <QMouseEvent>
 #include <QShortcut>
 #include <QShowEvent>
@@ -9,9 +11,10 @@
 #include <QMoveEvent>
 #include <QResizeEvent>
 
-PlayerPage::PlayerPage(QWidget *parent)
+PlayerPage::PlayerPage(const model::VideoInfo& videoInfo, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::PlayerPage)
+    , videoInfo(videoInfo)
 {
     ui->setupUi(this);
 
@@ -21,35 +24,63 @@ PlayerPage::PlayerPage(QWidget *parent)
     volume = new Volume(this);
     playSpeed = new PlaySpeed(this);
 
-    // 弹幕区域布局
+    mpvPlayer = new MpvPlayer(ui->screen, this);
+    login = new Login();
+
     initBarrageArea();
 
-    mpvPlayer = new MpvPlayer(ui->screen);
+    updateVideoInfoUI();
 
     // 播放按钮绑定空格快捷键
     QShortcut* shortcut = new QShortcut(ui->playBtn);
     QKeySequence keySequence(" ");
     shortcut->setKey(keySequence);
-    connect(shortcut, &QShortcut::activated, this, [=](){
+    connect(shortcut, &QShortcut::activated, this, [=]() {
         ui->playBtn->animateClick();
     });
 
     connect(ui->minBtn, &QPushButton::clicked, this, &QWidget::showMinimized);
-    connect(ui->quitBtn, &QPushButton::clicked, this, &QWidget::close);
+    connect(ui->quitBtn, &QPushButton::clicked, this, &PlayerPage::onQuitBtnClicked);
     connect(ui->volumeBtn, &QPushButton::clicked, this, &PlayerPage::onVolumeBtnClicked);
     connect(ui->speedBtn, &QPushButton::clicked, this, &PlayerPage::onSpeedBtnClicked);
-    connect(ui->likeImageBtn, &QPushButton::clicked, this, &PlayerPage::onLkeImageBtnClicked);
+    connect(ui->likeImageBtn, &QPushButton::clicked, this, &PlayerPage::onLikeImageBtnClicked);
     connect(ui->playBtn, &QPushButton::clicked, this, &PlayerPage::onplayBtnClicked);
     connect(playSpeed, &PlaySpeed::setPlaySpeed, this, &PlayerPage::onplaySpeedChanged);
     connect(volume, &Volume::setVolume, this, &PlayerPage::onsetVolume);
     connect(ui->videoSlider, &PlaySlider::setPlayProgress, this, &PlayerPage::onsetPlayProgress);
+    connect(mpvPlayer, &MpvPlayer::playPositionChanged, this, &PlayerPage::onPlayPositionChanged);
+    // 所有视频分片播放结束信号槽绑定
+    connect(mpvPlayer, &MpvPlayer::endOfPlaylist, this, &PlayerPage::onEndOfPlaylist);
     connect(ui->bulletScreenBtn, &QPushButton::clicked, this, &PlayerPage::onBulletScreenClicked); // 开启弹幕
     connect(ui->bulletScreenText, &BarrageEdit::sendBulletScreen, this, &PlayerPage::onsendBulletScreenBtnClicked); // 发送弹幕
+    connect(ui->userAvatar, &QPushButton::clicked, this, &PlayerPage::onUserAvatarBtnClicked);
+
+    likeCount = videoInfo.likeCount;
+    auto dataCenter = model::DataCenter::getInstance();
+    connect(dataCenter, &model::DataCenter::getIsLikeVideoDone, this, [=](const QString& videoId, bool isLike) {
+        if (videoId != this->videoInfo.videoId)
+        {
+            return;
+        }
+        if (isLike)
+        {
+            ui->likeImageBtn->setStyleSheet("border-image: url(:/images/PlayPage/dianzan.png)");
+        }
+        else
+        {
+            ui->likeImageBtn->setStyleSheet("border-image: url(:/images/PlayPage/quxiaodianzan.png)");
+        }
+        this->isLike = isLike;
+    });
+    dataCenter->getIsLikeVideoAsync(videoInfo.videoId);
 }
 
 PlayerPage::~PlayerPage()
 {
     delete ui;
+    delete mpvPlayer;
+    // 销毁登录窗口实例
+    delete login;
 }
 
 void PlayerPage::showEvent(QShowEvent *event)
@@ -135,11 +166,37 @@ void PlayerPage::onSpeedBtnClicked()
     playSpeed->show();
 }
 
-void PlayerPage::onLkeImageBtnClicked()
+void PlayerPage::onLikeImageBtnClicked()
 {
-    // 检测用户是否登录，登录时才能点赞
-    Login* login = new Login();
-    Toast::showMessage("先登录，登录完成之后才能点赞", login);
+    // 检测用户是否登录，登录后才能点赞
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isTempUser())
+    {
+        Toast::showMessage("请先注册登录", login);
+        return;
+    }
+
+    if (false)
+    {
+        // 检测用户是否登录，登录时才能点赞
+        Login* login = new Login();
+        Toast::showMessage("先登录，登录完成之后才能点赞", login);
+    }
+    // 更新点赞按钮的图标
+    isLike = !isLike;
+    if (isLike)
+    {
+        likeCount++;
+        ui->likeImageBtn->setStyleSheet("border-image: url(:/images/PlayPage/dianzan.png)");
+    }
+    else
+    {
+        likeCount--;
+        ui->likeImageBtn->setStyleSheet("border-image: url(:/images/PlayPage/quxiaodianzan.png)");
+    }
+    // 更新点赞数量
+    ui->likeNum->setText(intToString(likeCount));
 }
 
 void PlayerPage::onplayBtnClicked()
@@ -157,13 +214,9 @@ void PlayerPage::onplayBtnClicked()
         ui->playBtn->setStyleSheet("border-image: url(:/images/PlayPage/zanting.png)");
         mpvPlayer->pause();
     }
-    // 播放完毕，再⼀次点击播放按钮时，重新开始播放
-    if (playTime == 10 && isPlay)
+    if (!isUpdatePlayNum)
     {
-        // 播放位置修改到起始为止，用户点击播放按钮可以重新播放
-        this->playTime = 0;
-        startPlaying(videoFilePath);
-        mpvPlayer->play();
+        updatePlayNumer();
     }
 }
 
@@ -180,13 +233,11 @@ void PlayerPage::onsetVolume(int volumeRatio)
 QString PlayerPage::secondToTime(int64_t second)
 {
     QString time;
-    // 小时存在时才显示
-    if (second/60/60)
+    if (second / 60 / 60)
     {
-        time += QString::asprintf("%02lld", second/60/60);
+        time += QString::asprintf("%02lld", second / 60 / 60);
     }
-    // 拼接上分和秒
-    time += QString::asprintf("%02lld:%02lld", second/60, second%60);
+    time += QString::asprintf("%02lld:%02lld", second / 60, second % 60);
     return time;
 }
 
@@ -239,6 +290,12 @@ void PlayerPage::updateBarrageAreaGeometry()
 
 void PlayerPage::showBulletScreen()
 {
+    // 视频进入播放时再开始加载弹幕
+    if (!isPlay)
+    {
+        return;
+    }
+
     // 如果打开关闭时，则不需要添加弹幕到界面
     if (!isStartBS)
     {
@@ -246,14 +303,14 @@ void PlayerPage::showBulletScreen()
     }
 
     // 1. 获取当前playTime点的所有屏幕
-    QList<BulletScreenInfo> bulletScreenList = bulletScreenLists.value(playTime);
+    QList<model::BarrageInfo> bulletScreenList = barrages.value(mpvPlayer->getPlayTime());
     BulletScreenItem* bsItem = nullptr;
     // 2. 将弹幕显示出来
     int xTop, xMiddle, xBottom;
     xTop = xMiddle = xBottom = top->width();
     for (int i = 0; i < bulletScreenList.size(); i++)
     {
-        BulletScreenInfo& bsInfo = bulletScreenList[i];
+        model::BarrageInfo& bsInfo = bulletScreenList[i];
         if (i % 3 == 0)
         {
             // 弹幕显示在第一行
@@ -292,33 +349,90 @@ void PlayerPage::showBulletScreen()
     }
 }
 
-void PlayerPage::onPlayPositionChanged(int64_t playtime)
+void PlayerPage::updateVideoInfoUI()
 {
-    this->playTime = playtime;
-    QString curPlayTime = secondToTime(this->playTime);
-    QString totalTime = secondToTime(10);
+    // 设置视频标题
+    ui->videoTitle->setText(videoInfo.videoTitle);
+    // 设置用户昵称
+    ui->userNikeName->setText(videoInfo.nickName);
+    // 设置视频的上传时间
+    ui->loadupTime->setText(videoInfo.videoUpTime);
+    // 设置点赞数
+    // 点赞数：小于一万直接显示数字 大于等于1万，比如：12345 1.23万
+    ui->likeNum->setText(intToString(videoInfo.likeCount));
+    // 设置播放数
+    ui->playNum->setText(intToString(videoInfo.playCount));
+    // 设置视频当前播放时间和持续时长
+    QString curPlayTime = secondToTime(0);
+    QString totalTime = secondToTime(videoInfo.videoDuration);
     ui->duration->setText(curPlayTime + "/" + totalTime);
-
-    // 修改进度条
-    ui->videoSlider->setPlayStep((double)this->playTime/10);
-
-    // 当播放结束时，设置播放按钮为暂停状态
-    if (this->playTime == 10)
+    // 设置视频的描述信息
+    if (videoInfo.videoDesc.size() < 200)
     {
-        // 视频播放完毕，更新播放按钮图标
-        // 此时播放按钮应该变为暂停
-        isPlay = false;
-        ui->playBtn->setStyleSheet("border-image: url(:/images/PlayPage/zanting.png)");
+        ui->videoDesc->setText(videoInfo.videoDesc);
+    }
+    else
+    {
+        ui->videoDesc->setText(videoInfo.videoDesc.left(200) + "...");
+        // 注意：直接给QLabel设置QToolTip样式时，该样式不会生效
+        // 系统的主题会覆盖QT的tooltip样式，尤其是背景颜色，文字颜色一般是继承父控件的，所以需要强制使用Fusion样式
+        // Fusion是QT提供的一种跨平台样式，不受系统影响
+        ui->videoDesc->setStyleSheet("#videoDesc{font-size: 14px;}"
+                                     "QToolTip{background-color: #FFFFFF; color: #000000;}");
+        ui->videoDesc->setToolTip(videoInfo.videoDesc);
+    }
+}
+
+void PlayerPage::updatePlayNumer()
+{
+    // 如果视频的状态是待审核状态，则说明管理员在审核视频，审核视频时不能点赞
+    if (isUpdatePlayNum)
+    {
+        return;
     }
 
-    // 随着视频播放持续，要实时更新弹幕数据
+    // 更新界面上的播放数据
+    videoInfo.playCount++;
+    ui->playNum->setText(intToString(videoInfo.playCount));
+
+    // 给服务器发送更新视频播放数的请求
+    auto dataCenter = model::DataCenter::getInstance();
+    dataCenter->setPlayNumberAsync(videoInfo.videoId);
+
+    // 注意：更新dataCenter中视频列表中的播放次数：首页 和 我的页面
+    // 首页视频列表中对应videoId的视频播放数
+    auto videoListPtr = dataCenter->getVideoListPtr();
+    videoListPtr->incrementPlayNum(videoInfo.videoId);
+
+    isUpdatePlayNum = true;
+
+    emit incrementPlayNumber(videoInfo.videoId);
+}
+
+void PlayerPage::onPlayPositionChanged(int64_t playTime)
+{
+    QString curPlayTime = secondToTime(playTime);
+    QString totalTime = secondToTime(videoInfo.videoDuration);
+    ui->duration->setText(curPlayTime + "/" + totalTime);
+
+    ui->videoSlider->setPlayStep((double)playTime / videoInfo.videoDuration);
+
     showBulletScreen();
+}
+
+void PlayerPage::onEndOfPlaylist()
+{
+    // 当整个视频播放结束之后，将播放按钮图标 以及 播放状态设置为暂停
+    isPlay = false;
+    ui->playBtn->setStyleSheet("border-image: url(:/images/PlayPage/zanting.png);");
+    // 重新加载视频
+    startPlaying();
 }
 
 void PlayerPage::onsetPlayProgress(double playRatio)
 {
-    // 更新播放时间
-    playTime = 10 * playRatio;
+    // 根据进度条的比率计算当前播放时间
+    int64_t playTime = playRatio * videoInfo.videoDuration;
     mpvPlayer->setCurrentPlayPosition(playTime);
 }
 
@@ -341,6 +455,15 @@ void PlayerPage::onBulletScreenClicked()
 
 void PlayerPage::onsendBulletScreenBtnClicked(const QString &text)
 {
+    // 如果用户未登录，先要让用户登录，登录成功之后才能显示弹幕
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isTempUser())
+    {
+        Toast::showMessage("先登录，登录完成之后才能点赞", login);
+        return;
+    }
+
     // 如果弹幕是关闭的则无法发送弹幕
     if (!isStartBS)
     {
@@ -354,6 +477,42 @@ void PlayerPage::onsendBulletScreenBtnClicked(const QString &text)
     int duration = 10000 * width() / (double)(30 * 18 + 1450);
     bs->setBulletScreenAnimal(top->width(), duration);
     bs->startAnimal();
+
+    // 将弹幕数据发送到服务器
+    model::BarrageInfo barrageInfo;
+    barrageInfo.playTime = mpvPlayer->getPlayTime();
+    barrageInfo.text = text;
+    barrageInfo.userId = videoInfo.userId;
+    dataCenter->loadupBarrageAsync(videoInfo.videoId, barrageInfo);
+
+    // 将发送的弹幕在本地缓存一份
+}
+
+void PlayerPage::onQuitBtnClicked()
+{
+    if (likeCount != videoInfo.likeCount)
+    {
+        // 视频的点赞信息发生改变，给服务器同步
+        auto dataCenter = model::DataCenter::getInstance();
+        dataCenter->setLikeNumberAsync(videoInfo.videoId);
+
+        // 更新视频列表中的videoId视频的点赞信息：首页 和 我的页面
+        auto videoListPtr = dataCenter->getVideoListPtr();
+        videoListPtr->updateLikeNumber(videoInfo.videoId, likeCount);
+        videoInfo.likeCount = likeCount;
+
+        emit updateLikeNum(likeCount);
+    }
+
+    this->deleteLater();
+}
+
+void PlayerPage::onUserAvatarBtnClicked()
+{
+    // 关闭当前窗口
+    onQuitBtnClicked();
+    // 让chengmiaoPlayer切换页面
+    chengmiaoPlayer::getInstance()->switchToUserInfoPage(videoInfo.userId);
 }
 
 void PlayerPage::moveWindows(const QPoint &point)
@@ -366,40 +525,31 @@ void PlayerPage::moveWindows(const QPoint &point)
     playSpeed->move(newPoint);
 }
 
-void PlayerPage::startPlaying(const QString &videoFilePath)
+void PlayerPage::startPlaying()
 {
-    // 因为视频关闭之后，实际mpv对象就被mpv库销毁了
-    // 所以每次播放视频前，需要重新创建mpv对象
-    connect(mpvPlayer, &MpvPlayer::playPositionChanged,
-            this, &PlayerPage::onPlayPositionChanged);
-    mpvPlayer->startPlay(videoFilePath);
-
-    // 视频加载成功后会立马播放，初始先设置为暂停，让用户点击播放按钮去播放
-    mpvPlayer->pause();
-
-    // 保存当前播放视频路径，播放结束时点击再次播放时需要⽤到
-    this->videoFilePath = videoFilePath;
-
-    // 加载弹幕数据
     buildBulletScreenData();
+
+    // mpvPlayer = new MpvPlayer(ui->screen);
+
+    // 构造m3u8文件的url，然后交给mpv进行播放
+    auto dataCenter = model::DataCenter::getInstance();
+    QString m3u8FileUrl = dataCenter->getServerUrl();
+    m3u8FileUrl += "/HttpService/downloadVideo?fileId=";
+    m3u8FileUrl += videoInfo.videoFileId;
+    mpvPlayer->startPlay(m3u8FileUrl);
+    isUpdatePlayNum = false;
+
+    // 视频加载成功之后会立马播放，初始时先将其设置为暂停状态，当用户点击播放按钮之后再让视频播放起来
+    mpvPlayer->pause();
+}
+
+void PlayerPage::setUserAvatar(QPixmap &userAvatar)
+{
+    ui->userAvatar->setIcon(QIcon(userAvatar));
 }
 
 void PlayerPage::buildBulletScreenData()
 {
-    QList<BulletScreenInfo> bulletScreenList;
-    // 构造弹幕数据-不同时间点弹幕，1 2 3秒钟，每秒一条弹幕
-    for (int i = 0; i < 3; i++)
-    {
-        BulletScreenInfo bsItem("1000001", i + 1, "我是弹幕" + QString::number(i));
-        bulletScreenList.append(bsItem);
-        bulletScreenLists.insert(bsItem.playTime, bulletScreenList);
-        bulletScreenList.clear();
-    }
-    // 构造弹幕数据-相同时间点弹幕
-    for (int i = 0; i < 4; i++)
-    {
-        BulletScreenInfo bsItem("1000001", 5, "我是弹幕" + QString::number(4 + i));
-        bulletScreenList.append(bsItem);
-    }
-    bulletScreenLists.insert(bulletScreenList[0].playTime, bulletScreenList);
+    auto dataCenter = model::DataCenter::getInstance();
+    barrages = dataCenter->getBarrageData();
 }

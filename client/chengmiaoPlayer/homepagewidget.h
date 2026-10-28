@@ -8,6 +8,14 @@ namespace Ui {
 class HomePageWidget;
 }
 
+enum VideoListStyle
+{
+    AllStyle, // 所有视频类型
+    KindStyle, // 分类视频列表
+    TagStyle, // 标签视频列表
+    SearchStyle // 搜索视频列表
+};
+
 class HomePageWidget : public QWidget
 {
     Q_OBJECT
@@ -17,7 +25,7 @@ public:
     ~HomePageWidget();
 
 private:
-    void initKindAndTags();
+    void initKindsAndTags();
 
     QPushButton* buildSelectBtn(QWidget* parent, const QString& color, const QString& text);
 
@@ -27,22 +35,32 @@ private:
 
     void initVideos();
 
+    void connectSignalAndSlot();
+    // 清空QGrideLayout中的旧视频数据
+    void clearLayoutVideos();
+
 private slots:
     // 分类按钮点击
     void onKindBtnClicked(QPushButton* clickedKindBtn);
-
     // 标签按钮点击
     void onTagBtnClicked(QPushButton* clickedTagBtn);
-
     // 置顶按钮点击
     void onTopBtnClicked();
-
     // 刷新按钮点击
     void onRefreshBtnClicked();
+    // 更新视频列表
+    void updateVideoList();
+    // 搜索视频
+    void onSearchVideos(const QString& searchText);
+    // QScrollBar::valueChanged信号的槽函数
+    void onScrollBarValueChanged(int value);
 
 private:
     Ui::HomePageWidget *ui;
     QHash<QString, QList<QString>> tags;
+    QString curKind; // 保存当前获取哪个分类下的视频
+    QString curTag; // 保存当前获取哪个标签下的视频
+    VideoListStyle videoListStyle; // 标记最近一次获取视频列表的方式
 };
 
 #endif // HOMEPAGEWIDGET_H

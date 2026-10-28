@@ -2,6 +2,7 @@
 #define UTIL_H
 
 #include <QString>
+#include <QDateTime>
 #include <QFileInfo>
 #include <QDebug>
 #include <QFile>
@@ -92,6 +93,67 @@ static inline QIcon makeCircleIcon(const QByteArray& imageData, int radius)
     QIcon icon(output);
 
     return icon;
+}
+
+static QString intToString(int64_t value)
+{
+    if (value < 10000)
+    {
+        return QString::number(value);
+    }
+    else
+    {
+        return QString::asprintf("%.1lf万", value / 10000.0);
+    }
+}
+
+static QString intToString2(int64_t value)
+{
+    if (value < 10000)
+    {
+        return QString::number(value);
+    }
+    else
+    {
+        return QString::asprintf("%.2lfw", value / 10000.0);
+    }
+}
+
+// 隐藏手机号码中间四位
+static QString hidePhoneNumber(const QString& phoneNum)
+{
+    if (phoneNum.length() < 11)
+    {
+        return phoneNum;
+    }
+    // 150****5678
+    return phoneNum.left(3) + "****" + phoneNum.right(4);
+}
+
+static QString formatDate(const QString& dateStr)
+{
+    // 定义输入格式
+    QString inputFormat = "yyyy-MMM-dd";
+
+    // 定义输出格式
+    QString outputFormat = "M-dd";
+
+    // 使用 QDate::fromString 解析日期
+    QDate date = QDate::fromString(dateStr, inputFormat);
+
+    QString newDate;
+    if (date.isValid())
+    {
+        // 使用 toString 转换为新的格式
+        newDate = date.toString(outputFormat);
+        LOG()<<dateStr<<"-"<<newDate;
+    }
+    else
+    {
+        qDebug() << "Invalid date format";
+    }
+
+    return newDate;
 }
 
 #endif // UTIL_H

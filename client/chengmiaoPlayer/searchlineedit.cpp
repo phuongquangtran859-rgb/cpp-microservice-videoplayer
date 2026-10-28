@@ -48,5 +48,6 @@ SearchLineEdit::SearchLineEdit(QWidget *parent)
 
 void SearchLineEdit::onSearchBtnClicked()
 {
-    LOG() << "搜索按钮点击, 搜索视频";
+    // 发射信息，让BitPlayer找服务器去搜索
+    emit searchVideos(this->text());
 }

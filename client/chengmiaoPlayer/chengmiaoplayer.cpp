@@ -1,8 +1,9 @@
 #include "chengmiaoplayer.h"
 #include "ui_chengmiaoplayer.h"
+#include "util.h"
+#include "./model/datacenter.h"
 #include <QGraphicsDropShadowEffect>
 #include <QMouseEvent>
-#include "util.h"
 
 chengmiaoPlayer::chengmiaoPlayer(QWidget *parent)
     : QWidget(parent)
@@ -29,10 +30,41 @@ chengmiaoPlayer *chengmiaoPlayer::getInstance()
     return instance;
 }
 
+void chengmiaoPlayer::showSystemPageBtn(bool isShow)
+{
+    if (isShow)
+    {
+        ui->sysPageBtn->show();
+    }
+    else
+    {
+        ui->sysPageBtn->hide();
+    }
+}
+
+void chengmiaoPlayer::switchToUserInfoPage(const QString &userId)
+{
+    onSwitchPageUI(MyselfPage);
+    // 加载其他用户的个人信息
+    ui->myPage->loadOtherUser(userId);
+}
+
+void chengmiaoPlayer::onSwitchPageUI(int pageId)
+{
+    ui->stackedWidget->setCurrentIndex(pageId);
+    resetswitchBtnInfo(pageId);
+}
+
 void chengmiaoPlayer::onSwitchPage(int pageId)
 {
     ui->stackedWidget->setCurrentIndex(pageId);
     resetswitchBtnInfo(pageId);
+
+    // 如果是我的页面，加载个人用户信息
+    if (pageId == MyselfPage)
+    {
+        ui->myPage->loadMyself();
+    }
 }
 
 void chengmiaoPlayer::initUI()
@@ -58,19 +90,40 @@ void chengmiaoPlayer::initUI()
     ui->myPageBtn->setImageAndText(":/images/homePage/wode.png", "我的", MyselfPage);
     ui->sysPageBtn->setTextColor("#999999");
     ui->sysPageBtn->setImageAndText(":/images/homePage/admin.png", "系统", AdminPage);
+
+    // 默认显示首页
+    ui->stackedWidget->setCurrentIndex(HomePage);
+
+    // 登录成功之后，如果当前用户是管理员，则需要显示系统页面切换按钮
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isBUser())
+    {
+        ui->sysPageBtn->show();
+    }
+    else
+    {
+        ui->sysPageBtn->hide();
+    }
 }
 
 void chengmiaoPlayer::connectSignalAndSlot()
 {
     connect(ui->minBtn, &QPushButton::clicked, this, &QWidget::showMinimized);
-    connect(ui->quitBtn, &QPushButton::clicked, this, &QWidget::close);
+    connect(ui->quitBtn, &QPushButton::clicked, this, [=] {
+        // 将session信息保存到文件
+        auto dataCenter = model::DataCenter::getInstance();
+        dataCenter->saveDataFile();
+        close();
+    });
 
     connect(ui->homePageBtn, &PageSwitchButton::switchPage, this, &chengmiaoPlayer::onSwitchPage);
     connect(ui->myPageBtn, &PageSwitchButton::switchPage, this, &chengmiaoPlayer::onSwitchPage);
     connect(ui->sysPageBtn, &PageSwitchButton::switchPage, this, &chengmiaoPlayer::onSwitchPage);
-    connect(ui->myPage, &MyselfWidget::switchUploadVideoPage, this, [=](int pageId){
+    connect(ui->myPage, &MyselfWidget::switchUploadVideoPage, this, [=](int pageId, const QString& videoPath){
         LOG() << "由我的页面切换到上传视频页面";
         onSwitchPage(pageId);
+        ui->uploadVideoPage->setVideoTitle(videoPath);
     });
     connect(ui->uploadVideoPage, &UploadVideoPage::switchMyselfPage, this, [=](int pageId){
         onSwitchPage(pageId);

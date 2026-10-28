@@ -12,6 +12,9 @@ public:
     explicit MpvPlayer(QWidget* videoRenderWnd = nullptr, QObject *parent = nullptr);
     ~MpvPlayer();
 
+    // 处理mpv的事件
+    void handleMpvEvent(mpv_event* event);
+
     // 加载视频
     void startPlay(const QString& videoPath);
 
@@ -31,6 +34,12 @@ public:
     // 设置视频播放位置
     void setCurrentPlayPosition(int64_t seconds);
 
+    // 获取整个视频的当前播放时间
+    int64_t getPlayTime() const;
+
+    // 获取视频首帧图
+    static QString getVideoFirstFrame(const QString& videoPath);
+
 public slots:
     void onMpvEvents();
 
@@ -41,13 +50,16 @@ signals:
     // 通知界面更新当前播放时间
     void playPositionChanged(int64_t seconds);
 
-private:
-    // 处理mpv的事件
-    void handleMpvEvent(mpv_event* event);
+    // 整个视频播放结束信号
+    void endOfPlaylist();
 
+    // 总时长变化
+    void durationChanged(int64_t duration);
 
 private:
-    mpv_handle* mpv;
+    mpv_handle* mpv = nullptr;
+    // 统计视频播放的当前全局时间
+    int64_t curPlayTime = 0;
 };
 
 #endif // MPVPLAYER_H

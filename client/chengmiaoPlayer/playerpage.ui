@@ -330,7 +330,7 @@ QPushButton{
             <item>
              <widget class="QLabel" name="duration">
               <property name="text">
-               <string>28:58/39:32</string>
+               <string/>
               </property>
              </widget>
             </item>
@@ -634,14 +634,14 @@ QPushButton{
 }</string>
               </property>
               <property name="text">
-               <string>昵称名称用户名</string>
+               <string/>
               </property>
              </widget>
             </item>
             <item>
              <widget class="QLabel" name="loadupTime">
               <property name="text">
-               <string>9-16 12:28:58</string>
+               <string/>
               </property>
              </widget>
             </item>
@@ -708,7 +708,7 @@ QPushButton{
             <item>
              <widget class="QLabel" name="playNum">
               <property name="text">
-               <string>26.1万</string>
+               <string/>
               </property>
              </widget>
             </item>
@@ -776,7 +776,7 @@ QPushButton{
             <item>
              <widget class="QLabel" name="likeNum">
               <property name="text">
-               <string>1226万</string>
+               <string/>
               </property>
              </widget>
             </item>
@@ -815,7 +815,7 @@ QPushButton{
 }</string>
            </property>
            <property name="text">
-            <string>【北京旅游攻略】一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩一条视频告诉你去北京该怎么玩</string>
+            <string/>
            </property>
            <property name="wordWrap">
             <bool>true</bool>

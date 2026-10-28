@@ -26,6 +26,12 @@ public:
 
     // 获取实例
     static chengmiaoPlayer* getInstance();
+    // 是否显示系统页面按钮
+    void showSystemPageBtn(bool isShow);
+    // 切换到其他用户页面，即我的页面但显示其他用户信息
+    void switchToUserInfoPage(const QString& userId);
+    // 该方法内部只桌UI界面切换，不做数据的更新处理
+    void onSwitchPageUI(int pageId);
 
 private slots:
     void onSwitchPage(int pageId);
