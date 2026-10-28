@@ -15,12 +15,28 @@ public:
     explicit Login(QWidget *parent = nullptr);
     ~Login();
 
+    void reset();
+
 private slots:
-    void onPasswordBtnClicked(); // 选择密码登录
-    void onMessageBtnClicked(); // 选择短信登录
+    // 密码登录
+    void onPasswordBtnClicked();
+    // 短信登录
+    void onMessageBtnClicked();
+    // 获取验证码
+    void onAuthcodeBtnClicked();
+    // 登录或注册
+    void onLoginAndRegisterBtnClicked();
+    // 立即注册按钮
+    void onRegisterBtnClicked();
+    // 密码登录
+    void onLoginNowBtnClicked();
+
+signals:
+    void loginSuccess();
 
 private:
     Ui::Login *ui;
+    QString authcodeId; // 获取短信验证码成功后返回，后序操作需要用到
 };
 
 #endif // LOGIN_H

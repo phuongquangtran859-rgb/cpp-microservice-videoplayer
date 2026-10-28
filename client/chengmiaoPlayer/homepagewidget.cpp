@@ -2,8 +2,9 @@
 #include "ui_homepagewidget.h"
 #include "util.h"
 #include "videobox.h"
-#include "model/datacenter.h"
+#include "./model/datacenter.h"
 #include <QVBoxLayout>
+#include <QScrollBar>
 
 HomePageWidget::HomePageWidget(QWidget *parent)
     : QWidget(parent)
@@ -11,9 +12,11 @@ HomePageWidget::HomePageWidget(QWidget *parent)
 {
     ui->setupUi(this);
 
-    initKindAndTags();
+    initKindsAndTags();
 
     initRefreshAndTopBtn();
+
+    connectSignalAndSlot();
 
     initVideos();
 }
@@ -37,6 +40,7 @@ void HomePageWidget::resetTags(const QList<QString> &tags)
 {
     // 创建标签的说明
     QPushButton* tag = buildSelectBtn(ui->labels, "#666666", "标签");
+    tag->setObjectName("tagBtn");
     ui->labelHLayout->addWidget(tag);
 
     // 创建具体每个标签
@@ -89,28 +93,62 @@ void HomePageWidget::initRefreshAndTopBtn()
 
 void HomePageWidget::initVideos()
 {
-    for (int i = 0; i < 16; i++)
-    {
-        VideoBox* videoBox = new VideoBox();
+    // QGrideLayout中的视频以左上角对齐
+    ui->videoGLayout->setAlignment(Qt::AlignTop | Qt::AlignLeft);
 
-        // gridlayout中一行显示4个视频
-        // 0 1 2 3
-        // 4 5 6 7
-        ui->videoGLayout->addWidget(videoBox, i / 4, i % 4);
-    }
+    // 初始情况下，应该从服务器获取所有视频列表中的 第一页的视频，默认获取20个视频
+    // 默认获取的是所有视频列表
+    videoListStyle = AllStyle;
+    auto dataCenter = model::DataCenter::getInstance();
+    dataCenter->getAllVideoListAsync();
 }
 
-void HomePageWidget::initKindAndTags()
+void HomePageWidget::connectSignalAndSlot()
+{
+    auto dataCenter = model::DataCenter::getInstance();
+    // 获取所有视频列表完成信号槽绑定
+    connect(dataCenter, &model::DataCenter::getAllVideoListDone, this, &HomePageWidget::updateVideoList);
+    // 获取分类视频列表完成信号槽绑定
+    connect(dataCenter, &model::DataCenter::getAllVideoListInKindDone, this, &HomePageWidget::updateVideoList);
+    // 获取标签视频列表完成信号槽绑定
+    connect(dataCenter, &model::DataCenter::getAllVideoListInTagDone, this, &HomePageWidget::updateVideoList);
+    // 搜索信号槽绑定
+    connect(ui->search, &SearchLineEdit::searchVideos, this, &HomePageWidget::onSearchVideos);
+    // 获取搜索视频列表完成信号槽绑定
+    connect(dataCenter, &model::DataCenter::getAllVideoListSearchTextDone, this, &HomePageWidget::updateVideoList);
+    // QScrollArea中QScrollBar的垂直滚动条发生变化的信号槽绑定
+    connect(ui->videoScroll->verticalScrollBar(), &QScrollBar::valueChanged, this, &HomePageWidget::onScrollBarValueChanged);
+}
+
+void HomePageWidget::clearLayoutVideos()
+{
+    // 清空界面QGrideLayout中的所有视频
+    QLayoutItem* videoItem = nullptr;
+    while ((videoItem = ui->videoGLayout->takeAt(0)) != nullptr)
+    {
+        delete videoItem->widget();
+        delete videoItem;
+    }
+
+    // 注意：还需要清空DataCenter中保存的旧数据
+    auto dataCenter = model::DataCenter::getInstance();
+    dataCenter->getVideoListPtr()->clearVideoList();
+
+    // 视频清空之后，将滚动条恢复到最上面
+    ui->videoScroll->verticalScrollBar()->setValue(0);
+}
+
+void HomePageWidget::initKindsAndTags()
 {
     // 分类
-    // 创建分类按钮
-    QPushButton* kindBtn = buildSelectBtn(ui->classifys, "#3ECEFF", "分类");
-    ui->classifyHLayout->addWidget(kindBtn);
-
-    // 到数据中心中获取所有分类数据
     auto dataCenter = model::DataCenter::getInstance();
     auto kindAndTagPtr = dataCenter->getKindAndTagsClassPtr();
     auto kinds = kindAndTagPtr->getAllKinds();
+
+    // 创建分类按钮
+    QPushButton* kindBtn = buildSelectBtn(ui->classifys, "#3ECEFF", "分类");
+    kindBtn->setObjectName("kindBtn");
+    ui->classifyHLayout->addWidget(kindBtn);
 
     // 具体的分类按钮
     for (auto& kind : kinds)
@@ -135,6 +173,16 @@ void HomePageWidget::initKindAndTags()
 
 void HomePageWidget::onKindBtnClicked(QPushButton *clickedKindBtn)
 {
+    // 如果相同分类按钮连续点击，将不再重新获取
+    const QString kindText = clickedKindBtn->text();
+    if (curKind == kindText)
+    {
+        return;
+    }
+
+    curKind = kindText;
+    curTag = ""; // 只要点击分类之后，就需要将标签清空
+
     // 设置当前被点击分类按钮的高亮显示
     clickedKindBtn->setStyleSheet("background-color : #F1FDFF;"
                                   "color : #3ECEFF;");
@@ -162,10 +210,25 @@ void HomePageWidget::onKindBtnClicked(QPushButton *clickedKindBtn)
     auto dataCenter = model::DataCenter::getInstance();
     auto kindAndTagPtr = dataCenter->getKindAndTagsClassPtr();
     resetTags(kindAndTagPtr->getTagsByKind(clickedKindBtn->text()).keys());
+
+    // 界面上可能已经有了其他条件查询之后的视频数据
+    // 再获取分类视频数据时，先将其他条件的视频清空掉
+    clearLayoutVideos();
+
+    // 从服务器中获取该分类下的所有视频，此时和标签无关
+    videoListStyle = KindStyle;
+    dataCenter->getAllVideoListInKindAsync(kindAndTagPtr->getKindId(clickedKindBtn->text()));
 }
 
 void HomePageWidget::onTagBtnClicked(QPushButton *clickedTagBtn)
 {
+    QString tagText = clickedTagBtn->text();
+    if (curTag == tagText)
+    {
+        return;
+    }
+    curTag = tagText;
+
     // 将被点击的标签按钮设置为高亮显示
     clickedTagBtn->setStyleSheet("background-color : #F1FDFF;"
                                  "color : #3ECEFF;");
@@ -179,16 +242,144 @@ void HomePageWidget::onTagBtnClicked(QPushButton *clickedTagBtn)
             tagBtn->setStyleSheet("color : #666666;");
         }
     }
+
+    // 回去标签视频之前，需要先请求界面上旧的视频数据
+    clearLayoutVideos();
+
+    // 到服务器获取该标签下的所有视频
+    auto dataCenter = model::DataCenter::getInstance();
+    auto kindAndTagPtr = dataCenter->getKindAndTagsClassPtr();
+    // 注意: curKind可能是空字符串
+    auto kinds = kindAndTagPtr->getAllKinds();
+    if (curKind.isEmpty())
+    {
+        curKind = kinds[0];
+    }
+    videoListStyle = TagStyle;
+    dataCenter->getAllVideoListInTagAsync(kindAndTagPtr->getTagId(curKind, curTag));
 }
 
 void HomePageWidget::onTopBtnClicked()
 {
-    LOG() << "置顶按钮点击";
+    // 将垂直滚动条设置到开始即可
+    ui->videoScroll->verticalScrollBar()->setValue(0);
 }
 
 void HomePageWidget::onRefreshBtnClicked()
 {
-    LOG() << "刷新按钮点击";
+    // 获取之前先将界面上旧的视频内容清空掉
+    clearLayoutVideos();
+
+    // 重新到服务器上去获取视频
+    auto dataCenter = model::DataCenter::getInstance();
+    auto kindAndTagPtr = dataCenter->getKindAndTagsClassPtr();
+    switch (videoListStyle)
+    {
+    case AllStyle:
+        dataCenter->getAllVideoListAsync();
+        break;
+    case KindStyle:
+        dataCenter->getAllVideoListInKindAsync(kindAndTagPtr->getKindId(curKind));
+        break;
+    case TagStyle:
+        dataCenter->getAllVideoListInTagAsync(kindAndTagPtr->getTagId(curKind, curTag));
+        break;
+    case SearchStyle:
+        dataCenter->getAllVideoListSearchTextAsync(ui->search->text());
+        break;
+    default:
+        LOG()<<"暂不支持的视频列表";
+        break;
+    }
+}
+
+void HomePageWidget::updateVideoList()
+{
+    // 获取视频列表
+    auto dataCenter = model::DataCenter::getInstance();
+    auto videoList = dataCenter->getVideoListPtr()->getVideoList();
+    LOG() << "从服务器获取" << videoList.size() << "个视频";
+    int videoIndex = ui->videoGLayout->count();
+    for (int i = videoIndex; i < videoList.size(); i++)
+    {
+        // 构建视频显示框VideoBox
+        VideoBox* videoBox = new VideoBox(videoList[i], this);
+        // 限制卡片宽高，避免少量结果铺满列表，同时允许四列布局适当缩窄。
+        videoBox->setMaximumWidth(310);
+        videoBox->setFixedHeight(257);
+        ui->videoGLayout->addWidget(videoBox, i / 4, i % 4, Qt::AlignTop | Qt::AlignLeft);
+    }
+    LOG() << "添加到layout中的视频个数为: " << ui->videoGLayout->count();
+}
+
+void HomePageWidget::onSearchVideos(const QString &searchText)
+{
+    // 先清空界面上的旧视频数据
+    clearLayoutVideos();
+
+    // 清空分类和标签的标记
+    curKind = "";
+    curTag = "";
+
+    // 重置所有分类按钮状态，并选中文本为分类的按钮
+    QList<QPushButton*> kindBtns = ui->classifys->findChildren<QPushButton*>();
+    for (auto& kindBtn : kindBtns)
+    {
+        kindBtn->setStyleSheet("color: #222222;");
+    }
+    QPushButton* kind = ui->classifys->findChild<QPushButton*>("kindBtn");
+    kind->setStyleSheet("background-color: #F1FDFF;"
+                           "color: #3ECEFF;");
+
+    // 重置所有标签按钮状态，并选中文本为标签的按钮
+    QList<QPushButton*> tagBtns = ui->labels->findChildren<QPushButton*>();
+    for (auto& tagBtn : tagBtns)
+    {
+        tagBtn->setStyleSheet("color: #666666;");
+    }
+    QPushButton* tag = ui->labels->findChild<QPushButton*>("tagBtn");
+    tag->setStyleSheet("background-color: #F1FDFF;"
+                          "color: #3ECEFF;");
+
+    // 向服务器获取搜索视频列表
+    videoListStyle = SearchStyle;
+    auto dataCenter = model::DataCenter::getInstance();
+    dataCenter->getAllVideoListSearchTextAsync(searchText);
+}
+
+void HomePageWidget::onScrollBarValueChanged(int value)
+{
+    // 如果该分类下的所有视频已经全部获取了，就不用再去获取了
+    auto dataCenter = model::DataCenter::getInstance();
+    auto videoListPtr = dataCenter->getVideoListPtr();
+    if (videoListPtr->getVideoTotalCount() == videoListPtr->getVideoCount())
+    {
+        return;
+    }
+
+    // 当垂直滚动条滑动到最下面时，自动获取下一页视频
+    auto kindAndTagPtr = dataCenter->getKindAndTagsClassPtr();
+    if (value == ui->videoScroll->verticalScrollBar()->maximum())
+    {
+        switch (videoListStyle)
+        {
+        case AllStyle:
+            dataCenter->getAllVideoListAsync();
+            break;
+        case KindStyle:
+            dataCenter->getAllVideoListInKindAsync(kindAndTagPtr->getKindId(curKind));
+            break;
+        case TagStyle:
+            dataCenter->getAllVideoListInTagAsync(kindAndTagPtr->getTagId(curKind, curTag));
+            break;
+        case SearchStyle:
+            dataCenter->getAllVideoListSearchTextAsync(ui->search->text());
+            break;
+        default:
+            LOG()<<"暂不支持的视频列表";
+            break;
+        }
+    }
 }
 
 
