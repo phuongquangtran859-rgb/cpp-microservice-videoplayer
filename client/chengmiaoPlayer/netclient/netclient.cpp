@@ -692,7 +692,7 @@ namespace network
         });
     }
 
-    void NetClient::getUserVideoList(const QString &userId, int pageIndex)
+    void NetClient::getUserVideoList(const QString &userId, int pageIndex, const QString& whichPage)
     {
         // 1. 构造请求体
         QJsonObject reqBody;
@@ -712,7 +712,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/userVideoList", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -728,11 +728,27 @@ namespace network
 
             // 3) 将个人信息保存到DataCenter中
             QJsonObject resultJson = respObj["result"].toObject();
-            dataCenter->setUserVideoList(resultJson);
-
-            // 4) 发射信号，通知界面更新个人信息
-            emit dataCenter->getUserVideoListDone(userId);
-            LOG() << "getUserVideoList 请求结束, 获取用户视频列表完成! resquestId = " << respObj["requestId"].toString();
+            if (whichPage == "myPage")
+            {
+                // d. 发射信号，通知界面更新头像
+                dataCenter->setUserVideoList(resultJson);
+                emit dataCenter->getUserVideoListDone(userId, whichPage);
+                if (userId.isEmpty())
+                {
+                    LOG() << "userVideoList 当前用户视频列表成功, resquestId = " << respObj["requestId"].toString();
+                }
+                else
+                {
+                    LOG() << "userVideoList 其他用户视频列表成功, resquestId = " << respObj["requestId"].toString();
+                }
+            }
+            else if (whichPage == "checkPage")
+            {
+                // d. 发射信号，通知界面更新头像
+                dataCenter->setStatusVideoList(resultJson);
+                emit dataCenter->getUserVideoListDone(userId, whichPage);
+                LOG() << "userVideoList 指定用户视频列表成功, resquestId = " << respObj["requestId"].toString();
+            }
         });
     }
 
@@ -746,7 +762,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/removeVideo", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -776,7 +792,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/newAttention", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -806,7 +822,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/delAttention", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -836,7 +852,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/getCode", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -870,7 +886,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/vcodeLogin", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -902,7 +918,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/passwdLogin", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -932,7 +948,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/sessionLogin", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -964,7 +980,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/logout", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -997,7 +1013,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/setPassword", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -1027,7 +1043,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/setNickname", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -1080,7 +1096,7 @@ namespace network
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/newVideo", reqBody);
 
-        // 3. 异步处理 userVideoList 请求的响应
+        // 3. 异步处理请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -1097,6 +1113,339 @@ namespace network
             // 3) 发射信号，通知界面更新个人信息
             emit dataCenter->uploadVideoDescDone();
             LOG() << "newVideo 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::getStatusVideoList(model::VideoStatus videoStatus, int pageIndex)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["videoStatus"] = videoStatus;
+        reqBody["pageIndex"] = pageIndex;
+        reqBody["pageCount"] = model::VideoList::PAGE_COUNT;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/statusVideoList", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "statusVideoList 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 将个人信息保存到DataCenter中
+            QJsonObject resultJson = respObj["result"].toObject();
+            dataCenter->setStatusVideoList(resultJson);
+            emit dataCenter->getStatusVideoListDone();
+            LOG() << "statusVideoList 指定用户视频列表成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::checkVideo(const QString &videoId, bool result)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["videoId"] = videoId;
+        reqBody["checkResult"] = result;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/checkVideo", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "checkVideo 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 发射信号通知界面完成数据的更新
+            emit dataCenter->checkVideoDone();
+            LOG() << "checkVideo 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::putawayVideo(const QString &videoId)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["videoId"] = videoId;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/saleVideo", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "saleVideo 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 发射信号通知界面完成数据的更新
+            emit dataCenter->putawayVideoDone();
+            LOG() << "saleVideo 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::discardVideo(const QString &videoId)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["videoId"] = videoId;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/haltVideo", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "haltVideo 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 发射信号通知界面完成数据的更新
+            emit dataCenter->discardVideoDone();
+            LOG() << "haltVideo 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::getAdminInfoByPhone(const QString &phoneNumber)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["phoneNumber"] = phoneNumber;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/getAdminByPhone", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "getAdminByPhone 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 将个人信息保存到DataCenter中
+            QJsonObject resultJson = respObj["result"].toObject();
+            dataCenter->setAdminList(resultJson, false);
+
+            // 4) 发射信号通知界面完成数据的更新
+            emit dataCenter->getAdminInfoByPhoneDone();
+            LOG() << "getAdminByPhone 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::getAdminInfoByStatus(int pageIndex, model::AdminStatus adminStatus)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["pageIndex"] = pageIndex;
+        reqBody["pageCount"] = model::AdminList::PAGE_COUNT;
+        reqBody["userStatus"] = adminStatus;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/getAdminListByStatus", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "getAdminListByStatus 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 将个人信息保存到DataCenter中
+            QJsonObject resultJson = respObj["result"].toObject();
+            dataCenter->setAdminList(resultJson, true);
+
+            // 4) 发射信号通知界面完成数据的更新
+            emit dataCenter->getAdminInfoByStatusDone();
+            LOG() << "getAdminListByStatus 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::newAdmin(const model::AdminInfo &adminInfo)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+
+        QJsonObject userInfo;
+        userInfo["nickname"] = adminInfo.nickname;
+        userInfo["roleType"] = adminInfo.roleType;
+        userInfo["userStatus"] = adminInfo.userStatus;
+        userInfo["userMemo"] = adminInfo.userMemo;
+        userInfo["phone"] = adminInfo.phone;
+        reqBody["userInfo"] = userInfo;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/newAdministrator", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "newAdministrator 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 将个人信息保存到DataCenter中
+            QJsonObject resultJson = respObj["result"].toObject();
+            LOG() << "新增管理员的id = " << resultJson["userId"].toString();
+
+            // 4) 发射信号通知界面完成数据的更新
+            emit dataCenter->newAdminDone();
+            LOG() << "newAdministrator 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::editAdmin(const model::AdminInfo &adminInfo)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+
+        QJsonObject userInfo;
+        userInfo["userId"] = adminInfo.userId;
+        userInfo["nickname"] = adminInfo.nickname;
+        userInfo["userStatus"] = adminInfo.userStatus;
+        userInfo["userMemo"] = adminInfo.userMemo;
+        reqBody["userInfo"] = userInfo;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/setAdministrator", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "setAdministrator 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 发射信号通知界面完成数据的更新
+            emit dataCenter->editAdminDone(adminInfo.userId);
+            LOG() << "setAdministrator 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::setAdminStatus(const model::AdminInfo &adminInfo)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["userId"] = adminInfo.userId;
+        reqBody["userStatus"] = adminInfo.userStatus;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/setStatus", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "setStatus 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 发射信号通知界面完成数据的更新
+            emit dataCenter->setAdminStatusDone();
+            LOG() << "setStatus 成功, resquestId = " << respObj["requestId"].toString();
+        });
+    }
+
+    void NetClient::delAdmin(const QString &userId)
+    {
+        // 1. 构造请求体
+        QJsonObject reqBody;
+        reqBody["sessionId"] = dataCenter->getLoginSessionId();
+        reqBody["userId"] = userId;
+
+        // 2. 发送请求
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/delAdministrator", reqBody);
+
+        // 3. 异步处理请求的响应
+        connect(httpReply, &QNetworkReply::finished, this, [=]() {
+            // 1) 解析响应
+            bool ok = false;
+            QString reason;
+            QJsonObject respObj = handleHttpResponse(httpReply, ok, reason);
+
+            // 2) 判定响应是否出错
+            if (!ok)
+            {
+                LOG() << "delAdministrator 请求出错, reason = " << reason;
+                return;
+            }
+
+            // 3) 发射信号通知界面完成数据的更新
+            emit dataCenter->delAdminDone();
+            LOG() << "delAdministrator 成功, resquestId = " << respObj["requestId"].toString();
         });
     }
 

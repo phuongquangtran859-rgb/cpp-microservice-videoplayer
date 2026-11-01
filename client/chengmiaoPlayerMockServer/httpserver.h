@@ -102,6 +102,26 @@ private:
     QHttpServerResponse setNickname(const QHttpServerRequest& req);
     // 新增视频信息
     QHttpServerResponse newVideo(const QHttpServerRequest& req);
+    // 获取状态视频列表
+    QHttpServerResponse statusVideoList(const QHttpServerRequest& req);
+    // 视频审核
+    QHttpServerResponse checkVideo(const QHttpServerRequest& req);
+    // 上架视频
+    QHttpServerResponse saleVideo(const QHttpServerRequest& req);
+    // 下架视频
+    QHttpServerResponse haltVideo(const QHttpServerRequest& req);
+    // 获取管理员信息-通过手机号
+    QHttpServerResponse getAdminByPhone(const QHttpServerRequest& req);
+    // 获取管理员信息--通过状态
+    QHttpServerResponse getAdminListByStatus(const QHttpServerRequest& req);
+    // 新增管理员
+    QHttpServerResponse newAdministrator(const QHttpServerRequest& req);
+    // 编辑管理员
+    QHttpServerResponse setAdministrator(const QHttpServerRequest& req);
+    // 修改管理员状态
+    QHttpServerResponse setStatus(const QHttpServerRequest& req);
+    // 删除管理员
+    QHttpServerResponse delAdministrator(const QHttpServerRequest& req);
 
 private:
     static HttpServer* instance; // HttpServer的实例指针

@@ -2,6 +2,8 @@
 #include "ui_checktable.h"
 #include "util.h"
 #include "checktableitem.h"
+#include "./model/datacenter.h"
+#include "toast.h"
 
 CheckTable::CheckTable(QWidget *parent)
     : QWidget(parent)
@@ -16,12 +18,10 @@ CheckTable::CheckTable(QWidget *parent)
     ui->videoStatus->addItem("转码中");
 
     // 给视频用户编辑框添加限制
-    QRegularExpression regExp("^[0-9a-z]{4}-[0-9a-z]{8}-[0-9a-z]{4}$");
+    QRegularExpression regExp("^[0-9]+$");
     QValidator* validator = new QRegularExpressionValidator(regExp, this);
     // 将正则表达式校验器设置到编辑框中，用户在userIdEdit中输入的内容就会被验证是否符合正则表达式的规则
     ui->userIdEdit->setValidator(validator);
-
-    updateCheckTable();
 
     connect(ui->resetBtn, &QPushButton::clicked, this, &CheckTable::onResetBtnClicked);
     connect(ui->queryBtn, &QPushButton::clicked, this, &CheckTable::onQueryBtnClicked);
@@ -30,6 +30,15 @@ CheckTable::CheckTable(QWidget *parent)
     paginator = new Paginator(20, ui->PaginatorArea);
     paginator->move(-5, 15);
     paginator->show();
+
+    // 获取用户视频列表成功
+    auto dataCenter = model::DataCenter::getInstance();
+    connect(dataCenter, &model::DataCenter::getUserVideoListDone, this, &CheckTable::updateCheckTable);
+
+    // 获取状态视频列表成功
+    connect(dataCenter, &model::DataCenter::getStatusVideoListDone, this, [=]() {
+        updateCheckTable("", "checkPage");
+    });
 }
 
 CheckTable::~CheckTable()
@@ -37,14 +46,93 @@ CheckTable::~CheckTable()
     delete ui;
 }
 
-void CheckTable::updateCheckTable()
+void CheckTable::updateCheckTable(const QString &userId, const QString whichPage)
 {
-    // 将CheckTableItem添加到layout中
-    for (int i = 0; i < 20; i++)
+    if ("checkPage" != whichPage)
     {
-        CheckTableItem* videoItem = new CheckTableItem(this);
+        return;
+    }
+
+    // 清空界面上的旧视频内容
+    QLayoutItem* item = nullptr;
+    while ((item = ui->layout->takeAt(0)) != nullptr)
+    {
+        delete item->widget();
+        delete item;
+    }
+
+    // 将DataCenter中保存到获取到的视频列表中的视频更新到界面
+    auto dataCenter = model::DataCenter::getInstance();
+    auto statusVideoList = dataCenter->getStatusVideoList();
+    if (nullptr == statusVideoList)
+    {
+        return;
+    }
+
+    // 如果获取的是第一页的视频，需要根据该种条件下视频总数以及一个页显示的视频总数，需要重新计算分页器上总的页数
+    int totalVideoCount = statusVideoList->getVideoTotalCount();
+    int videoCountOfPage = model::VideoList::PAGE_COUNT;
+    if (page == 1)
+    {
+        // 视频总数：40   每页显示：20   页数：(40+20-1)/20 = 2
+        // 视频总数：39   每页显示：20   页数：(39+20-1)/20 = 2
+        resetPaginator((totalVideoCount + videoCountOfPage - 1) / videoCountOfPage);
+    }
+
+    auto videoList = statusVideoList->videoInfos;
+    for (int i = 0; i < videoList.size(); i++)
+    {
+        CheckTableItem* videoItem = new CheckTableItem(this, videoList[i]);
         ui->layout->addWidget(videoItem);
     }
+}
+
+void CheckTable::getVideoList(int page)
+{
+    this->page = page;
+    // 先清空DataCenter中保存的原有的旧视频，然后再保存新page中的视频
+    // 因为在视频审核页面，界面中使用都加载一页的视频，无需缓存其他页面的视频
+    auto dataCenter = model::DataCenter::getInstance();
+    auto statusVideoList = dataCenter->getStatusVideoList();
+    // statusVideoList->clearVideoList();
+    statusVideoList->videoInfos.clear();
+
+    // 如果用户id编辑框不空，优先按照用户id获取视频列表
+    // 如果用户id编辑框是空，再按照视频状态获取视频列表
+    QString userId = ui->userIdEdit->text();
+    if (!userId.isEmpty())
+    {
+        // 获取指定用户视频列表
+        if (!ui->userIdEdit->hasAcceptableInput())
+        {
+            Toast::showMessage("上传视频用户id格式不对!!!");
+            return;
+        }
+        // 获取所有状态
+        dataCenter->getUserVideoListAsync(userId, page, "checkPage");
+    }
+    else
+    {
+        // 获取状态视频列表
+        model::VideoStatus videoStatus = static_cast<model::VideoStatus>(ui->videoStatus->currentIndex());
+        dataCenter->getStatusVideoListAsync(videoStatus, page);
+    }
+}
+
+void CheckTable::resetPaginator(int pageCount)
+{
+    // 因为总页数发生变化之后，分页器上显示的页数需要重新更新，因此可以先将旧的分页器销毁掉重新创建
+    if (paginator)
+    {
+        delete paginator;
+    }
+    paginator = new Paginator(pageCount, ui->PaginatorArea);
+    paginator->move(0, 15);
+    paginator->show();
+
+    connect(paginator, &Paginator::pageChanged, this, [=](int page) {
+        getVideoList(page);
+    });
 }
 
 void CheckTable::onResetBtnClicked()
@@ -64,7 +152,18 @@ void CheckTable::onResetBtnClicked()
                                 "color: #222222;");
     ui->userIdEdit->setText("");
     ui->videoStatus->setCurrentText(0);
-    LOG() << "重置按钮点击";
+
+    // 获取视频列表
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isAdminDisable())
+    {
+        Toast::showMessage("您已经被禁用，无法进行操作!!!");
+    }
+    else
+    {
+        getVideoList(1);
+    }
 }
 
 void CheckTable::onQueryBtnClicked()
@@ -83,5 +182,16 @@ void CheckTable::onQueryBtnClicked()
                                 "font-family: 微软雅黑;"
                                 "font-size: 14px;"
                                 "color: #222222;");
-    LOG() << "查询按钮点击";
+
+    // 获取视频列表
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isAdminDisable())
+    {
+        Toast::showMessage("您已经被禁用，无法进行操作!!!");
+    }
+    else
+    {
+        getVideoList(1);
+    }
 }

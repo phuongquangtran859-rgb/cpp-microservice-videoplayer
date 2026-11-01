@@ -160,6 +160,21 @@ namespace model
         }
     }
 
+    void VideoList::updateVideoCheckInfo(const QString &videoId, VideoStatus videoStatus, const QString &nickname, const QString &checkerId, const QString &checkerAvatarId)
+    {
+        for (auto& videoInfo : videoInfos)
+        {
+            if (videoInfo.videoId == videoId)
+            {
+                videoInfo.videoStatus = videoStatus;
+                videoInfo.checkerId = checkerId;
+                videoInfo.checkerName = nickname;
+                videoInfo.checkerAvatar = checkerAvatarId;
+                return;
+            }
+        }
+    }
+
     // 弹幕信息
     void BarrageInfo::loadBarrageInfo(QJsonObject &barrageJson)
     {
@@ -242,6 +257,44 @@ namespace model
         userMemo = ""; // 用户备注信息：新增管理员时需要用到
         userCTime = ""; // 用户创建的时间
         avatarFileId = ""; // 用户头像id
+    }
+
+    bool UserInfo::isAdminDisable() const
+    {
+        return AdminStatus::disable == userStatus;
+    }
+
+    void AdminInfo::loadAdminInfo(const QJsonObject &adminJson)
+    {
+        userId = adminJson["userId"].toString();
+        nickname = adminJson["nickname"].toString();
+        roleType = static_cast<RoleType>(adminJson["roleType"].toInt());
+        phone = adminJson["phoneNumber"].toString();
+        userStatus = static_cast<AdminStatus>(adminJson["userStatus"].toInt());
+        userMemo = adminJson["userMemo"].toString();
+    }
+
+    void AdminList::addAdminInfo(const AdminInfo &adminInfo)
+    {
+        adminInfos.append(adminInfo);
+    }
+
+    void AdminList::setAdminStatus(const QString &userId, AdminStatus adminStatus)
+    {
+        for (auto& adminInfo : adminInfos)
+        {
+            if (adminInfo.userId == userId)
+            {
+                adminInfo.userStatus = adminStatus;
+                return;
+            }
+        }
+    }
+
+    void AdminList::clearAdminList()
+    {
+        adminInfos.clear();
+        totalCount = 0;
     }
 
 } // end model

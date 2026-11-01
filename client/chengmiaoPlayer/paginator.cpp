@@ -133,45 +133,44 @@ void Paginator::initSignalSlot()
     });
 }
 
-void Paginator::jumpToPage(int page)
+void Paginator::jumpToPage(int pageNo)
 {
-    if (page < 1 || page > pageCount)
+    if (pageNo < 1 || pageNo > pageCount)
     {
         return;
     }
     if (pageCount <= 7)
     {
-        // 页数不超过 7 页，直接设置选中指定按钮
-        currentPage = page;
+        // 总页数不超过7，直接将pageNo设置为激活按钮，此时不需要折叠按钮
         for (auto* pageBtn : pages)
         {
             pageBtn->setActive(false);
         }
-        pages[currentPage - 1]->setActive(true);
+        // pageNo是从1开始的，而pages的下标是从0开始的
+        pages[pageNo - 1]->setActive(true);
+        currentPage = pageNo;
     }
     else
     {
         // 页数超过 7 个
-        if (page <= 5)
+        if (pageNo <= 5)
         {
-            jumpToPageCase1(page); // 查看前5页
+            jumpToPageCase1(pageNo); // 查看前5页
         }
-        else if (page >= pageCount - 4)
+        else if (pageNo >= pageCount - 4)
         {
-            jumpToPageCase2(page); // 查看后5页
+            jumpToPageCase2(pageNo); // 查看后5页
         }
         else
         {
-            jumpToPageCase3(page); // 查看中间页
+            jumpToPageCase3(pageNo); // 查看中间页
         }
-        // 更新当前页数
-        currentPage = page;
     }
     // 发送信号
-    emit this->pageChanged(currentPage);
+    emit pageChanged(pageNo);
 }
 
-void Paginator::jumpToPageCase1(int page)
+void Paginator::jumpToPageCase1(int pageNo)
 {
     // page <= 5 的情况
     // 固定 7 个按钮，前 5 个按钮显示数字
@@ -187,7 +186,7 @@ void Paginator::jumpToPageCase1(int page)
     // 处理激活状态和折叠状态
     for (int i = 0; i < pages.size(); i++)
     {
-        if (pages[i]->getPage() == page)
+        if (pages[i]->getPage() == pageNo)
         {
             pages[i]->setActive(true);
         }
@@ -206,7 +205,7 @@ void Paginator::jumpToPageCase1(int page)
     }
 }
 
-void Paginator::jumpToPageCase2(int page)
+void Paginator::jumpToPageCase2(int pageNo)
 {
     // page >= pageCount - 4 的情况
     // 固定 7 个按钮，第 1 个显示第 1 页，第 2 个为折叠按钮
@@ -222,7 +221,7 @@ void Paginator::jumpToPageCase2(int page)
     // 处理激活状态和折叠状态
     for (int i = 0; i < pages.size(); i++)
     {
-        if (pages[i]->getPage() == page)
+        if (pages[i]->getPage() == pageNo)
         {
             pages[i]->setActive(true);
         }
@@ -241,16 +240,16 @@ void Paginator::jumpToPageCase2(int page)
     }
 }
 
-void Paginator::jumpToPageCase3(int page)
+void Paginator::jumpToPageCase3(int pageNo)
 {
     // 2 个折叠按钮
     // 用中间按钮，下标 3 表示当前页
     pages[0]->setPage(1);
-    pages[1]->setPage(page - 2);
-    pages[2]->setPage(page - 1);
-    pages[3]->setPage(page);
-    pages[4]->setPage(page + 1);
-    pages[5]->setPage(page + 2);
+    pages[1]->setPage(pageNo - 2);
+    pages[2]->setPage(pageNo - 1);
+    pages[3]->setPage(pageNo);
+    pages[4]->setPage(pageNo + 1);
+    pages[5]->setPage(pageNo + 2);
     pages[6]->setPage(pageCount);
 
     // 处理激活状态和折叠状态
