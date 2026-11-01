@@ -54,7 +54,7 @@ namespace network
         // 设置用户头像id
         void setAvatar(const QString& fileId);
         // 获取用户视频列表
-        void getUserVideoList(const QString& userId, int pageIndex);
+        void getUserVideoList(const QString& userId, int pageIndex, const QString& whichPage);
         // 删除视频
         void deleteVideo(const QString& videoId);
         // 关注
@@ -77,6 +77,26 @@ namespace network
         void setNickname(const QString& nickname);
         // 新增视频信息
         void uploadVideoDesc(const model::VideoDesc& videoDesc);
+        // 获取状态视频列表
+        void getStatusVideoList(model::VideoStatus videoStatus, int pageIndex);
+        // 视频审核
+        void checkVideo(const QString& videoId, bool result);
+        // 上架视频
+        void putawayVideo(const QString& videoId);
+        // 下架视频
+        void discardVideo(const QString& videoId);
+        // 获取管理员信息-通过电话
+        void getAdminInfoByPhone(const QString& phoneNumber);
+        // 获取管理员信息--通过状态
+        void getAdminInfoByStatus(int pageIndex, model::AdminStatus adminStatus);
+        // 新增管理员
+        void newAdmin(const model::AdminInfo& adminInfo);
+        // 编辑管理员
+        void editAdmin(const model::AdminInfo& adminInfo);
+        // 修改管理员状态
+        void setAdminStatus(const model::AdminInfo& adminInfo);
+        // 删除管理员信息
+        void delAdmin(const QString& userId);
 
     private:
         // 生成请求id

@@ -173,16 +173,17 @@ void PlayerPage::onLikeImageBtnClicked()
     auto myselfInfo = dataCenter->getMyselfInfo();
     if (myselfInfo->isTempUser())
     {
-        Toast::showMessage("请先注册登录", login);
+        Toast::showMessage("先登录，登录完成之后才能点赞", login);
         return;
     }
 
-    if (false)
+    // 如果视频的状态是待审核状态，则说明是管理员在审核视频，审核视频时不能点赞
+    if (videoInfo.videoStatus == model::VideoStatus::waitForChecking)
     {
-        // 检测用户是否登录，登录时才能点赞
-        Login* login = new Login();
-        Toast::showMessage("先登录，登录完成之后才能点赞", login);
+        Toast::showMessage("视频审核中禁止点赞!!!");
+        return;
     }
+
     // 更新点赞按钮的图标
     isLike = !isLike;
     if (isLike)
@@ -386,7 +387,7 @@ void PlayerPage::updateVideoInfoUI()
 void PlayerPage::updatePlayNumer()
 {
     // 如果视频的状态是待审核状态，则说明管理员在审核视频，审核视频时不能点赞
-    if (isUpdatePlayNum)
+    if (videoInfo.videoStatus == model::VideoStatus::waitForChecking)
     {
         return;
     }
@@ -403,6 +404,20 @@ void PlayerPage::updatePlayNumer()
     // 首页视频列表中对应videoId的视频播放数
     auto videoListPtr = dataCenter->getVideoListPtr();
     videoListPtr->incrementPlayNum(videoInfo.videoId);
+
+    // 我的视频列表
+    auto userVideoListPtr = dataCenter->getVideoListPtr();
+    if (!userVideoListPtr->videoInfos.isEmpty())
+    {
+        userVideoListPtr->incrementPlayNum(videoInfo.videoId);
+    }
+
+    // 我的视频列表
+    auto statusVideoListPtr = dataCenter->getVideoListPtr();
+    if (!statusVideoListPtr->videoInfos.isEmpty())
+    {
+        statusVideoListPtr->incrementPlayNum(videoInfo.videoId);
+    }
 
     isUpdatePlayNum = true;
 
@@ -455,6 +470,13 @@ void PlayerPage::onBulletScreenClicked()
 
 void PlayerPage::onsendBulletScreenBtnClicked(const QString &text)
 {
+    // 如果视频的状态是待审核状态，则说明是管理员在审核视频，审核视频时不能点赞
+    if (videoInfo.videoStatus == model::VideoStatus::waitForChecking)
+    {
+        Toast::showMessage("视频审核中禁止发送弹幕!!!");
+        return;
+    }
+
     // 如果用户未登录，先要让用户登录，登录成功之后才能显示弹幕
     auto dataCenter = model::DataCenter::getInstance();
     auto myselfInfo = dataCenter->getMyselfInfo();
@@ -501,9 +523,24 @@ void PlayerPage::onQuitBtnClicked()
         videoListPtr->updateLikeNumber(videoInfo.videoId, likeCount);
         videoInfo.likeCount = likeCount;
 
+        // 更新我的页面中的视频列表
+        auto userVideoListPtr = dataCenter->getVideoListPtr();
+        if (!userVideoListPtr->videoInfos.isEmpty())
+        {
+            userVideoListPtr->updateLikeNumber(videoInfo.videoId, likeCount);
+        }
+
+        // 更新状态页面中的视频列表
+        auto statusVideoListPtr = dataCenter->getVideoListPtr();
+        if (!statusVideoListPtr->videoInfos.isEmpty())
+        {
+            statusVideoListPtr->updateLikeNumber(videoInfo.videoId, likeCount);
+        }
+
         emit updateLikeNum(likeCount);
     }
 
+    // 通知videoBox更新点赞数据
     this->deleteLater();
 }
 

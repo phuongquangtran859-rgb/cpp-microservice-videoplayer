@@ -17,15 +17,19 @@ public:
     ~CheckTable();
 
 private:
-    void updateCheckTable();
+    void getVideoList(int page);
+    void resetPaginator(int pageCount);
 
 private slots:
     void onResetBtnClicked();
     void onQueryBtnClicked();
+    // 获取用户视频列表成功
+    void updateCheckTable(const QString& userId, const QString whichPage);
 
 private:
     Ui::CheckTable *ui;
     Paginator* paginator = nullptr; // 分页器指针
+    int page = 1; // 当前获取的是第几页
 };
 
 #endif // CHECKTABLE_H
