@@ -15,13 +15,13 @@ private:
     void setBtnStyle(QPushButton* btn);
     void initSignalSlot();
     // 跳转到page页
-    void jumpToPage(int page);
+    void jumpToPage(int pageNo);
     // page <= 5 的情况
-    void jumpToPageCase1(int page);
+    void jumpToPageCase1(int pageNo);
     // page >= pageCount - 4 的情况
-    void jumpToPageCase2(int page);
+    void jumpToPageCase2(int pageNo);
     // page 在 5 到 pageCount - 4 的情况
-    void jumpToPageCase3(int page);
+    void jumpToPageCase3(int pageNo);
 
 private slots:
     void prevPage();

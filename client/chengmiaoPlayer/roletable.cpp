@@ -3,6 +3,8 @@
 #include "util.h"
 #include "roletableitem.h"
 #include "edituserdialog.h"
+#include "./model/datacenter.h"
+#include "toast.h"
 
 RoleTable::RoleTable(QWidget *parent)
     : QWidget(parent)
@@ -14,6 +16,8 @@ RoleTable::RoleTable(QWidget *parent)
     paginator = new Paginator(20, ui->PaginatorArea);
     paginator->move(-5, 15);
     paginator->show();
+
+    ui->layout->setAlignment(Qt::AlignTop);
 
     initStyle();
 
@@ -30,6 +34,24 @@ RoleTable::RoleTable(QWidget *parent)
     connect(ui->resetBtn, &QPushButton::clicked, this, &RoleTable::onResetBtnClicked);
     connect(ui->queryBtn, &QPushButton::clicked, this, &RoleTable::onQueryBtnClicked);
     connect(ui->insertBtn, &QPushButton::clicked, this, &RoleTable::onInsertBtnClicked);
+
+    // 获取管理员信息-通过手机
+    auto dataCenter = model::DataCenter::getInstance();
+    connect(dataCenter, &model::DataCenter::getAdminInfoByPhoneDone, this, &RoleTable::updateRoleTable);
+
+    // 获取管理员信息--通过状态
+    connect(dataCenter, &model::DataCenter::getAdminInfoByStatusDone, this, &RoleTable::updateRoleTable);
+
+    // 新增管理员
+    connect(dataCenter, &model::DataCenter::newAdminDone, this, [=] {
+        // 新增管理员成功，重新获取下管理员列表
+        getAdminList(1);
+    });
+
+    // 删除管理员成功
+    connect(dataCenter, &model::DataCenter::delAdminDone, this, [=] {
+        getAdminList(1);
+    });
 
     updateRoleTable();
 }
@@ -61,7 +83,18 @@ void RoleTable::onResetBtnClicked()
     ui->queryBtn->setStyleSheet(styleSheet["未选中"]);
     ui->phone->setText("");
     ui->userStatus->setCurrentText(0);
-    LOG() << "重置按钮点击";
+
+    // 获取管理员列表
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isAdminDisable())
+    {
+        Toast::showMessage("您已被禁止，无法进行操作!!!");
+    }
+    else
+    {
+        getAdminList(1);
+    }
 }
 
 void RoleTable::onQueryBtnClicked()
@@ -69,23 +102,111 @@ void RoleTable::onQueryBtnClicked()
     // 让重置按钮高亮，查询按钮非高亮
     ui->queryBtn->setStyleSheet(styleSheet["选中"]);
     ui->resetBtn->setStyleSheet(styleSheet["未选中"]);
-    LOG() << "查询按钮点击";
+
+    // 获取管理员列表
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isAdminDisable())
+    {
+        Toast::showMessage("您已被禁止，无法进行操作!!!");
+    }
+    else
+    {
+        getAdminList(1);
+    }
 }
 
 void RoleTable::updateRoleTable()
 {
-    // 添加RoleTableItem到表中
-    for (int i = 0; i < 10; i++)
+    // 1. 清空界面中旧的管理员信息
+    QLayoutItem* item = nullptr;
+    while ((item = ui->layout->takeAt(0)) != nullptr)
     {
-        RoleTableItem* item = new RoleTableItem(this, i + 1);
-        ui->layout->addWidget(item);
+        delete item->widget();
+        delete item;
     }
+
+    // 2. 获取管理员列表
+    auto dataCenter = model::DataCenter::getInstance();
+    auto adminListptr = dataCenter->getAdminList();
+    if (adminListptr == nullptr)
+    {
+        return;
+    }
+
+    // 3. 重置分页器
+    auto adminList = adminListptr->adminInfos;
+    int adminCountPage = model::AdminList::PAGE_COUNT;
+    int totalCount = adminListptr->totalCount;
+    if (page == 1)
+    {
+        resetPaginator((totalCount + adminCountPage - 1) / adminCountPage);
+    }
+
+    // 4. 将管理员信息添加到界面中
+    int seqNum = (page - 1) * adminCountPage + 1;
+    for (int i = 0; i < adminList.size(); i++)
+    {
+        RoleTableItem* roleTableItem = new RoleTableItem(this, adminList[i], seqNum++);
+        ui->layout->addWidget(roleTableItem);
+    }
+}
+
+void RoleTable::getAdminList(int page)
+{
+    this->page = page;
+    auto dataCenter = model::DataCenter::getInstance();
+    // 将之前的管理员列表信息清空
+    auto adminList = dataCenter->getAdminList();
+    adminList->adminInfos.clear();
+
+    // 优先按照手机号获取管理员信息
+    QString phoneNumber = ui->phone->text();
+    if (!phoneNumber.isEmpty())
+    {
+        if (phoneNumber.length() != 11)
+        {
+            Toast::showMessage("输入手机号有误，请重新输入!!!");
+            return;
+        }
+        dataCenter->getAdminInfoByPhoneAsync(phoneNumber);
+    }
+    else
+    {
+        // 通过状态获取管理员信息
+        model::AdminStatus adminStatus = static_cast<model::AdminStatus>(ui->userStatus->currentIndex());
+        dataCenter->getAdminInfoByStatusAsync(page, adminStatus);
+    }
+}
+
+void RoleTable::resetPaginator(int pageCount)
+{
+    if (paginator)
+    {
+        delete paginator;
+    }
+
+    paginator = new Paginator(pageCount, ui->PaginatorArea);
+    paginator->move(0, 15);
+    paginator->show();
+
+    // 分页器信号
+    connect(paginator, &Paginator::pageChanged, this, [=](int page) {
+        getAdminList(page);
+    });
 }
 
 void RoleTable::onInsertBtnClicked()
 {
     // 显示新增对后台用户对话框
-    EditUserDialog* editUserDlg = new EditUserDialog(nullptr, "新增后台用户");
+    model::AdminInfo adminInfo;
+    EditUserDialog* editUserDlg = new EditUserDialog(nullptr, "新增后台用户", adminInfo);
     editUserDlg->exec();
+    if (editUserDlg->getCommitResult())
+    {
+        // 如果用户点击了提交按钮，需要向服务器发送新增管理员信息的请求
+        auto dataCenter = model::DataCenter::getInstance();
+        dataCenter->newAdminAsync(adminInfo);
+    }
     delete editUserDlg;
 }

@@ -292,6 +292,76 @@ namespace model
         return userVideoList;
     }
 
+    void DataCenter::setStatusVideoList(const QJsonObject &videoListJson)
+    {
+        getUserVideoList();
+
+        // 解析视频信息
+        QJsonArray videoListArray = videoListJson["videoList"].toArray();
+        for (int i = 0; i < videoListArray.size(); i++)
+        {
+            // 解析出单个视频的信息
+            QJsonObject videoInfoJson = videoListArray[i].toObject();
+            VideoInfo videoInfo;
+            videoInfo.loadVideoInfo(videoInfoJson);
+
+            // 视频信息添加到用户视频列表中
+            statusVideoList->videoInfos.push_back(videoInfo);
+        }
+
+        // 设置视频总个数
+        int videoTotalCount = videoListJson["totalCount"].toInt();
+        LOG() << "视频总个数: " << videoTotalCount;
+        statusVideoList->setVideoTotalCount(videoTotalCount);
+    }
+
+    VideoList *DataCenter::getStatusVideoList()
+    {
+        if (nullptr == statusVideoList)
+        {
+            statusVideoList = new VideoList();
+        }
+        return statusVideoList;
+    }
+
+    void DataCenter::setAdminList(const QJsonObject &resultJson, bool isAdminStatus)
+    {
+        getAdminList();
+        if (isAdminStatus)
+        {
+            // 通过管理员状态获取的管理员信息---一次性可以获取多个
+            int64_t totalAdminCount = resultJson["totalCount"].toInteger();
+            adminList->totalCount = totalAdminCount;
+
+            // 解析出各个管理员的信息
+            QJsonArray adminInfoArray = resultJson["userList"].toArray();
+            for (int i = 0; i < adminInfoArray.size(); i++)
+            {
+                QJsonObject adminJson = adminInfoArray[i].toObject();
+                AdminInfo adminInfo;
+                adminInfo.loadAdminInfo(adminJson);
+                adminList->addAdminInfo(adminInfo);
+            }
+        }
+        else
+        {
+            // 通过管理员邮箱获取的管理员信息-一次性只能获取1个
+            AdminInfo adminInfo;
+            adminInfo.loadAdminInfo(resultJson["userInfo"].toObject());
+            adminList->addAdminInfo(adminInfo);
+            adminList->totalCount = 1;
+        }
+    }
+
+    AdminList *DataCenter::getAdminList()
+    {
+        if (adminList == nullptr)
+        {
+            adminList = new AdminList();
+        }
+        return adminList;
+    }
+
     model::DataCenter *model::DataCenter::getInstance()
     {
         if (instance == nullptr)
@@ -425,9 +495,9 @@ namespace model
         httpClient.setAvatar(fileId);
     }
 
-    void DataCenter::getUserVideoListAsync(const QString &userId, int pageIndex)
+    void DataCenter::getUserVideoListAsync(const QString &userId, int pageIndex, const QString& whichPage)
     {
-        httpClient.getUserVideoList(userId, pageIndex);
+        httpClient.getUserVideoList(userId, pageIndex, whichPage);
     }
 
     void DataCenter::deleteVideoAsync(const QString &videoId)
@@ -483,5 +553,55 @@ namespace model
     void DataCenter::uploadVideoDescAsync(const VideoDesc &videoDesc)
     {
         httpClient.uploadVideoDesc(videoDesc);
+    }
+
+    void DataCenter::getStatusVideoListAsync(VideoStatus videoStatus, int pageIndex)
+    {
+        httpClient.getStatusVideoList(videoStatus, pageIndex);
+    }
+
+    void DataCenter::checkVideoAsync(const QString &videoId, bool result)
+    {
+        httpClient.checkVideo(videoId, result);
+    }
+
+    void DataCenter::putawayVideoAsync(const QString &videoId)
+    {
+        httpClient.putawayVideo(videoId);
+    }
+
+    void DataCenter::discardVideoAsync(const QString &videoId)
+    {
+        httpClient.discardVideo(videoId);
+    }
+
+    void DataCenter::getAdminInfoByPhoneAsync(const QString &phoneNumber)
+    {
+        httpClient.getAdminInfoByPhone(phoneNumber);
+    }
+
+    void DataCenter::getAdminInfoByStatusAsync(int pageIndex, AdminStatus adminStatus)
+    {
+        httpClient.getAdminInfoByStatus(pageIndex, adminStatus);
+    }
+
+    void DataCenter::newAdminAsync(const AdminInfo &adminInfo)
+    {
+        httpClient.newAdmin(adminInfo);
+    }
+
+    void DataCenter::editAdminAsync(const AdminInfo &adminInfo)
+    {
+        httpClient.editAdmin(adminInfo);
+    }
+
+    void DataCenter::setAdminStatusAsync(const AdminInfo &adminInfo)
+    {
+        httpClient.setAdminStatus(adminInfo);
+    }
+
+    void DataCenter::delAdminAsync(const QString &userId)
+    {
+        httpClient.delAdmin(userId);
     }
 }
