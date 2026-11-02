@@ -109,9 +109,9 @@ namespace model
         // 获取验证码成功
         void getAuthcodeAsync(const QString& email);
         // 邮箱登录
-        void loginWithMessageAsync(const QString& phoneNum, const QString& authcode, const QString& authcodeId);
+        void loginWithEmailAsync(const QString& email, const QString& authcode, const QString& authcodeId);
         // 密码登录
-        void loginWithPasswordAsync(const QString& phoneNum, const QString& password);
+        void loginWithPasswordAsync(const QString& username, const QString& password);
         // session登录
         void loginSessionAsync();
         // 退出登录
@@ -131,7 +131,7 @@ namespace model
         // 下架视频
         void discardVideoAsync(const QString& videoId);
         // 获取管理员列表-通过手机号
-        void getAdminInfoByPhoneAsync(const QString& phoneNumber);
+        void getAdminInfoByEmailAsync(const QString& email);
         // 获取管理员信息-通过状态
         void getAdminInfoByStatusAsync(int pageIndex, AdminStatus adminStatus);
         // 新增管理员
@@ -213,7 +213,7 @@ namespace model
         // 下架视频完成
         void discardVideoDone();
         // 获取管理员信息完成-通过手机号完成
-        void getAdminInfoByPhoneDone();
+        void getAdminInfoByEmailDone();
         // 获取管理员信息完成--通过状态完成
         void getAdminInfoByStatusDone();
         // 新增管理员完成

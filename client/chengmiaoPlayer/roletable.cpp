@@ -26,18 +26,18 @@ RoleTable::RoleTable(QWidget *parent)
     ui->userStatus->addItem("停用");
     ui->userStatus->setCurrentIndex(0);
 
-    // 限制编辑框只能输入手机号-1xxxxxxxxxx，x表示一个0~9的数字
-    QRegularExpression regExp("^1\\d{10}$");
+    // 限制编辑框只能输入邮箱
+    QRegularExpression regExp(R"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
     QValidator* validator = new QRegularExpressionValidator(regExp, this);
-    ui->phone->setValidator(validator);
+    ui->email->setValidator(validator);
 
     connect(ui->resetBtn, &QPushButton::clicked, this, &RoleTable::onResetBtnClicked);
     connect(ui->queryBtn, &QPushButton::clicked, this, &RoleTable::onQueryBtnClicked);
     connect(ui->insertBtn, &QPushButton::clicked, this, &RoleTable::onInsertBtnClicked);
 
-    // 获取管理员信息-通过手机
+    // 获取管理员信息-通过邮箱
     auto dataCenter = model::DataCenter::getInstance();
-    connect(dataCenter, &model::DataCenter::getAdminInfoByPhoneDone, this, &RoleTable::updateRoleTable);
+    connect(dataCenter, &model::DataCenter::getAdminInfoByEmailDone, this, &RoleTable::updateRoleTable);
 
     // 获取管理员信息--通过状态
     connect(dataCenter, &model::DataCenter::getAdminInfoByStatusDone, this, &RoleTable::updateRoleTable);
@@ -81,7 +81,7 @@ void RoleTable::onResetBtnClicked()
     // 让重置按钮高亮，查询按钮非高亮
     ui->resetBtn->setStyleSheet(styleSheet["选中"]);
     ui->queryBtn->setStyleSheet(styleSheet["未选中"]);
-    ui->phone->setText("");
+    ui->email->setText("");
     ui->userStatus->setCurrentText(0);
 
     // 获取管理员列表
@@ -160,16 +160,17 @@ void RoleTable::getAdminList(int page)
     auto adminList = dataCenter->getAdminList();
     adminList->adminInfos.clear();
 
-    // 优先按照手机号获取管理员信息
-    QString phoneNumber = ui->phone->text();
+    // 如果邮箱不空，优先按照邮箱获取管理员信息，否则按照状态获取
+    QString phoneNumber = ui->email->text();
     if (!phoneNumber.isEmpty())
     {
+        // 校验邮箱格式是否有误
         if (phoneNumber.length() != 11)
         {
             Toast::showMessage("输入手机号有误，请重新输入!!!");
             return;
         }
-        dataCenter->getAdminInfoByPhoneAsync(phoneNumber);
+        dataCenter->getAdminInfoByEmailAsync(phoneNumber);
     }
     else
     {

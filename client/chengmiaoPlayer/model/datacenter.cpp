@@ -520,14 +520,14 @@ namespace model
         httpClient.getAuthcode(email);
     }
 
-    void DataCenter::loginWithMessageAsync(const QString &phoneNum, const QString &authcode, const QString &authcodeId)
+    void DataCenter::loginWithEmailAsync(const QString &email, const QString &authcode, const QString &authcodeId)
     {
-        httpClient.loginWithMessage(phoneNum, authcode, authcodeId);
+        httpClient.loginWithEmail(email, authcode, authcodeId);
     }
 
-    void DataCenter::loginWithPasswordAsync(const QString &phoneNum, const QString &password)
+    void DataCenter::loginWithPasswordAsync(const QString &username, const QString &password)
     {
-        httpClient.loginWithPassword(phoneNum, password);
+        httpClient.loginWithPassword(username, password);
     }
 
     void DataCenter::loginSessionAsync()
@@ -575,9 +575,9 @@ namespace model
         httpClient.discardVideo(videoId);
     }
 
-    void DataCenter::getAdminInfoByPhoneAsync(const QString &phoneNumber)
+    void DataCenter::getAdminInfoByEmailAsync(const QString &email)
     {
-        httpClient.getAdminInfoByPhone(phoneNumber);
+        httpClient.getAdminInfoByEmail(email);
     }
 
     void DataCenter::getAdminInfoByStatusAsync(int pageIndex, AdminStatus adminStatus)

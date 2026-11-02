@@ -157,7 +157,6 @@ namespace model
     public:
         QString userId; // 用户Id
         QString email; // 邮箱
-        QString phoneNum; // 电话号码
         QString nickname; // 用户昵称
         QList<int> roleType; // 角色类型：普通用户 普通管理员 超级管理员 临时用户
         QList<int> identityType; // 身份类型：B端用户 C端用户
@@ -203,7 +202,7 @@ namespace model
         QString userId;
         QString nickname;
         RoleType roleType;
-        QString phone;
+        QString email;
         AdminStatus userStatus;
         QString userMemo;
 
