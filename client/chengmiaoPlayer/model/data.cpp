@@ -188,7 +188,6 @@ namespace model
     {
         userId = userInfoJson["userId"].toString(); // 用户Id
         email = userInfoJson["email"].toString();  // 邮箱
-        phoneNum = userInfoJson["phoneNum"].toString(); // 电话号码
         nickname = userInfoJson["nickname"].toString(); // 用户昵称
         // 角色类型：普通用户 普通管理员 超级管理员 临时用户
         roleType.clear();
@@ -253,7 +252,7 @@ namespace model
         followedCount = 0; // 关注数：当前用户关注其他用户的数量
         followerCount = 0; // 粉丝数：其他用户管理当前用户的数量
         userStatus = 0; // 用户状态：管理员页面需要用到-启用和禁止
-        isFollowing = 0; // 是否被关注：主要在其他用户信息中使用
+        isFollowing = false; // 是否被关注：主要在其他用户信息中使用
         userMemo = ""; // 用户备注信息：新增管理员时需要用到
         userCTime = ""; // 用户创建的时间
         avatarFileId = ""; // 用户头像id
@@ -269,7 +268,7 @@ namespace model
         userId = adminJson["userId"].toString();
         nickname = adminJson["nickname"].toString();
         roleType = static_cast<RoleType>(adminJson["roleType"].toInt());
-        phone = adminJson["phoneNumber"].toString();
+        email = adminJson["email"].toString();
         userStatus = static_cast<AdminStatus>(adminJson["userStatus"].toInt());
         userMemo = adminJson["userMemo"].toString();
     }

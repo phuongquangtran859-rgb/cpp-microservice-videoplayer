@@ -119,15 +119,11 @@ static QString intToString2(int64_t value)
     }
 }
 
-// 隐藏手机号码中间四位
-static QString hidePhoneNumber(const QString& phoneNum)
+// 2579915079@qq.com -> 257******@qq.com
+static QString hideEmail(const QString& email)
 {
-    if (phoneNum.length() < 11)
-    {
-        return phoneNum;
-    }
-    // 150****5678
-    return phoneNum.left(3) + "****" + phoneNum.right(4);
+    int pos = email.indexOf('@');
+    return email.left(3) + QString(pos - 3, '*') + email.mid(pos);
 }
 
 static QString formatDate(const QString& dateStr)

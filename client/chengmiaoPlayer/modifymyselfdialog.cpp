@@ -16,7 +16,7 @@ ModifyMyselfDialog::ModifyMyselfDialog(QWidget *parent)
     // 加载用户邮箱 和 昵称 到界面
     auto dataCenter = model::DataCenter::getInstance();
     auto myselfInfo = dataCenter->getMyselfInfo();
-    ui->phoneNumberLabel->setText(hidePhoneNumber(myselfInfo->phoneNum));
+    ui->emailNumberLabel->setText(hideEmail(myselfInfo->email));
     ui->nickNameEdit->setText(myselfInfo->nickname);
 
     connect(ui->submitBtn, &QPushButton::clicked, this, &ModifyMyselfDialog::onSubmitBtnClicked);

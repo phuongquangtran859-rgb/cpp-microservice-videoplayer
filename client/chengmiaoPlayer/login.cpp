@@ -20,11 +20,15 @@ Login::Login(QWidget *parent)
     // lineEdit限制
     ui->passwordNum->setEchoMode(QLineEdit::Password);
 
-    // 手机编辑框和账号限制
-    QRegularExpression regExp("^1\\d{10}$");
+    // 邮箱编辑框限制
+    // 2579915079@qq.com
+    // [a-zA-Z0-9._%+-]+: 匹配邮箱用户名部分，允许字母、数字、点、下划线、百分号、加号和减号
+    // @: 必须包含一个@符号
+    // [a-zA-z0-9.-]+: 匹配域名部分，允许字母、数字、点和减号
+    // \.[a-zA-Z]{2,}: 匹配顶级域名，必须以点开头，后跟至少两个字母
+    QRegularExpression regExp(R"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
     QValidator* validator = new QRegularExpressionValidator(regExp, this);
-    ui->accountNum->setValidator(validator);
-    ui->phoneNum->setValidator(validator);
+    ui->emailNum->setValidator(validator);
 
     // 创建整数验证器，输入为0~999999
     QIntValidator* intValid = new QIntValidator(0, 999999, ui->authcode);
@@ -40,14 +44,14 @@ Login::Login(QWidget *parent)
     ui->loginBg->setGraphicsEffect(shadowEffect);
 
     // 密码登录和短信登录，假设默认为密码登录
-    ui->messageWidget->show();
+    ui->emailWidget->show();
     ui->passwordWidget->hide();
 
     // 最小化和关闭按钮槽函数
     connect(ui->min, &QPushButton::clicked, this, &QWidget::showMinimized);
     connect(ui->quit, &QPushButton::clicked, this, &QWidget::close);
     connect(ui->passwordBtn, &QPushButton::clicked, this, &Login::onPasswordBtnClicked);
-    connect(ui->messageBtn, &QPushButton::clicked, this, &Login::onMessageBtnClicked);
+    connect(ui->emailBtn, &QPushButton::clicked, this, &Login::onEmailBtnClicked);
     connect(ui->authcodeBtn, &QPushButton::clicked, this, &Login::onAuthcodeBtnClicked);
     connect(ui->loginOrRegister, &QPushButton::clicked, this, &Login::onLoginAndRegisterBtnClicked);
     connect(ui->registerNow, &QPushButton::clicked, this, &Login::onRegisterBtnClicked);
@@ -92,28 +96,28 @@ void Login::reset()
 {
     ui->accountNum->setText("");
     ui->passwordNum->setText("");
-    ui->phoneNum->setText("");
+    ui->emailNum->setText("");
     ui->authcode->setText("");
 }
 
 void Login::onPasswordBtnClicked()
 {
-    ui->messageWidget->hide();
+    ui->emailWidget->hide();
     ui->passwordWidget->show();
     ui->passwordBtn->setStyleSheet("QPushButton {"
                                    "color: #3ECEFE;"
                                    "font-weight: bold;"
                                    "border: none;"
                                    "border-bottom: 6px solid #3ECEFE;}");
-    ui->messageBtn->setStyleSheet("QPushButton {"
+    ui->emailBtn->setStyleSheet("QPushButton {"
                                   "color: #222222;"
                                   "border: none;"
                                   "border-bottom: 2px solid #B5ECFF;}");
 }
 
-void Login::onMessageBtnClicked()
+void Login::onEmailBtnClicked()
 {
-    ui->messageBtn->setStyleSheet("QPushButton {"
+    ui->emailBtn->setStyleSheet("QPushButton {"
                                    "color: #3ECEFE;"
                                    "font-weight: bold;"
                                    "border: none;"
@@ -122,39 +126,59 @@ void Login::onMessageBtnClicked()
                                   "color: #222222;"
                                   "border: none;"
                                   "border-bottom: 2px solid #B5ECFF;}");
-    ui->messageWidget->show();
+    ui->emailWidget->show();
     ui->passwordWidget->hide();
 }
 
 // 获取验证码
 void Login::onAuthcodeBtnClicked()
 {
-    const QString& phoneNum = ui->phoneNum->text();
-    if (phoneNum.isEmpty())
+   QString email = ui->emailNum->text();
+    if (email.isEmpty())
     {
-        Toast::showMessage("手机号不能为空");
+        Toast::showMessage("请输入邮箱!!!");
     }
     else
     {
+        // 校验邮箱格式是否正确
+        if (!ui->emailNum->hasAcceptableInput())
+        {
+            Toast::showMessage("邮箱格式有误!!!");
+            return;
+        }
         auto dataCenter = model::DataCenter::getInstance();
-        dataCenter->getAuthcodeAsync(ui->phoneNum->text());
+        dataCenter->getAuthcodeAsync(email);
     }
 }
 
 void Login::onLoginAndRegisterBtnClicked()
 {
     // 检测邮箱 或 验证码是否输入
-    const QString& phoneNum = ui->phoneNum->text();
+    const QString& email = ui->emailNum->text();
     const QString& authcode = ui->authcode->text();
-    if (phoneNum.isEmpty() || authcode.isEmpty())
+    if (email.isEmpty() || authcode.isEmpty())
     {
-        Toast::showMessage("手机号或验证码不能为空");
+        Toast::showMessage("邮箱或验证码不能为空");
+        return;
+    }
+
+    // 校验邮箱格式是否正确
+    if (!ui->emailNum->hasAcceptableInput())
+    {
+        Toast::showMessage("邮箱格式错误!!!");
+        return;
+    }
+
+    // 校验验证码格式是否正确
+    if (!ui->authcode->hasAcceptableInput())
+    {
+        Toast::showMessage("验证码格式错误!!!");
         return;
     }
 
     // 手机号注册
     auto dataCenter = model::DataCenter::getInstance();
-    dataCenter->loginWithMessageAsync(phoneNum, authcode, authcodeId);
+    dataCenter->loginWithEmailAsync(email, authcode, authcodeId);
 }
 
 void Login::onRegisterBtnClicked()
@@ -172,7 +196,13 @@ void Login::onRegisterBtnClicked()
                                 "border: 1px solid #C3C9D9;"
                                 "}");
     // 切换到短信登录页面
-    onMessageBtnClicked();
+    onEmailBtnClicked();
+}
+
+void Login::onAuthcodeDone(const QString &authcodeId)
+{
+    this->authcodeId = authcodeId;
+    Toast::showMessage("验证码已经发送!!!");
 }
 
 void Login::onLoginNowBtnClicked()

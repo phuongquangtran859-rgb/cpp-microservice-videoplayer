@@ -26,7 +26,7 @@ RoleTableItem::RoleTableItem(QWidget *parent, const model::AdminInfo& adminInfo,
 
     auto dataCenter = model::DataCenter::getInstance();
     connect(dataCenter, &model::DataCenter::editAdminDone, this, [=](const QString& adminId) {
-        ui->phoneLabel->setText(this->adminInfo.phone);
+        ui->emailLabel->setText(this->adminInfo.email);
         ui->nameLabel->setText(this->adminInfo.nickname);
         // 状态
         if (model::enable == this->adminInfo.userStatus)
@@ -72,7 +72,7 @@ void RoleTableItem::updateUI(int seqNumber)
     }
 
     // 手机号
-    ui->phoneLabel->setText(adminInfo.phone);
+    ui->emailLabel->setText(adminInfo.email);
     // 用户昵称
     ui->nameLabel->setText(adminInfo.nickname);
     // 状态
@@ -137,29 +137,6 @@ bool RoleTableItem::logUserIsAdminSelf(const QString &text)
 
 void RoleTableItem::onEditBtnClicked()
 {
-    // 提取当前管理员信息
-    // QString userRole = ui->roleLabel->text();
-    // if (userRole == "超级管理员")
-    // {
-    //     adminInfo.roleType = model::SuperAdmin;
-    // }
-    // else if (userRole == "平台管理员")
-    // {
-    //     adminInfo.roleType = model::Admin;
-    // }
-
-    // adminInfo.phone = ui->phoneLabel->text();
-    // adminInfo.nickname = ui->nameLabel->text();
-    // if (ui->statusButton->text() == "启用")
-    // {
-    //     adminInfo.userStatus = model::disable;
-    // }
-    // else
-    // {
-    //     adminInfo.userStatus = model::enable;
-    // }
-    // adminInfo.userMemo = ui->commentLabel->text();
-
     EditUserDialog* editUserDlg = new EditUserDialog(nullptr, "编辑后台用户", adminInfo);
     editUserDlg->exec();
     // 如果用户点击了提交按钮，向服务器发送编辑用户请求

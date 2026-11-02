@@ -165,9 +165,9 @@ bool HttpServer::init()
     httpServer.route("/HttpService/haltVideo", [=](const QHttpServerRequest& req) {
         return this->haltVideo(req);
     });
-    // 获取管理员信息-通过手机号
-    httpServer.route("/HttpService/getAdminByPhone", [=](const QHttpServerRequest& req) {
-        return this->getAdminByPhone(req);
+    // 获取管理员信息-通过邮箱
+    httpServer.route("/HttpService/getAdminByEmail", [=](const QHttpServerRequest& req) {
+        return this->getAdminByEmail(req);
     });
     // 获取管理员信息--通过状态
     httpServer.route("/HttpService/getAdminListByStatus", [=](const QHttpServerRequest& req) {
@@ -920,7 +920,7 @@ QHttpServerResponse HttpServer::getUserInfo(const QHttpServerRequest &req)
     {
         // 当前用户个人信息
         userInfoJson["userId"] = "100001"; // 用户id
-        userInfoJson["phoneNum"] = "15012345678"; // 用户手机号码
+        userInfoJson["email"] = "2579915079@qq.com"; // 用户手机号码
         userInfoJson["nickname"] = "张三"; // 用户昵称
         // 角色类型：0-未知用户 1-超级管理员 2-普通管理员 3-普通用户 4-临时用户
         QJsonArray roleTypeArray;
@@ -945,7 +945,7 @@ QHttpServerResponse HttpServer::getUserInfo(const QHttpServerRequest &req)
     {
         // 其他用户个人信息
         userInfoJson["userId"] = "100002"; // 用户id
-        userInfoJson["phoneNum"] = "15012345679"; // 用户手机号码
+        userInfoJson["email"] = "2579915079@qq.com"; // 用户手机号码
         userInfoJson["nickname"] = "李四"; // 用户昵称
         // 角色类型：0-未知用户 1-超级管理员 2-普通管理员 3-普通用户 4-临时用户
         QJsonArray roleTypeArray;
@@ -1139,9 +1139,9 @@ QHttpServerResponse HttpServer::getCode(const QHttpServerRequest &req)
     const QJsonObject& jsonReq = docReq.object();
     LOG() << "[getCode]收到getCode请求, requestId = " << jsonReq["requestId"].toString();
 
-    // 要发送验证码的手机号
-    QString phoneNum = jsonReq["phoneNumber"].toString();
-    LOG() << "给手机号: " << phoneNum << "发送验证码 123456";
+    // 要发送验证码的邮箱
+    QString email = jsonReq["email"].toString();
+    LOG() << "给邮箱: " << email << "发送验证码 123456";
 
     // 2. 构造响应体
     QJsonObject jsonResp;
@@ -1169,18 +1169,18 @@ QHttpServerResponse HttpServer::vcodeLogin(const QHttpServerRequest &req)
     const QJsonObject& jsonReq = docReq.object();
     LOG() << "[vcodeLogin]收到vcodeLogin请求, requestId = " << jsonReq["requestId"].toString();
 
-    // 要发送验证码的手机号
-    QString phoneNum = jsonReq["phoneNumber"].toString();
+    // 要发送验证码的邮箱
+    QString email = jsonReq["email"].toString();
     QString authcode = jsonReq["verifyCode"].toString();
     QString authcodeId = jsonReq["codeId"].toString();
-    LOG() << "登录手机号: " << phoneNum << " 验证码: " << authcode << " 验证码id: " << authcodeId;
+    LOG() << "登录邮箱: " << email << " 验证码: " << authcode << " 验证码id: " << authcodeId;
 
     int errorCode = 0;
     QString errorMsg;
-    if (phoneNum != "15012345678")
+    if (email != "2579915079@qq.com")
     {
         errorCode = 600;
-        errorMsg = "手机号输入有误";
+        errorMsg = "邮箱输入有误";
     }
     if (authcode != "123456")
     {
@@ -1220,16 +1220,16 @@ QHttpServerResponse HttpServer::passwdLogin(const QHttpServerRequest &req)
     LOG() << "[passwdLogin]收到passwdLogin请求, requestId = " << jsonReq["requestId"].toString();
 
     // 要发送验证码的手机号
-    QString phoneNum = jsonReq["phoneNumber"].toString();
+    QString username = jsonReq["username"].toString();
     QString password = jsonReq["password"].toString();
-    LOG() << "登录手机号: " << phoneNum << "密码: " << password;
+    LOG() << "登录用户名或邮箱: " << username << "密码: " << password;
 
     int errorCode = 0;
     QString errorMsg;
-    if (phoneNum != "15012345678")
+    if (username != "2579915079@qq.com")
     {
         errorCode = 603;
-        errorMsg = "手机号输入有误";
+        errorMsg = "用户名输入有误";
     }
     if (password != "hello12345")
     {
@@ -1555,15 +1555,15 @@ QHttpServerResponse HttpServer::haltVideo(const QHttpServerRequest &req)
     return httpResp;
 }
 
-QHttpServerResponse HttpServer::getAdminByPhone(const QHttpServerRequest &req)
+QHttpServerResponse HttpServer::getAdminByEmail(const QHttpServerRequest &req)
 {
     // 1. 获取到请求中的数据
     QJsonDocument docReq = QJsonDocument::fromJson(req.body());
     const QJsonObject& jsonReq = docReq.object();
-    LOG() << "[getAdminByPhone]收到getAdminByPhone请求, requestId = " << jsonReq["requestId"].toString();
+    LOG() << "[getAdminByEmail]收到getAdminByEmail请求, requestId = " << jsonReq["requestId"].toString();
 
-    QString phoneNumber = jsonReq["phoneNumber"].toString();
-    LOG() << "管理员手机号: " << phoneNumber;
+    QString email = jsonReq["email"].toString();
+    LOG() << "管理员邮箱: " << email;
 
     // 2. 构造响应体
     QJsonObject jsonResp;
@@ -1576,7 +1576,7 @@ QHttpServerResponse HttpServer::getAdminByPhone(const QHttpServerRequest &req)
     userInfo["userId"] = QString::number(1234);
     userInfo["nickname"] = "王五";
     userInfo["roleType"] = 2;
-    userInfo["phoneNumber"] = phoneNumber;
+    userInfo["phoneNumber"] = email;
     userInfo["userStatus"] = rand() % 2 + 1; // 状态：1表示启用 2表示禁用
     userInfo["userMemo"] = "视频审核管理员";
 
@@ -1625,7 +1625,7 @@ QHttpServerResponse HttpServer::getAdminListByStatus(const QHttpServerRequest &r
     QStringList nicknames = {"张三", "李四", "王五", "赵六", "田七"};
     QStringList remarks = {"视频审核", "运营人员1", "运营人员2"};
     QJsonArray userList;
-    const QString phoneNumber = "15012345678";
+    const QString email = "2579915079@qq.com";
     int adminId = 1234;
     for (int i = 0; i < pageCount; i++)
     {
@@ -1633,7 +1633,7 @@ QHttpServerResponse HttpServer::getAdminListByStatus(const QHttpServerRequest &r
         adminInfoJson["userId"] = QString::number(adminId++);
         adminInfoJson["nickname"] = nicknames[rand() % 5];
         adminInfoJson["roleType"] = 2;
-        adminInfoJson["phoneNumber"] = phoneNumber;
+        adminInfoJson["email"] = email;
         if (adminStatus == 0)
         {
             adminInfoJson["userStatus"] = rand() % 2 + 1; // 状态：1表示启用 2表示禁用
@@ -1687,6 +1687,8 @@ QHttpServerResponse HttpServer::newAdministrator(const QHttpServerRequest &req)
     {
         LOG() << "管理员状态: 禁用";
     }
+    LOG() << "管理员备注: " << adminJson["userMemo"].toString();
+    LOG() << "管理员邮箱: " << adminJson["email"].toString();
 
     // 2. 构造响应体
     QJsonObject jsonResp;
