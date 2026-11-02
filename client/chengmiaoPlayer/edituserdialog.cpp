@@ -23,20 +23,21 @@ EditUserDialog::EditUserDialog(QWidget *parent, const QString& text, model::Admi
     chengmiaoPlayer* chengmiaoPlayer = chengmiaoPlayer::getInstance();
     this->move(chengmiaoPlayer->mapToGlobal(QPoint(0, 0)));
 
-    // 对手机号编辑需进行限制: 以1开始的11位整形数字
-    QRegularExpression regExp("^1\\d{10}$");
+    // 对emailEdit中的邮箱进行校验
+    QRegularExpression regExp(R"([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");
     QValidator* validator = new QRegularExpressionValidator(regExp, this);
-    ui->phoneEdit->setValidator(validator);
+    ui->emailEdit->setValidator(validator);
 
     // 设置用户角色
     ui->roleComboBox->addItem("平台管理员");
     ui->roleComboBox->setCurrentIndex(0);
+    ui->nameEdit->setMaxLength(16);
 
     // 设置管理员信息
     if (!adminInfo.userId.isEmpty())
     {
         // 编辑管理员信息
-        ui->phoneEdit->setText(adminInfo.phone);
+        ui->emailEdit->setText(adminInfo.email);
         // 目前角色只有一个
         if (model::RoleType::Admin == adminInfo.roleType)
         {
@@ -85,13 +86,20 @@ bool EditUserDialog::getCommitResult() const
 
 void EditUserDialog::setEmailEditReadOnly(bool isReadOnly)
 {
-    ui->phoneEdit->setReadOnly(true);
+    ui->emailEdit->setReadOnly(isReadOnly);
 }
 
 void EditUserDialog::onSubmitBtnClicked()
 {
+    // 校验邮箱格式是否正确
+    if (!ui->emailEdit->hasAcceptableInput())
+    {
+        Toast::showMessage("管理员邮箱格式错误!!!");
+        return;
+    }
+
     // 当用户点击提交时，将新增或编辑的管理员信息收集 adminInfo
-    adminInfo.phone = ui->phoneEdit->text();
+    adminInfo.email = ui->emailEdit->text();
     // 角色
     adminInfo.roleType = model::RoleType::Admin;
     // 昵称
@@ -120,5 +128,6 @@ void EditUserDialog::onSubmitBtnClicked()
 
 void EditUserDialog::onCancelBtnClicked()
 {
+    isCommit = false;
     close();
 }

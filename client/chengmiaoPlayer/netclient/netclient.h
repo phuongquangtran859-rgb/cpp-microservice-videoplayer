@@ -64,7 +64,7 @@ namespace network
         // 获取验证码
         void getAuthcode(const QString& email);
         // 邮箱登录
-        void loginWithMessage(const QString& phoneNum, const QString& authcode, const QString& authcodeId);
+        void loginWithEmail(const QString& email, const QString& authcode, const QString& authcodeId);
         // 密码登录
         void loginWithPassword(const QString& phoneNum, const QString& password);
         // session登录
@@ -86,7 +86,7 @@ namespace network
         // 下架视频
         void discardVideo(const QString& videoId);
         // 获取管理员信息-通过电话
-        void getAdminInfoByPhone(const QString& phoneNumber);
+        void getAdminInfoByEmail(const QString& email);
         // 获取管理员信息--通过状态
         void getAdminInfoByStatus(int pageIndex, model::AdminStatus adminStatus);
         // 新增管理员

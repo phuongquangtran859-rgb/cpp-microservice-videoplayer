@@ -606,7 +606,7 @@ namespace network
 
     void NetClient::getUserInfo(const QString &userId)
     {
-        // 1. 构造请求体
+        // 1. 构造请求体，注意用户id为空时不需要传递
         QJsonObject reqBody;
         reqBody["sessionId"] = dataCenter->getLoginSessionId();
         if (!userId.isEmpty())
@@ -847,7 +847,7 @@ namespace network
         // 1. 构造请求体
         QJsonObject reqBody;
         reqBody["sessionId"] = dataCenter->getLoginSessionId();
-        reqBody["phoneNumber"] = email;
+        reqBody["email"] = email;
 
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/getCode", reqBody);
@@ -874,12 +874,12 @@ namespace network
         });
     }
 
-    void NetClient::loginWithMessage(const QString &phoneNum, const QString &authcode, const QString &authcodeId)
+    void NetClient::loginWithEmail(const QString &email, const QString &authcode, const QString &authcodeId)
     {
         // 1. 构造请求体
         QJsonObject reqBody;
         reqBody["sessionId"] = dataCenter->getLoginSessionId();
-        reqBody["phoneNumber"] = phoneNum;
+        reqBody["email"] = email;
         reqBody["verifyCode"] = authcode;
         reqBody["codeId"] = authcodeId;
 
@@ -907,12 +907,12 @@ namespace network
         });
     }
 
-    void NetClient::loginWithPassword(const QString &phoneNum, const QString &password)
+    void NetClient::loginWithPassword(const QString &username, const QString &password)
     {
         // 1. 构造请求体
         QJsonObject reqBody;
         reqBody["sessionId"] = dataCenter->getLoginSessionId();
-        reqBody["phoneNumber"] = phoneNum;
+        reqBody["username"] = username;
         reqBody["password"] = password;
 
         // 2. 发送请求
@@ -1241,17 +1241,17 @@ namespace network
         });
     }
 
-    void NetClient::getAdminInfoByPhone(const QString &phoneNumber)
+    void NetClient::getAdminInfoByEmail(const QString &email)
     {
         // 1. 构造请求体
         QJsonObject reqBody;
         reqBody["sessionId"] = dataCenter->getLoginSessionId();
-        reqBody["phoneNumber"] = phoneNumber;
+        reqBody["email"] = email;
 
         // 2. 发送请求
-        QNetworkReply* httpReply = sendHttpRequest("/HttpService/getAdminByPhone", reqBody);
+        QNetworkReply* httpReply = sendHttpRequest("/HttpService/getAdminByEmail", reqBody);
 
-        // 3. 异步处理请求的响应
+        // 3. 异步处理 getAdminByEmail 请求的响应
         connect(httpReply, &QNetworkReply::finished, this, [=]() {
             // 1) 解析响应
             bool ok = false;
@@ -1261,7 +1261,7 @@ namespace network
             // 2) 判定响应是否出错
             if (!ok)
             {
-                LOG() << "getAdminByPhone 请求出错, reason = " << reason;
+                LOG() << "getAdminByEmail 请求出错, reason = " << reason;
                 return;
             }
 
@@ -1270,8 +1270,8 @@ namespace network
             dataCenter->setAdminList(resultJson, false);
 
             // 4) 发射信号通知界面完成数据的更新
-            emit dataCenter->getAdminInfoByPhoneDone();
-            LOG() << "getAdminByPhone 成功, resquestId = " << respObj["requestId"].toString();
+            emit dataCenter->getAdminInfoByEmailDone();
+            LOG() << "getAdminByEmail 成功, resquestId = " << respObj["requestId"].toString();
         });
     }
 
@@ -1322,7 +1322,7 @@ namespace network
         userInfo["roleType"] = adminInfo.roleType;
         userInfo["userStatus"] = adminInfo.userStatus;
         userInfo["userMemo"] = adminInfo.userMemo;
-        userInfo["phone"] = adminInfo.phone;
+        userInfo["email"] = adminInfo.email;
         reqBody["userInfo"] = userInfo;
 
         // 2. 发送请求

@@ -20,14 +20,16 @@ public:
 private slots:
     // 密码登录
     void onPasswordBtnClicked();
-    // 短信登录
-    void onMessageBtnClicked();
+    // 邮箱登录
+    void onEmailBtnClicked();
     // 获取验证码
     void onAuthcodeBtnClicked();
     // 登录或注册
     void onLoginAndRegisterBtnClicked();
     // 立即注册按钮
     void onRegisterBtnClicked();
+    // 获取邮箱验证码成功
+    void onAuthcodeDone(const QString& authcodeId);
     // 密码登录
     void onLoginNowBtnClicked();
 
@@ -36,7 +38,7 @@ signals:
 
 private:
     Ui::Login *ui;
-    QString authcodeId; // 获取短信验证码成功后返回，后序操作需要用到
+    QString authcodeId; // 获取邮箱验证码成功后返回，后序操作需要用到
 };
 
 #endif // LOGIN_H

@@ -110,8 +110,8 @@ private:
     QHttpServerResponse saleVideo(const QHttpServerRequest& req);
     // 下架视频
     QHttpServerResponse haltVideo(const QHttpServerRequest& req);
-    // 获取管理员信息-通过手机号
-    QHttpServerResponse getAdminByPhone(const QHttpServerRequest& req);
+    // 获取管理员信息-通过邮箱
+    QHttpServerResponse getAdminByEmail(const QHttpServerRequest& req);
     // 获取管理员信息--通过状态
     QHttpServerResponse getAdminListByStatus(const QHttpServerRequest& req);
     // 新增管理员
