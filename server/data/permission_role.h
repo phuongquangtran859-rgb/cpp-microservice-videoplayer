@@ -16,8 +16,8 @@ namespace vp_data
     {
     public:
         using ptr = std::shared_ptr<PermissionRoleData>;
-        PermissionRoleData(odb::database& db, const std::shared_ptr<sw::redis::Redis>& redis);
-        PermissionRoleData(odb::database& db, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync);
+        PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis);
+        PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync);
         // 1. 新增权限角色关系
         void insert(const std::string& url, RoleType role);
         void insert(const std::string& url, std::vector<RoleType>& roles);

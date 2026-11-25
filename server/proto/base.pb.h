@@ -799,35 +799,13 @@ class AdminInfo PROTOBUF_FINAL :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kRoleTypeFieldNumber = 3,
     kUserIdFieldNumber = 1,
     kNicknameFieldNumber = 2,
     kUserMemoFieldNumber = 5,
     kEmailFieldNumber = 6,
+    kRoleTypeFieldNumber = 3,
     kUserStatusFieldNumber = 4,
   };
-  // repeated int32 roleType = 3;
-  int roletype_size() const;
-  private:
-  int _internal_roletype_size() const;
-  public:
-  void clear_roletype();
-  private:
-  ::PROTOBUF_NAMESPACE_ID::int32 _internal_roletype(int index) const;
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >&
-      _internal_roletype() const;
-  void _internal_add_roletype(::PROTOBUF_NAMESPACE_ID::int32 value);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
-      _internal_mutable_roletype();
-  public:
-  ::PROTOBUF_NAMESPACE_ID::int32 roletype(int index) const;
-  void set_roletype(int index, ::PROTOBUF_NAMESPACE_ID::int32 value);
-  void add_roletype(::PROTOBUF_NAMESPACE_ID::int32 value);
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >&
-      roletype() const;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
-      mutable_roletype();
-
   // string userId = 1;
   bool has_userid() const;
   private:
@@ -944,6 +922,19 @@ class AdminInfo PROTOBUF_FINAL :
   std::string* _internal_mutable_email();
   public:
 
+  // int32 roleType = 3;
+  bool has_roletype() const;
+  private:
+  bool _internal_has_roletype() const;
+  public:
+  void clear_roletype();
+  ::PROTOBUF_NAMESPACE_ID::int32 roletype() const;
+  void set_roletype(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_roletype() const;
+  void _internal_set_roletype(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // int32 userStatus = 4;
   bool has_userstatus() const;
   private:
@@ -966,12 +957,11 @@ class AdminInfo PROTOBUF_FINAL :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 > roletype_;
-  mutable std::atomic<int> _roletype_cached_byte_size_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr userid_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr usermemo_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr email_;
+  ::PROTOBUF_NAMESPACE_ID::int32 roletype_;
   ::PROTOBUF_NAMESPACE_ID::int32 userstatus_;
   friend struct ::TableStruct_base_2eproto;
 };
@@ -3394,56 +3384,37 @@ inline void AdminInfo::unsafe_arena_set_allocated_nickname(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:api_message.AdminInfo.nickname)
 }
 
-// repeated int32 roleType = 3;
-inline int AdminInfo::_internal_roletype_size() const {
-  return roletype_.size();
+// int32 roleType = 3;
+inline bool AdminInfo::_internal_has_roletype() const {
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  return value;
 }
-inline int AdminInfo::roletype_size() const {
-  return _internal_roletype_size();
+inline bool AdminInfo::has_roletype() const {
+  return _internal_has_roletype();
 }
 inline void AdminInfo::clear_roletype() {
-  roletype_.Clear();
+  roletype_ = 0;
+  _has_bits_[0] &= ~0x00000010u;
 }
-inline ::PROTOBUF_NAMESPACE_ID::int32 AdminInfo::_internal_roletype(int index) const {
-  return roletype_.Get(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 AdminInfo::roletype(int index) const {
-  // @@protoc_insertion_point(field_get:api_message.AdminInfo.roleType)
-  return _internal_roletype(index);
-}
-inline void AdminInfo::set_roletype(int index, ::PROTOBUF_NAMESPACE_ID::int32 value) {
-  roletype_.Set(index, value);
-  // @@protoc_insertion_point(field_set:api_message.AdminInfo.roleType)
-}
-inline void AdminInfo::_internal_add_roletype(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  roletype_.Add(value);
-}
-inline void AdminInfo::add_roletype(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _internal_add_roletype(value);
-  // @@protoc_insertion_point(field_add:api_message.AdminInfo.roleType)
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >&
-AdminInfo::_internal_roletype() const {
+inline ::PROTOBUF_NAMESPACE_ID::int32 AdminInfo::_internal_roletype() const {
   return roletype_;
 }
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >&
-AdminInfo::roletype() const {
-  // @@protoc_insertion_point(field_list:api_message.AdminInfo.roleType)
+inline ::PROTOBUF_NAMESPACE_ID::int32 AdminInfo::roletype() const {
+  // @@protoc_insertion_point(field_get:api_message.AdminInfo.roleType)
   return _internal_roletype();
 }
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
-AdminInfo::_internal_mutable_roletype() {
-  return &roletype_;
+inline void AdminInfo::_internal_set_roletype(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00000010u;
+  roletype_ = value;
 }
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< ::PROTOBUF_NAMESPACE_ID::int32 >*
-AdminInfo::mutable_roletype() {
-  // @@protoc_insertion_point(field_mutable_list:api_message.AdminInfo.roleType)
-  return _internal_mutable_roletype();
+inline void AdminInfo::set_roletype(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_roletype(value);
+  // @@protoc_insertion_point(field_set:api_message.AdminInfo.roleType)
 }
 
 // int32 userStatus = 4;
 inline bool AdminInfo::_internal_has_userstatus() const {
-  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
   return value;
 }
 inline bool AdminInfo::has_userstatus() const {
@@ -3451,7 +3422,7 @@ inline bool AdminInfo::has_userstatus() const {
 }
 inline void AdminInfo::clear_userstatus() {
   userstatus_ = 0;
-  _has_bits_[0] &= ~0x00000010u;
+  _has_bits_[0] &= ~0x00000020u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 AdminInfo::_internal_userstatus() const {
   return userstatus_;
@@ -3461,7 +3432,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 AdminInfo::userstatus() const {
   return _internal_userstatus();
 }
 inline void AdminInfo::_internal_set_userstatus(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000010u;
+  _has_bits_[0] |= 0x00000020u;
   userstatus_ = value;
 }
 inline void AdminInfo::set_userstatus(::PROTOBUF_NAMESPACE_ID::int32 value) {

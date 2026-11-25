@@ -1,12 +1,13 @@
 #include "permission_role.h"
+#include <odb/transaction.hxx>
 
 namespace vp_data
 {
     const std::string PermissionRoleData::_prefix = "permission_role_";
-    PermissionRoleData::PermissionRoleData(odb::database& db, const std::shared_ptr<sw::redis::Redis>& redis)
-        : _mysql(db), _redis(redis) {}
-    PermissionRoleData::PermissionRoleData(odb::database& db, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync)
-        : _mysql(db), _redis(redis), _sync(sync) {}
+    PermissionRoleData::PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis)
+        : _mysql(mtx.database()), _redis(redis) {}
+    PermissionRoleData::PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync)
+        : _mysql(mtx.database()), _redis(redis), _sync(sync) {}
     // 1. 新增权限角色关系
     void PermissionRoleData::insert(const std::string& url, RoleType role)
     {

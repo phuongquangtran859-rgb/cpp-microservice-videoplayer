@@ -29,7 +29,7 @@ message TempLoginRsp
 };
 message SessionLoginResult 
 {
-    optional string isGuest = 1;
+    optional bool isGuest = 1;
 };
 message SessionLoginRsp 
 {
@@ -216,7 +216,7 @@ message NewAdminReq
 {
     optional string requestId = 1;
     optional string sessionId = 2;
-    optional string userId = 3;
+    optional AdminInfo userInfo = 3;
 };
 message NewAdminRsp 
 {

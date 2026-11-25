@@ -16,10 +16,9 @@ namespace svc_file
         try 
         {
             odb::transaction mtx(_mysql->begin());
-            auto& m = mtx.database();
             auto rtx = _redis->transaction(false, false);
             auto r = rtx.redis();
-            vp_data::SessionData tbl_session(m, r, _cache_sync);
+            vp_data::SessionData tbl_session(mtx, _redis, _cache_sync);
             auto ss = tbl_session.selectBySid(session_id);
             mtx.commit();
             if (ss)

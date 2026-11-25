@@ -175,8 +175,8 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_base_2eproto::offsets[] PROTOB
   PROTOBUF_FIELD_OFFSET(::api_message::AdminInfo, email_),
   0,
   1,
-  ~0u,
   4,
+  5,
   2,
   3,
   PROTOBUF_FIELD_OFFSET(::api_message::FileInfo, _has_bits_),
@@ -306,65 +306,65 @@ const char descriptor_table_protodef_base_2eproto[] PROTOBUF_SECTION_VARIABLE(pr
   "knameB\014\n\n_likeCountB\014\n\n_playCountB\020\n\016_fo"
   "llowedCountB\020\n\016_followerCountB\r\n\013_userSt"
   "atusB\016\n\014_isFollowingB\013\n\t_userMemoB\014\n\n_us"
-  "erCTimeB\017\n\r_avatarFileId\"\313\001\n\tAdminInfo\022\023"
+  "erCTimeB\017\n\r_avatarFileId\"\335\001\n\tAdminInfo\022\023"
   "\n\006userId\030\001 \001(\tH\000\210\001\001\022\025\n\010nickname\030\002 \001(\tH\001\210"
-  "\001\001\022\020\n\010roleType\030\003 \003(\005\022\027\n\nuserStatus\030\004 \001(\005"
-  "H\002\210\001\001\022\025\n\010userMemo\030\005 \001(\tH\003\210\001\001\022\022\n\005email\030\006 "
-  "\001(\tH\004\210\001\001B\t\n\007_userIdB\013\n\t_nicknameB\r\n\013_use"
-  "rStatusB\013\n\t_userMemoB\010\n\006_email\"\250\001\n\010FileI"
-  "nfo\022\023\n\006fileId\030\001 \001(\tH\000\210\001\001\022\020\n\010fileSize\030\002 \001"
-  "(\005\022\025\n\010uploader\030\003 \001(\tH\001\210\001\001\022\025\n\010fileMime\030\004 "
-  "\001(\tH\002\210\001\001\022\025\n\010fileData\030\005 \001(\014H\003\210\001\001B\t\n\007_file"
-  "IdB\013\n\t_uploaderB\013\n\t_fileMimeB\013\n\t_fileDat"
-  "a\"\250\002\n\014NewVideoInfo\022\030\n\013videoFileId\030\001 \001(\tH"
-  "\000\210\001\001\022\030\n\013photoFileId\030\002 \001(\tH\001\210\001\001\022\027\n\nvideoT"
-  "itle\030\003 \001(\tH\002\210\001\001\022\026\n\tvideoDesc\030\004 \001(\tH\003\210\001\001\022"
-  "\025\n\010duration\030\005 \001(\005H\004\210\001\001\022\021\n\004size\030\006 \001(\005H\005\210\001"
-  "\001\022\026\n\tvideoType\030\007 \001(\005H\006\210\001\001\022\020\n\010videoTag\030\010 "
-  "\003(\005B\016\n\014_videoFileIdB\016\n\014_photoFileIdB\r\n\013_"
-  "videoTitleB\014\n\n_videoDescB\013\n\t_durationB\007\n"
-  "\005_sizeB\014\n\n_videoType\"\351\005\n\tVideoInfo\022\024\n\007vi"
-  "deoId\030\001 \001(\tH\000\210\001\001\022\023\n\006userId\030\002 \001(\tH\001\210\001\001\022\031\n"
-  "\014userAvatarId\030\003 \001(\tH\002\210\001\001\022\025\n\010nickname\030\004 \001"
-  "(\tH\003\210\001\001\022\026\n\tvideoType\030\005 \001(\005H\004\210\001\001\022\020\n\010video"
-  "Tag\030\006 \003(\005\022\030\n\013videoFileId\030\007 \001(\tH\005\210\001\001\022\030\n\013p"
-  "hotoFileId\030\010 \001(\tH\006\210\001\001\022\026\n\tlikeCount\030\t \001(\005"
-  "H\007\210\001\001\022\026\n\tplayCount\030\n \001(\005H\010\210\001\001\022\026\n\tvideoSi"
-  "ze\030\013 \001(\005H\t\210\001\001\022\026\n\tvideoDesc\030\014 \001(\tH\n\210\001\001\022\027\n"
-  "\nvideoTitle\030\r \001(\tH\013\210\001\001\022\032\n\rvideoDuration\030"
-  "\016 \001(\005H\014\210\001\001\022\030\n\013videoUpTime\030\017 \001(\tH\r\210\001\001\022\026\n\t"
-  "checkerId\030\020 \001(\tH\016\210\001\001\022\030\n\013checkerName\030\021 \001("
-  "\tH\017\210\001\001\022\032\n\rcheckerAvatar\030\022 \001(\tH\020\210\001\001\022\030\n\013vi"
-  "deoStatus\030\023 \001(\005H\021\210\001\001B\n\n\010_videoIdB\t\n\007_use"
-  "rIdB\017\n\r_userAvatarIdB\013\n\t_nicknameB\014\n\n_vi"
-  "deoTypeB\016\n\014_videoFileIdB\016\n\014_photoFileIdB"
-  "\014\n\n_likeCountB\014\n\n_playCountB\014\n\n_videoSiz"
-  "eB\014\n\n_videoDescB\r\n\013_videoTitleB\020\n\016_video"
-  "DurationB\016\n\014_videoUpTimeB\014\n\n_checkerIdB\016"
-  "\n\014_checkerNameB\020\n\016_checkerAvatarB\016\n\014_vid"
-  "eoStatus\"\317\001\n\013BarrageInfo\022\026\n\tbarrageId\030\001 "
-  "\001(\tH\000\210\001\001\022\023\n\006userId\030\002 \001(\tH\001\210\001\001\022\024\n\007videoId"
-  "\030\003 \001(\tH\002\210\001\001\022\033\n\016barrageContent\030\004 \001(\tH\003\210\001\001"
-  "\022\030\n\013barrageTime\030\005 \001(\003H\004\210\001\001B\014\n\n_barrageId"
-  "B\t\n\007_userIdB\n\n\010_videoIdB\021\n\017_barrageConte"
-  "ntB\016\n\014_barrageTime*L\n\014IdentifyType\022\023\n\017ID"
-  "ENTIFY_UNKNOW\020\000\022\023\n\017IDENTIFY_NORMAL\020\001\022\022\n\016"
-  "IDENTIFY_ADMIN\020\002*s\n\010RoleType\022\017\n\013ROLE_UNK"
-  "NOW\020\000\022\024\n\020ROLE_ADMIN_SUPER\020\001\022\025\n\021ROLE_ADMI"
-  "N_NORMAL\020\002\022\024\n\020ROLE_USER_NORMAL\020\003\022\023\n\017ROLE"
-  "_USER_GUEST\020\004*U\n\nUserStatus\022\026\n\022USER_STAT"
-  "US_UNKNOW\020\000\022\026\n\022USER_STATUS_ENABLE\020\001\022\027\n\023U"
-  "SER_STATUS_DISABLE\020\002*L\n\014FollowStatus\022\021\n\r"
-  "FOLLOW_UNKNOW\020\000\022\024\n\020FOLLOW_FOLLOWING\020\001\022\023\n"
-  "\017FOLLOW_UNFOLLOW\020\002*M\n\010UserType\022\024\n\020USER_T"
-  "YPE_UNKNOW\020\000\022\025\n\021USER_TYPE_VISITOR\020\001\022\024\n\020U"
-  "SER_TYPE_NORMAL\020\002*\322\001\n\013VideoStatus\022\027\n\023VID"
-  "EO_STATUS_UNKNOW\020\000\022\031\n\025VIDEO_STATUS_CHECK"
-  "ING\020\001\022\031\n\025VIDEO_STATUS_APPROVED\020\002\022\027\n\023VIDE"
-  "O_STATUS_REJECT\020\003\022\032\n\026VIDEO_STATUS_DELIST"
-  "ING\020\004\022\034\n\030VIDEO_STATUS_TRANSCODING\020\005\022!\n\035V"
-  "IDEO_STATUS_TRANSCODE_FAILED\020\006B\003\200\001\001b\006pro"
-  "to3"
+  "\001\001\022\025\n\010roleType\030\003 \001(\005H\002\210\001\001\022\027\n\nuserStatus\030"
+  "\004 \001(\005H\003\210\001\001\022\025\n\010userMemo\030\005 \001(\tH\004\210\001\001\022\022\n\005ema"
+  "il\030\006 \001(\tH\005\210\001\001B\t\n\007_userIdB\013\n\t_nicknameB\013\n"
+  "\t_roleTypeB\r\n\013_userStatusB\013\n\t_userMemoB\010"
+  "\n\006_email\"\250\001\n\010FileInfo\022\023\n\006fileId\030\001 \001(\tH\000\210"
+  "\001\001\022\020\n\010fileSize\030\002 \001(\005\022\025\n\010uploader\030\003 \001(\tH\001"
+  "\210\001\001\022\025\n\010fileMime\030\004 \001(\tH\002\210\001\001\022\025\n\010fileData\030\005"
+  " \001(\014H\003\210\001\001B\t\n\007_fileIdB\013\n\t_uploaderB\013\n\t_fi"
+  "leMimeB\013\n\t_fileData\"\250\002\n\014NewVideoInfo\022\030\n\013"
+  "videoFileId\030\001 \001(\tH\000\210\001\001\022\030\n\013photoFileId\030\002 "
+  "\001(\tH\001\210\001\001\022\027\n\nvideoTitle\030\003 \001(\tH\002\210\001\001\022\026\n\tvid"
+  "eoDesc\030\004 \001(\tH\003\210\001\001\022\025\n\010duration\030\005 \001(\005H\004\210\001\001"
+  "\022\021\n\004size\030\006 \001(\005H\005\210\001\001\022\026\n\tvideoType\030\007 \001(\005H\006"
+  "\210\001\001\022\020\n\010videoTag\030\010 \003(\005B\016\n\014_videoFileIdB\016\n"
+  "\014_photoFileIdB\r\n\013_videoTitleB\014\n\n_videoDe"
+  "scB\013\n\t_durationB\007\n\005_sizeB\014\n\n_videoType\"\351"
+  "\005\n\tVideoInfo\022\024\n\007videoId\030\001 \001(\tH\000\210\001\001\022\023\n\006us"
+  "erId\030\002 \001(\tH\001\210\001\001\022\031\n\014userAvatarId\030\003 \001(\tH\002\210"
+  "\001\001\022\025\n\010nickname\030\004 \001(\tH\003\210\001\001\022\026\n\tvideoType\030\005"
+  " \001(\005H\004\210\001\001\022\020\n\010videoTag\030\006 \003(\005\022\030\n\013videoFile"
+  "Id\030\007 \001(\tH\005\210\001\001\022\030\n\013photoFileId\030\010 \001(\tH\006\210\001\001\022"
+  "\026\n\tlikeCount\030\t \001(\005H\007\210\001\001\022\026\n\tplayCount\030\n \001"
+  "(\005H\010\210\001\001\022\026\n\tvideoSize\030\013 \001(\005H\t\210\001\001\022\026\n\tvideo"
+  "Desc\030\014 \001(\tH\n\210\001\001\022\027\n\nvideoTitle\030\r \001(\tH\013\210\001\001"
+  "\022\032\n\rvideoDuration\030\016 \001(\005H\014\210\001\001\022\030\n\013videoUpT"
+  "ime\030\017 \001(\tH\r\210\001\001\022\026\n\tcheckerId\030\020 \001(\tH\016\210\001\001\022\030"
+  "\n\013checkerName\030\021 \001(\tH\017\210\001\001\022\032\n\rcheckerAvata"
+  "r\030\022 \001(\tH\020\210\001\001\022\030\n\013videoStatus\030\023 \001(\005H\021\210\001\001B\n"
+  "\n\010_videoIdB\t\n\007_userIdB\017\n\r_userAvatarIdB\013"
+  "\n\t_nicknameB\014\n\n_videoTypeB\016\n\014_videoFileI"
+  "dB\016\n\014_photoFileIdB\014\n\n_likeCountB\014\n\n_play"
+  "CountB\014\n\n_videoSizeB\014\n\n_videoDescB\r\n\013_vi"
+  "deoTitleB\020\n\016_videoDurationB\016\n\014_videoUpTi"
+  "meB\014\n\n_checkerIdB\016\n\014_checkerNameB\020\n\016_che"
+  "ckerAvatarB\016\n\014_videoStatus\"\317\001\n\013BarrageIn"
+  "fo\022\026\n\tbarrageId\030\001 \001(\tH\000\210\001\001\022\023\n\006userId\030\002 \001"
+  "(\tH\001\210\001\001\022\024\n\007videoId\030\003 \001(\tH\002\210\001\001\022\033\n\016barrage"
+  "Content\030\004 \001(\tH\003\210\001\001\022\030\n\013barrageTime\030\005 \001(\003H"
+  "\004\210\001\001B\014\n\n_barrageIdB\t\n\007_userIdB\n\n\010_videoI"
+  "dB\021\n\017_barrageContentB\016\n\014_barrageTime*L\n\014"
+  "IdentifyType\022\023\n\017IDENTIFY_UNKNOW\020\000\022\023\n\017IDE"
+  "NTIFY_NORMAL\020\001\022\022\n\016IDENTIFY_ADMIN\020\002*s\n\010Ro"
+  "leType\022\017\n\013ROLE_UNKNOW\020\000\022\024\n\020ROLE_ADMIN_SU"
+  "PER\020\001\022\025\n\021ROLE_ADMIN_NORMAL\020\002\022\024\n\020ROLE_USE"
+  "R_NORMAL\020\003\022\023\n\017ROLE_USER_GUEST\020\004*U\n\nUserS"
+  "tatus\022\026\n\022USER_STATUS_UNKNOW\020\000\022\026\n\022USER_ST"
+  "ATUS_ENABLE\020\001\022\027\n\023USER_STATUS_DISABLE\020\002*L"
+  "\n\014FollowStatus\022\021\n\rFOLLOW_UNKNOW\020\000\022\024\n\020FOL"
+  "LOW_FOLLOWING\020\001\022\023\n\017FOLLOW_UNFOLLOW\020\002*M\n\010"
+  "UserType\022\024\n\020USER_TYPE_UNKNOW\020\000\022\025\n\021USER_T"
+  "YPE_VISITOR\020\001\022\024\n\020USER_TYPE_NORMAL\020\002*\322\001\n\013"
+  "VideoStatus\022\027\n\023VIDEO_STATUS_UNKNOW\020\000\022\031\n\025"
+  "VIDEO_STATUS_CHECKING\020\001\022\031\n\025VIDEO_STATUS_"
+  "APPROVED\020\002\022\027\n\023VIDEO_STATUS_REJECT\020\003\022\032\n\026V"
+  "IDEO_STATUS_DELISTING\020\004\022\034\n\030VIDEO_STATUS_"
+  "TRANSCODING\020\005\022!\n\035VIDEO_STATUS_TRANSCODE_"
+  "FAILED\020\006B\003\200\001\001b\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_base_2eproto_deps[1] = {
 };
@@ -378,7 +378,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_bas
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_base_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_base_2eproto = {
-  false, false, descriptor_table_protodef_base_2eproto, "base.proto", 2843,
+  false, false, descriptor_table_protodef_base_2eproto, "base.proto", 2861,
   &descriptor_table_base_2eproto_once, descriptor_table_base_2eproto_sccs, descriptor_table_base_2eproto_deps, 6, 0,
   schemas, file_default_instances, TableStruct_base_2eproto::offsets,
   file_level_metadata_base_2eproto, 6, file_level_enum_descriptors_base_2eproto, file_level_service_descriptors_base_2eproto,
@@ -1191,8 +1191,11 @@ class AdminInfo::_Internal {
   static void set_has_nickname(HasBits* has_bits) {
     (*has_bits)[0] |= 2u;
   }
-  static void set_has_userstatus(HasBits* has_bits) {
+  static void set_has_roletype(HasBits* has_bits) {
     (*has_bits)[0] |= 16u;
+  }
+  static void set_has_userstatus(HasBits* has_bits) {
+    (*has_bits)[0] |= 32u;
   }
   static void set_has_usermemo(HasBits* has_bits) {
     (*has_bits)[0] |= 4u;
@@ -1203,16 +1206,14 @@ class AdminInfo::_Internal {
 };
 
 AdminInfo::AdminInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena)
-  : ::PROTOBUF_NAMESPACE_ID::Message(arena),
-  roletype_(arena) {
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
   SharedCtor();
   RegisterArenaDtor(arena);
   // @@protoc_insertion_point(arena_constructor:api_message.AdminInfo)
 }
 AdminInfo::AdminInfo(const AdminInfo& from)
   : ::PROTOBUF_NAMESPACE_ID::Message(),
-      _has_bits_(from._has_bits_),
-      roletype_(from.roletype_) {
+      _has_bits_(from._has_bits_) {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   userid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (from._internal_has_userid()) {
@@ -1234,7 +1235,9 @@ AdminInfo::AdminInfo(const AdminInfo& from)
     email_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_email(),
       GetArena());
   }
-  userstatus_ = from.userstatus_;
+  ::memcpy(&roletype_, &from.roletype_,
+    static_cast<size_t>(reinterpret_cast<char*>(&userstatus_) -
+    reinterpret_cast<char*>(&roletype_)) + sizeof(userstatus_));
   // @@protoc_insertion_point(copy_constructor:api_message.AdminInfo)
 }
 
@@ -1244,7 +1247,9 @@ void AdminInfo::SharedCtor() {
   nickname_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   usermemo_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   email_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  userstatus_ = 0;
+  ::memset(&roletype_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&userstatus_) -
+      reinterpret_cast<char*>(&roletype_)) + sizeof(userstatus_));
 }
 
 AdminInfo::~AdminInfo() {
@@ -1282,7 +1287,6 @@ void AdminInfo::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  roletype_.Clear();
   cached_has_bits = _has_bits_[0];
   if (cached_has_bits & 0x0000000fu) {
     if (cached_has_bits & 0x00000001u) {
@@ -1298,7 +1302,11 @@ void AdminInfo::Clear() {
       email_.ClearNonDefaultToEmpty();
     }
   }
-  userstatus_ = 0;
+  if (cached_has_bits & 0x00000030u) {
+    ::memset(&roletype_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&userstatus_) -
+        reinterpret_cast<char*>(&roletype_)) + sizeof(userstatus_));
+  }
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -1330,13 +1338,11 @@ const char* AdminInfo::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // repeated int32 roleType = 3;
+      // int32 roleType = 3;
       case 3:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
-          ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedInt32Parser(_internal_mutable_roletype(), ptr, ctx);
-          CHK_(ptr);
-        } else if (static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24) {
-          _internal_add_roletype(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 24)) {
+          _Internal::set_has_roletype(&has_bits);
+          roletype_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -1415,13 +1421,10 @@ failure:
         2, this->_internal_nickname(), target);
   }
 
-  // repeated int32 roleType = 3;
-  {
-    int byte_size = _roletype_cached_byte_size_.load(std::memory_order_relaxed);
-    if (byte_size > 0) {
-      target = stream->WriteInt32Packed(
-          3, _internal_roletype(), byte_size, target);
-    }
+  // int32 roleType = 3;
+  if (_internal_has_roletype()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(3, this->_internal_roletype(), target);
   }
 
   // int32 userStatus = 4;
@@ -1466,23 +1469,8 @@ size_t AdminInfo::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // repeated int32 roleType = 3;
-  {
-    size_t data_size = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      Int32Size(this->roletype_);
-    if (data_size > 0) {
-      total_size += 1 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
-            static_cast<::PROTOBUF_NAMESPACE_ID::int32>(data_size));
-    }
-    int cached_size = ::PROTOBUF_NAMESPACE_ID::internal::ToCachedSize(data_size);
-    _roletype_cached_byte_size_.store(cached_size,
-                                    std::memory_order_relaxed);
-    total_size += data_size;
-  }
-
   cached_has_bits = _has_bits_[0];
-  if (cached_has_bits & 0x0000001fu) {
+  if (cached_has_bits & 0x0000003fu) {
     // string userId = 1;
     if (cached_has_bits & 0x00000001u) {
       total_size += 1 +
@@ -1511,8 +1499,15 @@ size_t AdminInfo::ByteSizeLong() const {
           this->_internal_email());
     }
 
-    // int32 userStatus = 4;
+    // int32 roleType = 3;
     if (cached_has_bits & 0x00000010u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+          this->_internal_roletype());
+    }
+
+    // int32 userStatus = 4;
+    if (cached_has_bits & 0x00000020u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_userstatus());
@@ -1550,9 +1545,8 @@ void AdminInfo::MergeFrom(const AdminInfo& from) {
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  roletype_.MergeFrom(from.roletype_);
   cached_has_bits = from._has_bits_[0];
-  if (cached_has_bits & 0x0000001fu) {
+  if (cached_has_bits & 0x0000003fu) {
     if (cached_has_bits & 0x00000001u) {
       _internal_set_userid(from._internal_userid());
     }
@@ -1566,6 +1560,9 @@ void AdminInfo::MergeFrom(const AdminInfo& from) {
       _internal_set_email(from._internal_email());
     }
     if (cached_has_bits & 0x00000010u) {
+      roletype_ = from.roletype_;
+    }
+    if (cached_has_bits & 0x00000020u) {
       userstatus_ = from.userstatus_;
     }
     _has_bits_[0] |= cached_has_bits;
@@ -1594,12 +1591,16 @@ void AdminInfo::InternalSwap(AdminInfo* other) {
   using std::swap;
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   swap(_has_bits_[0], other->_has_bits_[0]);
-  roletype_.InternalSwap(&other->roletype_);
   userid_.Swap(&other->userid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   nickname_.Swap(&other->nickname_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   usermemo_.Swap(&other->usermemo_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   email_.Swap(&other->email_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  swap(userstatus_, other->userstatus_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(AdminInfo, userstatus_)
+      + sizeof(AdminInfo::userstatus_)
+      - PROTOBUF_FIELD_OFFSET(AdminInfo, roletype_)>(
+          reinterpret_cast<char*>(&roletype_),
+          reinterpret_cast<char*>(&other->roletype_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata AdminInfo::GetMetadata() const {

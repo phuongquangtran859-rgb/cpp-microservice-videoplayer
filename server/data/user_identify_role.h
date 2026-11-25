@@ -29,7 +29,7 @@ namespace vp_data
         // 1. 新增用户身份角色关系
         void insert(const std::string& uid, IdentifyType itype, RoleType rtype);
         // 2. 删除用户身份角色关系
-        void remove(const std::string& uid, IdentifyType itype, RoleType rtype);
+        void remove(const std::string& uid, IdentifyType itype, RoleType rtype = RoleType::UNKNOWN);
         // 3. 获取用户身份角色关联关系
         std::vector<UserIdentifyRole> list(const std::string& uid);
         // 4. 判断用户是否具有指定身份

@@ -1,10 +1,12 @@
 #pragma once
 #include <boost/mpl/identity.hpp>
+#include <memory>
 #include <string>
 #include <cstddef>
 #include <boost/date_time/posix_time/posix_time.hpp>
 #include <odb/nullable.hxx>
 #include <odb/core.hxx>
+#include <optional>
 
 namespace vp_data
 {
@@ -425,8 +427,8 @@ namespace vp_data
         VideoLike(const std::string& user_id, const std::string& video_id);
         size_t id() const;
         void set_id(size_t id);
-        const std::string& video_id() const;
         const std::string& user_id() const;
+        const std::string& video_id() const;
 
         void set_user_id(const std::string& user_id);
         void set_video_id(const std::string& video_id);
@@ -436,10 +438,134 @@ namespace vp_data
         #pragma db id auto
         size_t _id;
         #pragma db index type("VARCHAR(64)")
-        std::string _video_id;
-        #pragma db index type("VARCHAR(64)")
         std::string _user_id;
+        #pragma db index type("VARCHAR(64)")
+        std::string _video_id;
+    };
+
+    // 定义获取用户关注总量视图结构: query = Follow::follower_uid='xxxx'
+    #pragma db view object(Follow) \
+                    query((?))
+    struct FollowedCount
+    {
+        using ptr = std::shared_ptr<FollowedCount>;
+        #pragma db column("count(*)") // select count(*) from tbl_follow_meta where (?)
+        size_t count;
+    };
+
+    // 定义获取用户关注者总量视图结构: query = Follow::followed_uid='xxxx'
+    #pragma db view object(Follow) \
+                    query((?))
+    struct FollowerCount
+    {
+        using ptr = std::shared_ptr<FollowerCount>;
+        #pragma db column("count(*)")
+        size_t count;
+    };
+
+    // 定义用户视频播放总量统计视图结构: query: Query::Video::uploader_uid='xxxx'
+    #pragma db view object(Video) \
+                    query((?))
+    struct UserVPlayCount
+    {
+        using ptr = std::shared_ptr<UserVPlayCount>;
+        #pragma db column("sum(" + Video::_play_count + ")") // "count(tbl_video_meta.play_count)"
+        size_t count;
+    };
+
+    // 定义用户视频点赞总量统计视图结构： query: Query::Video::uploader_uid='xxxx'
+    #pragma db view object(VideoLike) \
+                    object(Video: VideoLike::_video_id == Video::_video_id) \
+                    query((?))
+    struct UserVLikeCount
+    {
+        using ptr = std::shared_ptr<UserVLikeCount>;
+        #pragma db column("count(*)") 
+        size_t count;
+    };
+
+    struct UserCount
+    {
+        using ptr = std::shared_ptr<UserCount>;
+        size_t followed_count = 0;
+        size_t follower_count = 0;
+        size_t vplay_count = 0;
+        size_t vlike_count = 0;
+    };
+
+    #pragma db view object(User) \
+                    query((?))
+    struct UserPtr
+    {
+        using ptr = std::shared_ptr<UserPtr>;
+        std::shared_ptr<User> user;
+    };
+
+    struct DetailUser
+    {
+        using ptr = std::shared_ptr<DetailUser>;
+        User::ptr user;
+        UserCount::ptr count;
+        std::vector<UserIdentifyRole> uirs;
+        std::optional<bool> isFollowing;
+    };
+
+    // 获取指定身份以及邮箱的用户信息：query = Query::User::email == xxxx && Query::UserIdentifyRole::identify_type == xxxx
+    #pragma db view object(User) \
+                    object(UserIdentifyRole : User::_user_id == UserIdentifyRole::_user_id) \
+                    query((?))
+    struct EmailIdentifyUser
+    {
+        using ptr = std::shared_ptr<EmailIdentifyUser>;
+        std::shared_ptr<User> user;
+    };
+
+    #define ASC_LIMIT_PAGE(page, size) \
+        "ORDER BY order_field ASC LIMIT " + std::to_string(size) + " OFFSET " + std::to_string((page) * size)
+    #define DESC_LIMIT_PAGE(page, size) \
+        "ORDER BY order_field DESC LIMIT " + std::to_string(size) + " OFFSET " + std::to_string((page) * size)
+    // 获取指定状态&身份的用户信息：query = Query::User::status==xxxx && Query::UserIdentifyRole::identify_type == xxxx
+    #pragma db view object(User) \
+                    object(UserIdentifyRole : User::_user_id == UserIdentifyRole::_user_id) \
+                    query((?))
+    struct StatusIdentifyUser
+    {
+        using ptr = std::shared_ptr<StatusIdentifyUser>;
+        std::shared_ptr<User> user;
+        #pragma db column(UserIdentifyRole::_role_type)
+        RoleType role_type;
+        #pragma db column(User::_id + "AS order_field")
+        size_t order_field;
+    };
+    
+    #pragma db view object(User) \
+                    object(UserIdentifyRole : User::_user_id == UserIdentifyRole::_user_id) \
+                    query((?))
+    struct StatusIdentifyUserCount
+    {
+        using ptr = std::shared_ptr<StatusIdentifyUserCount>;
+        #pragma db column("count(*)")
+        size_t count;
+    };
+
+    struct StatusIdentifyUserList
+    {
+        using ptr = std::shared_ptr<StatusIdentifyUserList>;
+        std::vector<StatusIdentifyUser> users;
+        size_t total = 0;
+    };
+
+    struct VerifyCode
+    {
+        using ptr = std::shared_ptr<VerifyCode>;
+        std::string session_id;
+        std::string code_id;
+        std::string code;
+        std::string email;
     };
 }
+
+
+
 
 

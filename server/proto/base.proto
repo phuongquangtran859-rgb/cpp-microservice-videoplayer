@@ -64,7 +64,7 @@ message UserInfo
     optional int32 followerCount = 9;
     optional int32 userStatus = 10;
     optional bool isFollowing = 11;
-    optional int32 userMemo = 12;
+    optional string userMemo = 12;
     optional string userCTime = 13;
     optional string avatarFileId = 14;
 };
@@ -73,7 +73,7 @@ message AdminInfo
 {
     optional string userId = 1;
     optional string nickname = 2;
-    repeated int32 roleType = 3;
+    optional int32 roleType = 3;
     optional int32 userStatus = 4;
     optional string userMemo = 5;
     optional string email = 6;

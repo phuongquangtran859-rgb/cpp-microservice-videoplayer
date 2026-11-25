@@ -4,6 +4,8 @@
 #include <bite_scaffold/redis.h>
 #include <bite_scaffold/mq.h>
 #include <bite_scaffold/log.h>
+#include "../common/sync.h"
+#include "../common/error.h"
 
 #include "data.h"
 #include <data-odb.hxx>
@@ -17,7 +19,8 @@ namespace vp_data
         using ptr = std::shared_ptr<SessionData>;
         // db是database操作句柄创建事务对象所构造的db对象
         // redis是redis操作句柄创建事务对象所构造的redis对象
-        SessionData(odb::database& db, sw::redis::Redis& redis, vp_data::RemoveCache::ptr& sync);
+        SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis); // 这种方式实例化的对象只能进行新增和获取
+        SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, vp_data::RemoveCache::ptr sync);
         // 1. 向数据库新增会话
         void insert(Session& session);
         // 2. 更新数据库会话，并删除会话缓存，发布删除消息
@@ -56,7 +59,7 @@ namespace vp_data
         static const std::string _field_session_id;
         static const std::string _field_user_id;
         odb::database& _db;
-        sw::redis::Redis& _redis;
-        RemoveCache::ptr& _sync;
+        std::shared_ptr<sw::redis::Redis> _redis;
+        RemoveCache::ptr _sync;
     };
 }

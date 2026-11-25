@@ -7,20 +7,14 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -std=c++17")
 set(data_dir ${CMAKE_CURRENT_SOURCE_DIR}/../data)
 set(proto_dir ${CMAKE_CURRENT_SOURCE_DIR}/../proto)
 set(comm_dir ${CMAKE_CURRENT_SOURCE_DIR}/../common)
-set(odb_files ${data_dir}/data.h)
-file(GLOB_RECURSE proto_files ${proto_dir}/file.proto ${proto_dir}/base.proto ${proto_dir}/message.proto)
-execute_process(
-    COMMAND odb -d mysql --std c++11 --generate-query --generate-schema --profile boost/date-time ${odb_files}
-    COMMAND protoc --experimental_allow_proto3_optional -I ${proto_dir} --cpp_out=${CMAKE_CURRENT_BINARY_DIR} ${proto_files}
-)
+
 # 3. 添加生成目标（可执行程序）
-file(GLOB_RECURSE data_files ${data_dir}/*.cc)
-file(GLOB_RECURSE temp_files ${CMAKE_CURRENT_BINARY_DIR}/*.cc ${CMAKE_CURRENT_BINARY_DIR}/*.cxx)
 file(GLOB_RECURSE src_files ${CMAKE_CURRENT_SOURCE_DIR}/source/*.cc)
-add_executable(${PROJECT_NAME} ${data_files} ${src_files} ${temp_files})
+add_executable(${PROJECT_NAME} ${src_files})
 
 file(GLOB_RECURSE client_files ${CMAKE_CURRENT_SOURCE_DIR}/client/*.cc)
-add_executable(file_client ${temp_files} ${data_files} ${client_files})
+add_executable(file_client ${client_files})
+target_link_libraries(file_client PRIVATE bite_scaffold::bite_scaffold videoplayer)
 
 # 5. 头文件路径设置
 include_directories(${comm_dir})
@@ -29,8 +23,8 @@ include_directories(${CMAKE_CURRENT_BINARY_DIR})
 # 6. 依赖检查（依赖库的查找以及链接选项的添加）
 find_package(bite_scaffold REQUIRED)
 # 7. 设置链接库
-target_link_libraries(${PROJECT_NAME} PRIVATE bite_scaffold::bite_scaffold)
-target_link_libraries(file_client PRIVATE bite_scaffold::bite_scaffold)
-# 8. 安装可执行程序
-set(CMAKE_INSTALL_PREFIX ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(${PROJECT_NAME} PRIVATE bite_scaffold::bite_scaffold videoplayer)
 install(TARGETS ${PROJECT_NAME} DESTINATION bin)
+install(TARGETS file_client DESTINATION bin)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/client/jj.jpg DESTINATION bin)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/client/movie.mp4 DESTINATION bin)
