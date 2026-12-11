@@ -30,7 +30,7 @@ public:
     // 设置弹幕中文本
     void setBulletScreenText(const QString& content);
     // 设置弹幕用户头像
-    void setBulletScreenIcon(QPixmap& pixmap);
+    void setBulletScreenIcon(const QPixmap& pixmap);
     // 给弹幕添加动画
     void setBulletScreenAnimal(int x, int duration);
     // 开启动画

@@ -42,6 +42,7 @@ void HomePageWidget::resetTags(const QList<QString> &tags)
     QPushButton* tag = buildSelectBtn(ui->labels, "#666666", "标签");
     tag->setObjectName("tagBtn");
     ui->labelHLayout->addWidget(tag);
+    connect(tag, &QPushButton::clicked, this, &HomePageWidget::onTagsBtnClicked);
 
     // 创建具体每个标签
     for (auto& tagText : tags)
@@ -149,6 +150,7 @@ void HomePageWidget::initKindsAndTags()
     QPushButton* kindBtn = buildSelectBtn(ui->classifys, "#3ECEFF", "分类");
     kindBtn->setObjectName("kindBtn");
     ui->classifyHLayout->addWidget(kindBtn);
+    connect(kindBtn, &QPushButton::clicked, this, &HomePageWidget::onKindsBtnClicked);
 
     // 具体的分类按钮
     for (auto& kind : kinds)
@@ -163,12 +165,6 @@ void HomePageWidget::initKindsAndTags()
     }
 
     ui->classifyHLayout->setSpacing(8);
-
-    // 分类和该分类下所有标签映射
-    auto tags = kindAndTagPtr->getTagsByKind(kinds[0]).keys();
-
-    // 创建分类下的所有标签, 默认情况下创建的0个分类下的标签
-    resetTags(tags);
 }
 
 void HomePageWidget::onKindBtnClicked(QPushButton *clickedKindBtn)
@@ -257,6 +253,65 @@ void HomePageWidget::onTagBtnClicked(QPushButton *clickedTagBtn)
     }
     videoListStyle = TagStyle;
     dataCenter->getAllVideoListInTagAsync(kindAndTagPtr->getTagId(curKind, curTag));
+}
+
+void HomePageWidget::onKindsBtnClicked()
+{
+    // 只展示分类按钮不展示标签按钮，将所有标签按钮删除掉
+    QList<QPushButton*> tagBtns = ui->labels->findChildren<QPushButton*>();
+    for (auto& tagBtn : tagBtns)
+    {
+        ui->labelHLayout->removeWidget(tagBtn);
+        delete tagBtn;
+    }
+
+    // 先清空界面上的旧视频数据
+    clearLayoutVideos();
+
+    // 将所有分类按钮样式设置为未点击样式
+    QList<QPushButton*> kindBtns = ui->classifys->findChildren<QPushButton*>();
+    for (auto& kindBtn : kindBtns)
+    {
+        kindBtn->setStyleSheet("color: #222222;");
+    }
+
+    // 让文本为分类的按钮高亮
+    QPushButton* kind = ui->classifys->findChild<QPushButton*>("kindBtn");
+    kind->setStyleSheet("background-color: #F1FDFF;"
+                        "color: #3ECEFF;");
+
+    // 分类按钮点击，获取所有视频列表
+    curKind = "";
+    curTag = "";
+    videoListStyle = AllStyle;
+    auto dataCenter = model::DataCenter::getInstance();
+    dataCenter->getAllVideoListAsync();
+}
+
+void HomePageWidget::onTagsBtnClicked()
+{
+    // 文本为标签的按钮点击，获取该标签所在分类下的是有视频列表
+    // 先清空界面上的旧视频数据
+    clearLayoutVideos();
+
+    // 重置所有标签按钮的样式，选中文本为标签的按钮
+    QList<QPushButton*> tagBtns = ui->classifys->findChildren<QPushButton*>();
+    for (auto& tagBtn : tagBtns)
+    {
+        tagBtn->setStyleSheet("color: #666666;");
+    }
+
+    // 让文本为分类的按钮高亮
+    QPushButton* tag = ui->labels->findChild<QPushButton*>("tagBtn");
+    tag->setStyleSheet("background-color: #F1FDFF;"
+                        "color: #3ECEFF;");
+
+    // 分类按钮点击，获取所有视频列表
+    curTag = "";
+    videoListStyle = KindStyle;
+    auto dataCenter = model::DataCenter::getInstance();
+    auto kindAndTagPtr = dataCenter->getKindAndTagsClassPtr();
+    dataCenter->getAllVideoListInKindAsync(kindAndTagPtr->getKindId(curKind));
 }
 
 void HomePageWidget::onTopBtnClicked()

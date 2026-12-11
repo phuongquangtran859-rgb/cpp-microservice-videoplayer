@@ -170,6 +170,9 @@ namespace model
         QString userCTime; // 用户创建的时间
         QString avatarFileId; // 用户头像id
 
+        // 保存用户头像数据，该字段发送给服务器，只是客户端自己使用
+        QByteArray userAvatarData; // 用户头像数据
+
         // Json对象转换为UserInfo结构
         void loadUserInfo(const QJsonObject& userInfoJson);
         // 检测用户是否为B端用户

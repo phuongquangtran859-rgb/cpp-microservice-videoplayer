@@ -129,20 +129,21 @@ static QString hideEmail(const QString& email)
 static QString formatDate(const QString& dateStr)
 {
     // 定义输入格式
-    QString inputFormat = "yyyy-MMM-dd";
+    QString inputFormat = "yyyy-MMM-dd HH:mm:ss";
 
     // 定义输出格式
-    QString outputFormat = "M-dd";
+    QString outputFormat = "M-dd HH:mm:ss";
 
     // 使用 QDate::fromString 解析日期
-    QDate date = QDate::fromString(dateStr, inputFormat);
+    const QString datePart = dateStr.trimmed();
+    QDateTime date = QDateTime::fromString(datePart, inputFormat);
 
     QString newDate;
     if (date.isValid())
     {
         // 使用 toString 转换为新的格式
         newDate = date.toString(outputFormat);
-        LOG()<<dateStr<<"-"<<newDate;
+        LOG() << datePart << "-" << newDate;
     }
     else
     {

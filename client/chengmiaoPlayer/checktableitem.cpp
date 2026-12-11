@@ -16,6 +16,7 @@ CheckTableItem::CheckTableItem(QWidget *parent, const model::VideoInfo& videoInf
     ui->videoUserId->setText(videoInfo.userId);
     ui->nickNameLabel->setText(videoInfo.nickName);
     ui->videoTitleLabel->setText(videoInfo.videoTitle);
+    ui->videoTitleLabel->setAlignment(Qt::AlignCenter);
     // 根据视频状态设置审核者，未审核时审核者为--
     if (model::waitForChecking == videoInfo.videoStatus)
     {

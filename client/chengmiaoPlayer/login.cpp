@@ -59,10 +59,7 @@ Login::Login(QWidget *parent)
 
     // 获取邮箱验证码成功
     auto dataCenter = model::DataCenter::getInstance();
-    connect(dataCenter, &model::DataCenter::getAuthcodeDone, this, [=](const QString& authcodeId) {
-        this->authcodeId = authcodeId;
-        LOG() << "获取短信验证码!!!";
-    });
+    connect(dataCenter, &model::DataCenter::getAuthcodeDone, this, &Login::onAuthcodeDone);
 
     // 短信登录成功
     connect(dataCenter, &model::DataCenter::loginWithMessageDone, this, [=]() {

@@ -107,6 +107,8 @@ private:
     bool isUpdatePlayNum =  false; // 是否更新播放次数
     bool isLike = false; // 标记点赞信息是否被更改过
     int64_t likeCount; // 标记点赞数
+
+    QByteArray loginUserAvatar;
 };
 
 #endif // PLAYERPAGE_H

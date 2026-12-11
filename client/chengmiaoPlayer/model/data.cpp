@@ -198,7 +198,7 @@ namespace model
         }
         // 身份类型：B端用户 C端用户
         identityType.clear();
-        QJsonArray identityTypeArray = userInfoJson["identityType"].toArray();
+        QJsonArray identityTypeArray = userInfoJson["identifyType"].toArray();
         for (int i = 0; i < identityTypeArray.size(); i++)
         {
             identityType.append(identityTypeArray[i].toInt());

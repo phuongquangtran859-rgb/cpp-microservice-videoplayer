@@ -99,7 +99,7 @@ namespace model
         void setAvatarAsync(const QString& fileId);
         // 获取用户视频列表: 当前用户 或 其他用户
         // userId: 空表示获取当前用户视频列表  否则获取其他用户视频列表
-        void getUserVideoListAsync(const QString& userId, int pageIndex, const QString& whichPage);
+        void getUserVideoListAsync(const QString& userId, int pageIndex, VideoStatus videoStatus, const QString& whichPage);
         // 删除视频
         void deleteVideoAsync(const QString& videoId);
         // 关注用户
@@ -227,7 +227,7 @@ namespace model
 
     private:
         // 获取服务器地址
-        const QString serverURL = "http://127.0.0.1:8000";
+        QString serverUrl;
         static DataCenter* instance;
         // 分类和标签实例指针
         KindAndTag* kindsAndTags = nullptr;

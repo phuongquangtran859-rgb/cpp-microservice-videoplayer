@@ -112,6 +112,8 @@ void RoleTable::onQueryBtnClicked()
     }
     else
     {
+        LOG() << "查询按钮点击";
+        adminStatus = static_cast<model::AdminStatus>(ui->userStatus->currentIndex());
         getAdminList(1);
     }
 }
@@ -161,16 +163,16 @@ void RoleTable::getAdminList(int page)
     adminList->adminInfos.clear();
 
     // 如果邮箱不空，优先按照邮箱获取管理员信息，否则按照状态获取
-    QString phoneNumber = ui->email->text();
-    if (!phoneNumber.isEmpty())
+    QString email = ui->email->text();
+    if (!email.isEmpty())
     {
         // 校验邮箱格式是否有误
-        if (phoneNumber.length() != 11)
+        if (!ui->email->hasAcceptableInput())
         {
-            Toast::showMessage("输入手机号有误，请重新输入!!!");
+            Toast::showMessage("输入邮箱有误!!!");
             return;
         }
-        dataCenter->getAdminInfoByEmailAsync(phoneNumber);
+        dataCenter->getAdminInfoByEmailAsync(email);
     }
     else
     {

@@ -4,6 +4,9 @@
 #include <QStandardPaths>
 #include <QDir>
 #include <QJsonDocument>
+#include <QFileInfo>
+#include <QSettings>
+#include "../util.h"
 
 namespace model
 {
@@ -11,7 +14,7 @@ namespace model
 
     const QString &DataCenter::getServerUrl() const
     {
-        return serverURL;
+        return serverUrl;
     }
 
     DataCenter::DataCenter(QObject *parent)
@@ -20,6 +23,8 @@ namespace model
     {
         // 将JSON中的数据读取到文件
         loadDataFile();
+        // 将serverurl交给httpClient
+        httpClient.setHTTPURL(serverUrl);
     }
 
     void DataCenter::initDataFile()
@@ -140,6 +145,18 @@ namespace model
         }
 
         // 加载服务器的配置信息：ip地址 和 端口号-config.ini文件保存在exe所在目录
+        QDir dir(QDir::currentPath());
+        QString configPath = dir.absolutePath();
+        configPath += "/config.ini";
+
+        // 读取ini文件中信息
+        QSettings config(configPath, QSettings::IniFormat);
+        config.beginGroup("server"); // 进入server节
+        serverUrl += "http://";
+        serverUrl += config.value("serverIp").toString(); // 获取服务器id并拼接到url
+        serverUrl += ":";
+        serverUrl += config.value("serverport").toString(); // 读取服务器端口号并拼接到url
+        LOG() << serverUrl;
     }
 
     const KindAndTag *DataCenter::getKindAndTagsClassPtr()
@@ -495,9 +512,9 @@ namespace model
         httpClient.setAvatar(fileId);
     }
 
-    void DataCenter::getUserVideoListAsync(const QString &userId, int pageIndex, const QString& whichPage)
+    void DataCenter::getUserVideoListAsync(const QString &userId, int pageIndex, VideoStatus videoStatus, const QString& whichPage)
     {
-        httpClient.getUserVideoList(userId, pageIndex, whichPage);
+        httpClient.getUserVideoList(userId, pageIndex, videoStatus, whichPage);
     }
 
     void DataCenter::deleteVideoAsync(const QString &videoId)

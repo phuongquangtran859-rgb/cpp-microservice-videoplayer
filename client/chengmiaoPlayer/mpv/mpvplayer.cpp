@@ -44,6 +44,14 @@ MpvPlayer::MpvPlayer(QWidget *videoRenderWnd, QObject *parent)
         mpv_set_option_string(mpv, "ao", "null");
     }
 
+    // 初始化mpv实例
+    if (mpv_initialize(mpv) < 0)
+    {
+        LOG() << "初始化mpv失败";
+        mpv_destroy(mpv);
+        throw std::runtime_error("init mpv instance failed!!!");
+    }
+
     // 注册需要监控的时间
     // mpv中常⻅时间
     /* duration：视频的总时⻓
@@ -60,28 +68,8 @@ MpvPlayer::MpvPlayer(QWidget *videoRenderWnd, QObject *parent)
 
     // 设置mpv内部事件触发时的回到函数wakeup
     // 通过应用程序的主事件循环处理mpv事件
-    connect(this, &MpvPlayer::mpvEvents,
-            this, &MpvPlayer::onMpvEvents, Qt::QueuedConnection);
+    connect(this, &MpvPlayer::mpvEvents, this, &MpvPlayer::onMpvEvents, Qt::QueuedConnection);
     mpv_set_wakeup_callback(mpv, wakeup, this);
-
-    // 初始化mpv实例
-    if (mpv_initialize(mpv) < 0)
-    {
-        LOG() << "初始化mpv失败";
-        mpv_destroy(mpv);
-        throw std::runtime_error("init mpv instance failed!!!");
-    }
-
-    // 在 Qt 销毁窗口前停止 mpv 线程，释放视频渲染资源
-    connect(QCoreApplication::instance(), &QCoreApplication::aboutToQuit,
-            this, [this]() {
-        if (mpv)
-        {
-            mpv_set_wakeup_callback(mpv, nullptr, nullptr);
-            mpv_terminate_destroy(mpv);
-            mpv = nullptr;
-        }
-    });
 }
 
 MpvPlayer::~MpvPlayer()
@@ -89,7 +77,6 @@ MpvPlayer::~MpvPlayer()
     // 先撤销唤醒回调，再等待 mpv 线程退出。
     if (mpv)
     {
-        mpv_set_wakeup_callback(mpv, nullptr, nullptr);
         mpv_terminate_destroy(mpv);
         mpv = nullptr;
     }
@@ -212,7 +199,7 @@ void MpvPlayer::handleMpvEvent(mpv_event *event)
             double segmentCurrentTime = 0;
             mpv_get_property(mpv, "time-pos", MPV_FORMAT_DOUBLE, &segmentCurrentTime);
 
-            curPlayTime = (int64_t)(segmentStartTime + segmentCurrentTime - 1);
+            curPlayTime = (int64_t)(segmentStartTime + segmentCurrentTime);
             LOG() << curPlayTime;
 
             // 发生信号，通知界面更新当前播放时间

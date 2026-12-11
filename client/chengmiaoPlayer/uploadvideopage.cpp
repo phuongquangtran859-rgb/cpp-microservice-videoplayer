@@ -156,7 +156,7 @@ void UploadVideoPage::onLineEditTextChanged(const QString &text)
     else
     {
         LOG() << "视频标题超过80个字";
-        ui->leftWord->setText(text.mid(0, 80));
+        ui->videoTitle->setText(text.mid(0, 80));
     }
 }
 
