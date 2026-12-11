@@ -1,0 +1,147 @@
+[
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/base.pb.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/base.pb.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/base.pb.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data-odb.cxx.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/data-odb.cxx",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/data-odb.cxx"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/file.pb.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/file.pb.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/file.pb.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/http.pb.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/http.pb.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/http.pb.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/message.pb.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/message.pb.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/message.pb.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/user.pb.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/user.pb.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/user.pb.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/video.pb.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/build/video.pb.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/video.pb.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/common/error.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/common/error.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/common/error.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/data.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/data.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/data.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/file.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/file.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/file.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/follow.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/follow.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/follow.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/permission_role.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/permission_role.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/permission_role.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/remove_cache.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/remove_cache.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/remove_cache.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/session.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/session.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/session.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/user.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/user.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/user.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/user_count.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/user_count.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/user_count.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/user_identify_role.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/user_identify_role.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/user_identify_role.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -isystem /usr/include/bite_scaffold  -g -std=c++17 -o CMakeFiles/videoplayer.dir/data/verify_code.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/data/verify_code.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/data/verify_code.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/file_server.dir/source/main.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/main.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/main.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/file_server.dir/source/svc_data.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_data.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_data.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/file_server.dir/source/svc_mq.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_mq.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_mq.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/file_server.dir/source/svc_rpc.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_rpc.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_rpc.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/file_server.dir/source/svc_server.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_server.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/source/svc_server.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_file -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/file_client.dir/client/test.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/client/test.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_file/client/test.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/user_server.dir/source/main.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/main.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/main.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/user_server.dir/source/svc_data.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_data.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_data.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/user_server.dir/source/svc_rpc.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_rpc.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_rpc.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/user_server.dir/source/svc_server.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_server.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_server.cc"
+},
+{
+  "directory": "/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user",
+  "command": "/usr/bin/c++  -I/home/dev/workspace/cpp-microservice-videoplayer/server/common -I/home/dev/workspace/cpp-microservice-videoplayer/server/data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../common -I/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/../data -I/home/dev/workspace/cpp-microservice-videoplayer/server/build/svc_user -isystem /usr/include/bite_scaffold  -g -std=c++17 -g -std=c++17 -o CMakeFiles/user_server.dir/source/svc_sync.cc.o -c /home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_sync.cc",
+  "file": "/home/dev/workspace/cpp-microservice-videoplayer/server/svc_user/source/svc_sync.cc"
+}
+]
