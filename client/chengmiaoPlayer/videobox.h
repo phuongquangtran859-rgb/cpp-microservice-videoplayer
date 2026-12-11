@@ -53,6 +53,7 @@ private:
     model::VideoInfo videoInfo;
     QPixmap videoCoverImage; // 视频封面画图
     QPixmap userAvatar; // 用户头像
+    bool waitingForBarrage = false;
 };
 
 #endif // VIDEOBOX_H

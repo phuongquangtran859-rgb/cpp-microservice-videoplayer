@@ -10,6 +10,8 @@ CheckTable::CheckTable(QWidget *parent)
     , ui(new Ui::CheckTable)
 {
     ui->setupUi(this);
+    ui->layout->setAlignment(Qt::AlignTop);
+    ui->layout->setSpacing(0);
     ui->videoStatus->addItem("全部分类");
     ui->videoStatus->addItem("待审核");
     ui->videoStatus->addItem("审核通过");
@@ -18,7 +20,7 @@ CheckTable::CheckTable(QWidget *parent)
     ui->videoStatus->addItem("转码中");
 
     // 给视频用户编辑框添加限制
-    QRegularExpression regExp("^[0-9]+$");
+    QRegularExpression regExp("^[0-9A-Za-z_]+$");
     QValidator* validator = new QRegularExpressionValidator(regExp, this);
     // 将正则表达式校验器设置到编辑框中，用户在userIdEdit中输入的内容就会被验证是否符合正则表达式的规则
     ui->userIdEdit->setValidator(validator);
@@ -109,12 +111,11 @@ void CheckTable::getVideoList(int page)
             return;
         }
         // 获取所有状态
-        dataCenter->getUserVideoListAsync(userId, page, "checkPage");
+        dataCenter->getUserVideoListAsync(userId, page, videoStatus, "checkPage");
     }
     else
     {
         // 获取状态视频列表
-        model::VideoStatus videoStatus = static_cast<model::VideoStatus>(ui->videoStatus->currentIndex());
         dataCenter->getStatusVideoListAsync(videoStatus, page);
     }
 }
@@ -151,7 +152,8 @@ void CheckTable::onResetBtnClicked()
                                 "font-size: 14px;"
                                 "color: #222222;");
     ui->userIdEdit->setText("");
-    ui->videoStatus->setCurrentText(0);
+    ui->videoStatus->setCurrentIndex(0);
+    videoStatus = model::noStatus;
 
     // 获取视频列表
     auto dataCenter = model::DataCenter::getInstance();
@@ -192,6 +194,7 @@ void CheckTable::onQueryBtnClicked()
     }
     else
     {
+        videoStatus = static_cast<model::VideoStatus>(ui->videoStatus->currentIndex());
         getVideoList(1);
     }
 }

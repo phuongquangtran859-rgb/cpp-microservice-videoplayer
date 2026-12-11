@@ -42,6 +42,20 @@ RoleTableItem::RoleTableItem(QWidget *parent, const model::AdminInfo& adminInfo,
         // 修改状态按钮的样式
         ui->statusButton->setStyleSheet(styleSheet[ui->statusButton->text()]);
         ui->commentLabel->setText(this->adminInfo.userMemo);
+
+        // 该信号触发，说明管理员信息已经将其同步到服务器
+        // 本地DataCenter中保存的管理员信息页也需要同步过来
+        auto adminLists = dataCenter->getAdminList()->adminInfos;
+        for (auto& admin : adminLists)
+        {
+            if (admin.userId == adminId)
+            {
+                admin.nickname = this->adminInfo.nickname;
+                admin.userStatus = this->adminInfo.userStatus;
+                admin.userMemo = this->adminInfo.userMemo;
+                break;
+            }
+        }
     });
 }
 
@@ -66,7 +80,7 @@ void RoleTableItem::updateUI(int seqNumber)
         ui->roleLabel->setText("超级管理员");
         ui->delBtn->hide();
         ui->editBtn->setText("--");
-        ui->editBtn->move(1145, 25);
+        ui->editBtn->move(1170, 25);
         ui->editBtn->setEnabled(false);
         ui->editBtn->setStyleSheet(styleSheet["--"]);
     }
@@ -91,7 +105,7 @@ void RoleTableItem::updateUI(int seqNumber)
     ui->statusButton->setStyleSheet(styleSheet[ui->statusButton->text()]);
     // 备注
     ui->commentLabel->setText(adminInfo.userMemo);
-    ui->statusButton->setEnabled(adminInfo.roleType != model::SuperAdmin);
+    ui->statusButton->setEnabled(false);
 }
 
 void RoleTableItem::initStyleSheet()

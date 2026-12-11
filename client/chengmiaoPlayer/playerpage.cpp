@@ -10,6 +10,7 @@
 #include <QHideEvent>
 #include <QMoveEvent>
 #include <QResizeEvent>
+#include <QTimer>
 
 PlayerPage::PlayerPage(const model::VideoInfo& videoInfo, QWidget *parent)
     : QWidget(parent)
@@ -45,6 +46,7 @@ PlayerPage::PlayerPage(const model::VideoInfo& videoInfo, QWidget *parent)
     connect(ui->speedBtn, &QPushButton::clicked, this, &PlayerPage::onSpeedBtnClicked);
     connect(ui->likeImageBtn, &QPushButton::clicked, this, &PlayerPage::onLikeImageBtnClicked);
     connect(ui->playBtn, &QPushButton::clicked, this, &PlayerPage::onplayBtnClicked);
+    connect(ui->userAvatar, &QPushButton::clicked, this, &PlayerPage::onUserAvatarBtnClicked);
     connect(playSpeed, &PlaySpeed::setPlaySpeed, this, &PlayerPage::onplaySpeedChanged);
     connect(volume, &Volume::setVolume, this, &PlayerPage::onsetVolume);
     connect(ui->videoSlider, &PlaySlider::setPlayProgress, this, &PlayerPage::onsetPlayProgress);
@@ -53,7 +55,6 @@ PlayerPage::PlayerPage(const model::VideoInfo& videoInfo, QWidget *parent)
     connect(mpvPlayer, &MpvPlayer::endOfPlaylist, this, &PlayerPage::onEndOfPlaylist);
     connect(ui->bulletScreenBtn, &QPushButton::clicked, this, &PlayerPage::onBulletScreenClicked); // 开启弹幕
     connect(ui->bulletScreenText, &BarrageEdit::sendBulletScreen, this, &PlayerPage::onsendBulletScreenBtnClicked); // 发送弹幕
-    connect(ui->userAvatar, &QPushButton::clicked, this, &PlayerPage::onUserAvatarBtnClicked);
 
     likeCount = videoInfo.likeCount;
     auto dataCenter = model::DataCenter::getInstance();
@@ -306,6 +307,12 @@ void PlayerPage::showBulletScreen()
     // 1. 获取当前playTime点的所有屏幕
     QList<model::BarrageInfo> bulletScreenList = barrages.value(mpvPlayer->getPlayTime());
     BulletScreenItem* bsItem = nullptr;
+
+    // 获取当前登录用户ID
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    QString logUserId = myselfInfo->userId;
+
     // 2. 将弹幕显示出来
     int xTop, xMiddle, xBottom;
     xTop = xMiddle = xBottom = top->width();
@@ -345,6 +352,11 @@ void PlayerPage::showBulletScreen()
             bsItem->setBulletScreenAnimal(xBottom + 2 * 18, duration);
             xBottom += bsItem->width() + 4 * 18; // // 同一行间隔4个汉字，因为字体大小为18px，因此4*18，就是4个汉字的宽度
         }
+        // 检测如果是当前用户发送的弹幕，显示弹幕时需要加上用户头像
+        if (bsInfo.userId == logUserId)
+        {
+            bsItem->setBulletScreenIcon(makeCircleIcon(loginUserAvatar, 13).pixmap(26, 26));
+        }
         bsItem->startAnimal();
 
     }
@@ -353,11 +365,16 @@ void PlayerPage::showBulletScreen()
 void PlayerPage::updateVideoInfoUI()
 {
     // 设置视频标题
-    ui->videoTitle->setText(videoInfo.videoTitle);
+    constexpr int maxTitleLength = 50;
+    const QString& title = videoInfo.videoTitle;
+    const bool tooLong = title.size() > maxTitleLength;
+    ui->videoTitle->setText(
+        tooLong ? title.left(maxTitleLength) + QStringLiteral("...") : title);
+    ui->videoTitle->setToolTip(tooLong ? title : QString());
     // 设置用户昵称
     ui->userNikeName->setText(videoInfo.nickName);
     // 设置视频的上传时间
-    ui->loadupTime->setText(videoInfo.videoUpTime);
+    ui->loadupTime->setText(formatDate(videoInfo.videoUpTime));
     // 设置点赞数
     // 点赞数：小于一万直接显示数字 大于等于1万，比如：12345 1.23万
     ui->likeNum->setText(intToString(videoInfo.likeCount));
@@ -492,10 +509,11 @@ void PlayerPage::onsendBulletScreenBtnClicked(const QString &text)
         Toast::showMessage("请打开弹幕开关...");
         return;
     }
+    // 构造播放页面显示的弹幕元素
     BulletScreenItem* bs = new BulletScreenItem(top);
-    QPixmap pixmap(":/images/homePage/touxiang.png");
-    bs->setBulletScreenIcon(pixmap);
     bs->setBulletScreenText(text);
+    // 发送弹幕时，使用当前登录用户的头像
+    bs->setBulletScreenIcon(makeCircleIcon(loginUserAvatar, 13).pixmap(26, 26));
     int duration = 10000 * width() / (double)(30 * 18 + 1450);
     bs->setBulletScreenAnimal(top->width(), duration);
     bs->startAnimal();
@@ -504,10 +522,14 @@ void PlayerPage::onsendBulletScreenBtnClicked(const QString &text)
     model::BarrageInfo barrageInfo;
     barrageInfo.playTime = mpvPlayer->getPlayTime();
     barrageInfo.text = text;
-    barrageInfo.userId = videoInfo.userId;
+    barrageInfo.userId = myselfInfo->userId;
     dataCenter->loadupBarrageAsync(videoInfo.videoId, barrageInfo);
 
     // 将发送的弹幕在本地缓存一份
+    auto& barrageDatas = dataCenter->getBarrageData();
+    barrageDatas[barrageInfo.playTime].push_back(barrageInfo);
+    // 清空弹幕编辑框
+    ui->bulletScreenText->setText("");
 }
 
 void PlayerPage::onQuitBtnClicked()
@@ -546,10 +568,34 @@ void PlayerPage::onQuitBtnClicked()
 
 void PlayerPage::onUserAvatarBtnClicked()
 {
+#if 0
     // 关闭当前窗口
     onQuitBtnClicked();
     // 让chengmiaoPlayer切换页面
     chengmiaoPlayer::getInstance()->switchToUserInfoPage(videoInfo.userId);
+#endif
+
+    auto dataCenter = model::DataCenter::getInstance();
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo->isTempUser())
+    {
+        Toast::showMessage("请先登录或注册!!!");
+        QTimer* timer = new QTimer;
+        timer->setInterval(2000);
+        connect(timer, &QTimer::timeout, this, [=] {
+            onQuitBtnClicked();
+            chengmiaoPlayer::getInstance()->switchToUserInfoPage(videoInfo.userId);
+            delete timer;
+        });
+        timer->start();
+    }
+    else
+    {
+        // 关闭当前窗口
+        onQuitBtnClicked();
+        // 让chengmiaoPlayer切换页面
+        chengmiaoPlayer::getInstance()->switchToUserInfoPage(videoInfo.userId);
+    }
 }
 
 void PlayerPage::moveWindows(const QPoint &point)
@@ -578,15 +624,59 @@ void PlayerPage::startPlaying()
 
     // 视频加载成功之后会立马播放，初始时先将其设置为暂停状态，当用户点击播放按钮之后再让视频播放起来
     mpvPlayer->pause();
+    mpvPlayer->setVolume(volume->getVolume());
 }
 
 void PlayerPage::setUserAvatar(QPixmap &userAvatar)
 {
-    ui->userAvatar->setIcon(QIcon(userAvatar));
+    // ui->userAvatar->setIcon(QIcon(userAvatar));
+    auto* button = ui->userAvatar;
+    const int diameter = qMin(button->width(), button->height());
+
+    const QPixmap source = userAvatar.isNull()
+                               ? QPixmap(":/images/myself/defaultAvatar.png")
+                               : userAvatar;
+
+    if (diameter <= 0 || source.isNull())
+        return;
+
+    // 取原图中央的正方形，保持头像比例。
+    const int side = qMin(source.width(), source.height());
+    const QRectF crop((source.width() - side) / 2.0,
+                      (source.height() - side) / 2.0, side, side);
+
+    const qreal dpr = button->devicePixelRatioF();
+    const int pixels = qMax(1, qRound(diameter * dpr));
+    QPixmap avatar(pixels, pixels);
+    avatar.fill(Qt::transparent);
+
+    {
+        QPainter painter(&avatar);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+
+        const QRectF target(0, 0, pixels, pixels);
+        QPainterPath circle;
+        circle.addEllipse(target);
+        painter.setClipPath(circle);
+        painter.drawPixmap(target, source, crop);
+    }
+
+    avatar.setDevicePixelRatio(dpr);
+    button->setStyleSheet("QPushButton#userAvatar { border: none; padding: 0; background: transparent; }");
+    button->setIconSize(QSize(diameter, diameter));
+    button->setIcon(QIcon(avatar));
 }
 
 void PlayerPage::buildBulletScreenData()
 {
     auto dataCenter = model::DataCenter::getInstance();
     barrages = dataCenter->getBarrageData();
+
+    // 获取当前登录的用户头像
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (myselfInfo)
+    {
+        loginUserAvatar = myselfInfo->userAvatarData;
+    }
 }

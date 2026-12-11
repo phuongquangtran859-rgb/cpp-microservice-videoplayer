@@ -44,6 +44,10 @@ private slots:
     void onKindBtnClicked(QPushButton* clickedKindBtn);
     // 标签按钮点击
     void onTagBtnClicked(QPushButton* clickedTagBtn);
+    // 文本为分类的按钮点击
+    void onKindsBtnClicked();
+    // 文本为标签的按钮点击
+    void onTagsBtnClicked();
     // 置顶按钮点击
     void onTopBtnClicked();
     // 刷新按钮点击

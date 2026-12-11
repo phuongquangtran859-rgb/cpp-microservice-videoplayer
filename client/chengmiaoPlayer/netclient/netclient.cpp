@@ -8,14 +8,17 @@
 #include <QJsonDocument>
 #include <QStandardPaths>
 #include <QUrlQuery>
+#include <QPointer>
 
 namespace network
 {
     NetClient::NetClient(model::DataCenter* dataCenter)
         : dataCenter(dataCenter)
+    {}
+
+    void NetClient::setHTTPURL(const QString &HTTP_URL)
     {
-        // 获取服务器地址
-        HTTP_URL = dataCenter->getServerUrl();
+        this->HTTP_URL = HTTP_URL;
     }
 
     // 请求URL post /hello
@@ -206,7 +209,7 @@ namespace network
         auto videoListPtr = dataCenter->getVideoListPtr();
         QJsonObject reqBody;
         reqBody["sessionId"] = dataCenter->getLoginSessionId();
-        reqBody["videoTypeId"] = tagId;
+        reqBody["videoTag"] = tagId;
         reqBody["pageIndex"] = videoListPtr->getPageIndex();
         reqBody["pageCount"] = model::VideoList::PAGE_COUNT;
         videoListPtr->setPageIndex(videoListPtr->getPageIndex() + 1);
@@ -692,7 +695,7 @@ namespace network
         });
     }
 
-    void NetClient::getUserVideoList(const QString &userId, int pageIndex, const QString& whichPage)
+    void NetClient::getUserVideoList(const QString &userId, int pageIndex, model::VideoStatus videoStatus, const QString& whichPage)
     {
         // 1. 构造请求体
         QJsonObject reqBody;
@@ -708,6 +711,7 @@ namespace network
         }
         reqBody["pageIndex"] = pageIndex;
         reqBody["pageCount"] = model::VideoList::PAGE_COUNT;
+        reqBody["videoStatus"] = videoStatus;
 
         // 2. 发送请求
         QNetworkReply* httpReply = sendHttpRequest("/HttpService/userVideoList", reqBody);

@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include "paginator.h"
+#include "./model/data.h"
 
 namespace Ui {
 class RoleTable;
@@ -37,6 +38,7 @@ private:
     // key为：选中、未选中 value：样式
     QMap<QString, QString> styleSheet;
     int page = 1;
+    model::AdminStatus adminStatus;
 };
 
 #endif // ROLETABLE_H

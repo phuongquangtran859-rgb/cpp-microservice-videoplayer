@@ -25,8 +25,6 @@ VideoBox::VideoBox(const model::VideoInfo& videoInfo, QWidget *parent)
     connect(dataCenter, &model::DataCenter::downloadPhotoDone, this, &VideoBox::getVideoImageDone);
     // 下载用户头像成功
     connect(dataCenter, &model::DataCenter::downloadPhotoDone, this, &VideoBox::getUserAvatarDone);
-    // 获取弹幕数据成功
-    connect(dataCenter, &model::DataCenter::getVideoBarrageDone, this, &VideoBox::getVideoBarrageSuccess);
     // 删除视频按钮点击
     connect(ui->delVideoBtn, &QPushButton::clicked, this, &VideoBox::onMoreBtnClicked);
 }
@@ -80,7 +78,7 @@ void VideoBox::updateVideoInfoUI()
     ui->userNickName->setText(videoInfo.nickName);
 
     // 设置视频上传时间
-    ui->loadupTime->setText(videoInfo.videoUpTime);
+    ui->loadupTime->setText(" . " + formatDate(videoInfo.videoUpTime));
 
     // 设置视频持续时长
     // 12:45
@@ -158,7 +156,14 @@ void VideoBox::onPlayClicked()
 {
     // 先从服务器获取弹幕数据
     auto dataCenter = model::DataCenter::getInstance();
+    // 断开弹幕获取成功所绑定的所有槽函数
+    disconnect(dataCenter, &model::DataCenter::getVideoBarrageDone, nullptr, nullptr);
+    // 获取弹幕成功的信号槽绑定
+    connect(dataCenter, &model::DataCenter::getVideoBarrageDone, this, &VideoBox::getVideoBarrageSuccess);
     dataCenter->getVideoBarrageAsync(videoInfo.videoId);
+
+    // 再播放视频，注意：视频播放实在弹幕获取成功之后
+    // 因此播放实现在获取弹幕成功的槽函数中处理
 }
 
 void VideoBox::getVideoImageDone(const QString &imageId, QByteArray imageData)
