@@ -18,6 +18,11 @@ Volume::~Volume()
     delete ui;
 }
 
+int Volume::getVolume() const
+{
+    return volumeRatio;
+}
+
 bool Volume::eventFilter(QObject *watched, QEvent *event)
 {
     if (ui->volumeBox == watched)

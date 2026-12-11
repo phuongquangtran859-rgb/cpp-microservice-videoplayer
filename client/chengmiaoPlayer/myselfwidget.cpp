@@ -271,7 +271,7 @@ void MyselfWidget::getUserVideoList(const QString &userId, int pageIndex)
         clearVideoList();
     }
 
-    dataCenter->getUserVideoListAsync(userId, pageIndex, "myPage");
+    dataCenter->getUserVideoListAsync(userId, pageIndex, model::putaway, "myPage");
     // pageIndex+1，在获取下一页视频的时候就可以直接使用VideoList中的pageIndex
     userVideoList->setPageIndex(pageIndex + 1);
 }
@@ -339,12 +339,12 @@ void MyselfWidget::onUploadVideoBtnClicked()
     }
     LOG() << fileName;
 
-    // 检测视频大小, 上传视频大小不能超过4G
+    // 检测视频大小, 上传视频大小不能超过1G
     QFileInfo fileInfo(fileName);
     int64_t fileSize = fileInfo.size();
-    if (fileSize > 4 * 1024 * 1024)
+    if (fileSize > 1 * 1024 * 1024 * 1024)
     {
-        LOG() << "视频大小必须小于4G";
+        LOG() << "视频大小必须小于1G";
         return;
     }
 
@@ -432,6 +432,8 @@ void MyselfWidget::getMyselfInfoDone()
     if (myselfInfo->avatarFileId.isEmpty())
     {
         ui->avatarBtn->setIcon(QIcon(":/images/myself/defaultAvatar.png"));
+        // 保存一份默认用户头像
+        myselfInfo->userAvatarData = loadFileToByteArray(":/images/myself/defaultAvatar.png");
     }
     else
     {
@@ -451,6 +453,8 @@ void MyselfWidget::getAvatarDone(const QString &fileId, const QByteArray avatarD
     if (myself != nullptr && myself->avatarFileId == fileId)
     {
         ui->avatarBtn->setIcon(makeCircleIcon(avatarData, ui->avatarBtn->width() / 2));
+        // 保存用户头像数据，加载弹幕时需要用到
+        myself->userAvatarData = avatarData;
     }
 
     // 设置其他用户头像
@@ -487,17 +491,16 @@ void MyselfWidget::getOtherUserInfoDone()
     ui->likeCountLabel->setText(intToString2(otherUserInfo->likeCount));
     ui->playCountLabel->setText(intToString2(otherUserInfo->playCount));
     // 设置关注按钮状态--注意：如果在播放页面点击的用户头像刚好时自己时，跳转过来后则不显示关注按钮
-    // auto myselfInfo = dataCenter->getMyselfInfo();
-    // if (otherUserInfo->userId == myselfInfo->userId)
-    // {
-    //     ui->attentionBtn->hide();
-    // }
-    // else
-    // {
-    //     ui->attentionBtn->show();
-    //     ui->attentionBtn->changeStatus(otherUserInfo->isFollowing);
-    // }
-    ui->attentionBtn->changeStatus(otherUserInfo->isFollowing == 1);
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    if (otherUserInfo->userId == myselfInfo->userId)
+    {
+        ui->attentionBtn->hide();
+    }
+    else
+    {
+        ui->attentionBtn->show();
+        ui->attentionBtn->changeStatus(otherUserInfo->isFollowing);
+    }
     ui->myVideoLabel->setText("TA的视频");
 
     // 4. 更新用户头像
@@ -543,7 +546,9 @@ void MyselfWidget::getUserVideoListDone(const QString &userId)
         int row = i / rowCount;
         int col = i % rowCount;
         VideoBox* videoBox = new VideoBox(userVideoList->videoInfos[i]);
-        ui->layout->addWidget(videoBox, row, col);
+        videoBox->setMaximumWidth(310);
+        videoBox->setFixedHeight(257);
+        ui->layout->addWidget(videoBox, row, col, Qt::AlignTop | Qt::AlignLeft);
         if (userId.isEmpty())
         {
             videoBox->showMoreBtn(true);
@@ -565,7 +570,7 @@ void MyselfWidget::onScrollAreaValueChanged(int value)
     {
         auto dataCenter = model::DataCenter::getInstance();
         auto userVideoList = dataCenter->getUserVideoList();
-        dataCenter->getUserVideoListAsync(userId, userVideoList->getPageIndex(), "myPage");
+        dataCenter->getUserVideoListAsync(userId, userVideoList->getPageIndex(), model::putaway, "myPage");
         userVideoList->setPageIndex(userVideoList->getPageIndex() + 1);
     }
 }
@@ -626,6 +631,10 @@ void MyselfWidget::newAttentionDone()
     ui->fansCountLabel->setText(intToString2(followerCount));
     // 更新DataCenter
     otherUserInfo->followerCount = followerCount;
+
+    // 增加当前用户的关注数
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    myselfInfo->followedCount++;
 }
 
 void MyselfWidget::delAttentionDone()
@@ -638,6 +647,10 @@ void MyselfWidget::delAttentionDone()
     ui->fansCountLabel->setText(intToString2(followerCount));
     // 更新DataCenter
     otherUserInfo->followerCount = followerCount;
+
+    // 取消当前用户的关注数
+    auto myselfInfo = dataCenter->getMyselfInfo();
+    myselfInfo->followedCount--;
 }
 
 void MyselfWidget::logoutDone()

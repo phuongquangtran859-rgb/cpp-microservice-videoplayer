@@ -168,7 +168,7 @@
      <widget class="QPushButton" name="editBtn">
       <property name="geometry">
        <rect>
-        <x>1115</x>
+        <x>1140</x>
         <y>25</y>
         <width>30</width>
         <height>19</height>
@@ -188,7 +188,7 @@
      <widget class="QPushButton" name="delBtn">
       <property name="geometry">
        <rect>
-        <x>1175</x>
+        <x>1200</x>
         <y>25</y>
         <width>30</width>
         <height>19</height>

@@ -77,6 +77,18 @@ QPushButton{
       </property>
       <item>
        <widget class="QLabel" name="videoTitle">
+        <property name="minimumSize">
+         <size>
+          <width>1325</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>1325</width>
+          <height>16777215</height>
+         </size>
+        </property>
         <property name="styleSheet">
          <string notr="true">#videoTitle{
 	font-size:24px;
@@ -604,9 +616,7 @@ QPushButton{
                </size>
               </property>
               <property name="styleSheet">
-               <string notr="true">#userAvatar{
-	border-image:url(&quot;:/images/PlayPage/touxiang.png&quot;);
-}</string>
+               <string notr="true"/>
               </property>
               <property name="text">
                <string/>
@@ -805,7 +815,7 @@ QPushButton{
           <number>34</number>
          </property>
          <property name="bottomMargin">
-          <number>20</number>
+          <number>10</number>
          </property>
          <item>
           <widget class="QLabel" name="videoDesc">

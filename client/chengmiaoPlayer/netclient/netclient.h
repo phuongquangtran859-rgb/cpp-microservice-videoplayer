@@ -17,6 +17,7 @@ namespace network
         Q_OBJECT
     public:
         NetClient(model::DataCenter* dataCenter);
+        void setHTTPURL(const QString& HTTP_URL);
         // 发送hello请求
         void hello();
         // ping请求
@@ -54,7 +55,7 @@ namespace network
         // 设置用户头像id
         void setAvatar(const QString& fileId);
         // 获取用户视频列表
-        void getUserVideoList(const QString& userId, int pageIndex, const QString& whichPage);
+        void getUserVideoList(const QString& userId, int pageIndex, model::VideoStatus videoStatus, const QString& whichPage);
         // 删除视频
         void deleteVideo(const QString& videoId);
         // 关注

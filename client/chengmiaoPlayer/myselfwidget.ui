@@ -135,6 +135,9 @@
            <property name="styleSheet">
             <string notr="true">#nicknameBtn{
 	border:none;
+	font-family:微软雅黑;
+	font-size:18px;
+	color:#222222;
 }</string>
            </property>
            <property name="text">
