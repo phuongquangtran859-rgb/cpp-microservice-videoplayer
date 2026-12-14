@@ -1,3 +1,6 @@
+#include <filesystem>
+#include <hls.h>
+#include <util.h>
 #include "svc_mq.h"
 
 namespace svc_file
@@ -36,9 +39,54 @@ namespace svc_file
                 continue;
             }
             std::string path = file->path(); // 获取存储路径进行删除
+            remove_subfile(path);
             bitefdfs::FDFSClient::remove(path);
             _svc_data->removeFileMeta(msg.file_id(i));
-            DBG("文件删除完毕: {} - {}", msg.file_id(i), path);
+            DBG("文件删除完毕: {}-{}", msg.file_id(i), path);
         }
+    }
+
+    void FileRemoveMQ::remove_subfile(const std::string& path)
+    {
+        // 1. 对path文件路径的后缀名进行判断，是否是".m3u8"，如果不是则返回
+        std::string ext = std::filesystem::path(path).extension();
+        if (ext != ".m3u8")
+        {
+            return;
+        }
+        DBG("要删除的文件是一个M3U8文件, 需要优先删除子文件: {}", path);
+        // 2. 将文件下载到本地，通过M3U8Info解析文件，获取子文件ID
+        std::string tmp_path = "./" + biteutil::Random::code();
+        bool ret = bitefdfs::FDFSClient::download_to_file(path, tmp_path);
+        if (ret == false)
+        {
+            ERR("从FDFS下载文件失败: {}", path);
+            return;
+        }
+        bitehls::M3U8Info m3u8(tmp_path);
+        m3u8.parse();
+        auto ts_pieces = m3u8.pieces();
+        // 3. 遍历子文件ID，删除子文件以及子文件的元信息
+        for (auto& piece : ts_pieces)
+        {
+            // 1. 解析获取文件ID
+            std::string url = piece.second;
+            std::string file_id = url.substr(url.find_last_of("=") + 1);
+            DBG("删除子文件: {}", file_id);
+            // 2. 通过文件ID，获取文件元信息
+            auto file = _svc_data->getFileMeta(file_id);
+            if (!file)
+            {
+                ERR("文件ID[{}]不存在", file_id);
+                continue;
+            }
+            std::string path = file->path(); 
+            // 3. 通过元信息中的文件path，删除FDFS上的文件
+            bitefdfs::FDFSClient::remove(path);
+            // 4. 删除文件元信息
+            _svc_data->removeFileMeta(file_id);
+        }
+        // 5. 删除本地临时文件
+        std::filesystem::remove(tmp_path);
     }
 }

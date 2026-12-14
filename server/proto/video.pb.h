@@ -5195,6 +5195,7 @@ class userVideoListResult PROTOBUF_FINAL :
 
   enum : int {
     kVideoListFieldNumber = 2,
+    kTotalCountFieldNumber = 1,
   };
   // repeated .api_message.VideoInfo videoList = 2;
   int videolist_size() const;
@@ -5214,6 +5215,19 @@ class userVideoListResult PROTOBUF_FINAL :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::api_message::VideoInfo >&
       videolist() const;
 
+  // int32 totalCount = 1;
+  bool has_totalcount() const;
+  private:
+  bool _internal_has_totalcount() const;
+  public:
+  void clear_totalcount();
+  ::PROTOBUF_NAMESPACE_ID::int32 totalcount() const;
+  void set_totalcount(::PROTOBUF_NAMESPACE_ID::int32 value);
+  private:
+  ::PROTOBUF_NAMESPACE_ID::int32 _internal_totalcount() const;
+  void _internal_set_totalcount(::PROTOBUF_NAMESPACE_ID::int32 value);
+  public:
+
   // @@protoc_insertion_point(class_scope:api_message.userVideoListResult)
  private:
   class _Internal;
@@ -5221,8 +5235,10 @@ class userVideoListResult PROTOBUF_FINAL :
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::api_message::VideoInfo > videolist_;
+  ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::api_message::VideoInfo > videolist_;
+  ::PROTOBUF_NAMESPACE_ID::int32 totalcount_;
   friend struct ::TableStruct_video_2eproto;
 };
 // -------------------------------------------------------------------
@@ -14390,6 +14406,34 @@ inline void userVideoListReq::set_videostatus(::PROTOBUF_NAMESPACE_ID::int32 val
 // -------------------------------------------------------------------
 
 // userVideoListResult
+
+// int32 totalCount = 1;
+inline bool userVideoListResult::_internal_has_totalcount() const {
+  bool value = (_has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool userVideoListResult::has_totalcount() const {
+  return _internal_has_totalcount();
+}
+inline void userVideoListResult::clear_totalcount() {
+  totalcount_ = 0;
+  _has_bits_[0] &= ~0x00000001u;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 userVideoListResult::_internal_totalcount() const {
+  return totalcount_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::int32 userVideoListResult::totalcount() const {
+  // @@protoc_insertion_point(field_get:api_message.userVideoListResult.totalCount)
+  return _internal_totalcount();
+}
+inline void userVideoListResult::_internal_set_totalcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _has_bits_[0] |= 0x00000001u;
+  totalcount_ = value;
+}
+inline void userVideoListResult::set_totalcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
+  _internal_set_totalcount(value);
+  // @@protoc_insertion_point(field_set:api_message.userVideoListResult.totalCount)
+}
 
 // repeated .api_message.VideoInfo videoList = 2;
 inline int userVideoListResult::_internal_videolist_size() const {

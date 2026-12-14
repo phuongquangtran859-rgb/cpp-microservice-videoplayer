@@ -1,7 +1,7 @@
 #pragma once
 #include "svc_mq.h"
 #include "svc_data.h"
-#include "message.pb.h"
+#include <message.pb.h>
 #include <bite_scaffold/mq.h>
 #include <bite_scaffold/log.h>
 #include <bite_scaffold/fdfs.h>
@@ -20,6 +20,7 @@ namespace svc_file
     private:
         // 订阅队列消息的回调处理函数：接受消息获取文件ID，删除文件数据和文件元信息
         void callback(const char* body, size_t len);
+        void remove_subfile(const std::string& path);
 
     private:
         // 业务层数据操作对象：获取/删除/新增文件元数据

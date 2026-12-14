@@ -4,8 +4,10 @@ namespace svc_user
 {
     SvcData::SvcData(const std::shared_ptr<sw::redis::Redis>& redis,
             const std::shared_ptr<odb::database>& mysql,
-            const vp_data::RemoveCache::ptr& cache_sync)
-            : _redis(redis), _mysql(mysql), _cache_sync(cache_sync)
+            const vp_sync::CacheSync::ptr& cache_sync)
+            : _redis(redis)
+            , _mysql(mysql)
+            , _cache_sync(cache_sync)
             {}
     // 临时用户登录数据处理: 生成会话ID, 向数据库新增临时会话信息  
     std::string SvcData::tempLogin()
@@ -92,6 +94,7 @@ namespace svc_user
                 ERR("验证信息错误: {}-{}-{}", cid, ssid, code);
                 throw vp_error::VPException(vp_error::VpError::VERIFY_CODE_ERROR);
             }
+            vcd.remove(cid);
             // 2. 判断邮箱是否已注册(未注册则注册+登录 / 已注册则登录)
             vp_data::UserData ud(mtx, _redis, _cache_sync);
             bool ret = ud.isExist(email);

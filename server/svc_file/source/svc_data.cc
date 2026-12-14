@@ -2,22 +2,19 @@
 
 namespace svc_file
 {
-    SvcData::SvcData(const biteodb::mysql_settings& ms, 
-            const biteredis::redis_settings& rs, 
-            const bitemq::MQClient::ptr& mq)
-    {
-        _mysql = biteodb::DBFactory::mysql(ms);
-        _redis = biteredis::RedisFactory::create(rs);
-        _cache_sync = vp_data::RemoveCacheFactory::create(mq, _redis);
-    }
+    SvcData::SvcData(const std::shared_ptr<sw::redis::Redis>& redis, 
+        const std::shared_ptr<odb::database>& mysql, 
+        const vp_sync::CacheSync::ptr& cache_sync)
+        : _redis(redis)
+        , _mysql(mysql)
+        , _cache_sync(cache_sync)
+    {}
     
     std::optional<std::string> SvcData::getSessionUser(const std::string& session_id)
     {   
         try 
         {
             odb::transaction mtx(_mysql->begin());
-            auto rtx = _redis->transaction(false, false);
-            auto r = rtx.redis();
             vp_data::SessionData tbl_session(mtx, _redis, _cache_sync);
             auto ss = tbl_session.selectBySid(session_id);
             mtx.commit();

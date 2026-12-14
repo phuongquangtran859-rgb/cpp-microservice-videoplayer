@@ -1,4 +1,5 @@
 #include "svc_server.h"
+#include <odb.h>
 
 namespace svc_file
 {
@@ -40,9 +41,33 @@ namespace svc_file
         _redis_settings = redis_settings;
         return *this;
     }
-    FileServerBuilder& FileServerBuilder::withMqSettings(const bitemq::declare_settings& mq_settings)
+    FileServerBuilder& FileServerBuilder::withMqDelFileSettings(const std::string& declare_settings)
     {
-        _mq_settings = mq_settings;
+        auto queue_info = biteutil::JSON::unserialize(declare_settings);
+        if (!queue_info)
+        {
+            ERR("queue_info 格式错误");
+            abort();
+        }
+        _del_file_settings.exchange = (*queue_info)["exchange"].asString();
+        _del_file_settings.exchange_type = (*queue_info)["type"].asString();
+        _del_file_settings.queue = (*queue_info)["queue"].asString();
+        _del_file_settings.binding_key = (*queue_info)["binding_key"].asString();
+        return *this;
+    }
+    FileServerBuilder& FileServerBuilder::withMqDelCacheSettings(const std::string& declare_settings)
+    {
+        auto queue_info = biteutil::JSON::unserialize(declare_settings);
+        if (!queue_info)
+        {
+            ERR("queue_info 格式错误");
+            abort();
+        }
+        _del_cache_settings.exchange = (*queue_info)["exchange"].asString();
+        _del_cache_settings.exchange_type = (*queue_info)["type"].asString();
+        _del_cache_settings.queue = (*queue_info)["queue"].asString();
+        _del_cache_settings.binding_key = (*queue_info)["binding_key"].asString();
+        _del_cache_settings.delayed_ttl = (*queue_info)["delayed_ttl"].asInt64() * 1000;
         return *this;
     }
     FileServerBuilder& FileServerBuilder::withFdfsSettings(const bitefdfs::fdfs_settings& fdfs_settings)
@@ -52,14 +77,17 @@ namespace svc_file
     }
     FileServer::ptr FileServerBuilder::build()
     {
+        auto mysql = biteodb::DBFactory::mysql(_mysql_settings);
+        auto redis = biteredis::RedisFactory::create(_redis_settings);
         // 1. 基于mq_url构造MQClient对象
         auto mq_client = bitemq::MQFactory::create<bitemq::MQClient>(_mq_url);
+        auto del_cache = std::make_shared<svc_file::CacheDelete>(redis, mq_client, _del_cache_settings);
         // 2. 基于mysql_settings & redis_settings & mq_client构造SvcData对象
-        auto avc_data = std::make_shared<SvcData>(_mysql_settings, _redis_settings, mq_client);
+        auto avc_data = std::make_shared<SvcData>(redis, mysql, del_cache);
         // 3. 基于fdfs_settings初始化FASTDFS客户端全局配置
         bitefdfs::FDFSClient::init(_fdfs_settings);
         // 4. 基于SvcData & mq_settings构造FileRemoveMQ对象
-        auto file_remove_mq = std::make_shared<FileRemoveMQ>(avc_data, mq_client, _mq_settings);
+        auto file_remove_mq = std::make_shared<FileRemoveMQ>(avc_data, mq_client, _del_file_settings);
         // 5. 基于reg_settings构造SvcProvider对象
         auto provider = std::make_shared<bitesvc::SvcProvider>(_reg_settings.registry_center_addr, 
             _reg_settings.service_name, _reg_settings.service_addr);

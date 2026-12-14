@@ -8,7 +8,6 @@
 #include "../common/error.h"
 
 #include "data.h"
-#include "remove_cache.h"
 #include <data-odb.hxx>
 #include <odb/database.hxx>
 #include <unordered_map>
@@ -19,7 +18,7 @@ namespace vp_data
     {
     public:
         using ptr = std::shared_ptr<UserData>;
-        UserData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync);
+        UserData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const vp_sync::CacheSync::ptr& sync);
         // 新增用户信息（用户ID，邮箱）
         void insert(const std::string& uid, const std::string email);
         // 邮箱是否已注册指定身份
@@ -90,6 +89,6 @@ namespace vp_data
         static const std::string _key_reg_time;
         odb::database& _mysql;
         std::shared_ptr<sw::redis::Redis> _redis;
-        RemoveCache::ptr _sync;
+        vp_sync::CacheSync::ptr _sync;
     };
 }

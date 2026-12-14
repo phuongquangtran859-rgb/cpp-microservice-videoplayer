@@ -1,5 +1,0 @@
-/home/dev/workspace/cpp-microservice-videoplayer/server/build/bin/file_server
-/home/dev/workspace/cpp-microservice-videoplayer/server/build/bin/file_client
-/home/dev/workspace/cpp-microservice-videoplayer/server/build/bin/jj.jpg
-/home/dev/workspace/cpp-microservice-videoplayer/server/build/bin/movie.mp4
-/home/dev/workspace/cpp-microservice-videoplayer/server/build/bin/user_server

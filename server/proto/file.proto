@@ -92,6 +92,6 @@ service FileService
 {
     rpc uploadPhoto(UploadImageReq) returns (UploadImageRsp);
     rpc downloadPhoto(DownloadImageReq) returns (DownloadImageRsp);
-    rpc uploadVideo(UploadVideoReq) returns (UploadVideoRsp);
+    rpc uploadVideo(HttpUploadVideoReq) returns (HttpUploadVideoRsp);
     rpc downloadVideo(DownloadVideoReq) returns (DownloadVideoRsp);
 };

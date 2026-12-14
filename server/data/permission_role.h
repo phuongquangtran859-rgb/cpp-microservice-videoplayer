@@ -8,6 +8,7 @@
 #include "../common/error.h"
 
 #include "data.h"
+#include "sync.h"
 #include <data-odb.hxx>
 
 namespace vp_data
@@ -17,7 +18,7 @@ namespace vp_data
     public:
         using ptr = std::shared_ptr<PermissionRoleData>;
         PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis);
-        PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync);
+        PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const vp_sync::CacheSync::ptr& sync);
         // 1. 新增权限角色关系
         void insert(const std::string& url, RoleType role);
         void insert(const std::string& url, std::vector<RoleType>& roles);
@@ -51,6 +52,6 @@ namespace vp_data
         // 缓存操作句柄
         std::shared_ptr<sw::redis::Redis> _redis;
         // 缓存同步对象
-        RemoveCache::ptr _sync;
+        vp_sync::CacheSync::ptr _sync;
     };
 }
