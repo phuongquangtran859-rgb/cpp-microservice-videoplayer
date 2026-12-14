@@ -510,8 +510,9 @@ static void InitDefaultsscc_info_NewAdminReq_user_2eproto() {
   ::api_message::NewAdminReq::InitAsDefaultInstance();
 }
 
-::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<0> scc_info_NewAdminReq_user_2eproto =
-    {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 0, 0, InitDefaultsscc_info_NewAdminReq_user_2eproto}, {}};
+::PROTOBUF_NAMESPACE_ID::internal::SCCInfo<1> scc_info_NewAdminReq_user_2eproto =
+    {{ATOMIC_VAR_INIT(::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase::kUninitialized), 1, 0, InitDefaultsscc_info_NewAdminReq_user_2eproto}, {
+      &scc_info_AdminInfo_base_2eproto.base,}};
 
 static void InitDefaultsscc_info_NewAdminRsp_user_2eproto() {
   GOOGLE_PROTOBUF_VERIFY_VERSION;
@@ -1152,7 +1153,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_user_2eproto::offsets[] PROTOB
   ~0u,  // no _weak_field_map_
   PROTOBUF_FIELD_OFFSET(::api_message::NewAdminReq, requestid_),
   PROTOBUF_FIELD_OFFSET(::api_message::NewAdminReq, sessionid_),
-  PROTOBUF_FIELD_OFFSET(::api_message::NewAdminReq, userid_),
+  PROTOBUF_FIELD_OFFSET(::api_message::NewAdminReq, userinfo_),
   0,
   1,
   2,
@@ -1383,7 +1384,7 @@ const char descriptor_table_protodef_user_2eproto[] PROTOBUF_SECTION_VARIABLE(pr
   "Msg\"]\n\017SessionLoginReq\022\026\n\trequestId\030\001 \001("
   "\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001B\014\n\n_reque"
   "stIdB\014\n\n_sessionId\"6\n\022SessionLoginResult"
-  "\022\024\n\007isGuest\030\001 \001(\tH\000\210\001\001B\n\n\010_isGuest\"\262\001\n\017S"
+  "\022\024\n\007isGuest\030\001 \001(\010H\000\210\001\001B\n\n\010_isGuest\"\262\001\n\017S"
   "essionLoginRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001\022\026"
   "\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003 \001(\t"
   "H\002\210\001\001\022/\n\006result\030\004 \001(\0132\037.api_message.Sess"
@@ -1469,80 +1470,81 @@ const char descriptor_table_protodef_user_2eproto[] PROTOBUF_SECTION_VARIABLE(pr
   "FollowRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001\022\026\n\terr"
   "orCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003 \001(\tH\002\210\001\001"
   "B\014\n\n_requestIdB\014\n\n_errorCodeB\013\n\t_errorMs"
-  "g\"y\n\013NewAdminReq\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001"
-  "\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022\023\n\006userId\030\003 \001(\t"
-  "H\002\210\001\001B\014\n\n_requestIdB\014\n\n_sessionIdB\t\n\007_us"
-  "erId\"}\n\013NewAdminRsp\022\026\n\trequestId\030\001 \001(\tH\000"
-  "\210\001\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030"
-  "\003 \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_errorCodeB\013"
-  "\n\t_errorMsg\"y\n\013DelAdminReq\022\026\n\trequestId\030"
-  "\001 \001(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022\023\n\006us"
-  "erId\030\003 \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_sessio"
-  "nIdB\t\n\007_userId\"}\n\013DelAdminRsp\022\026\n\trequest"
-  "Id\030\001 \001(\tH\000\210\001\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n"
-  "\010errorMsg\030\003 \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_e"
-  "rrorCodeB\013\n\t_errorMsg\"\225\001\n\013SetAdminReq\022\026\n"
-  "\trequestId\030\001 \001(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\t"
-  "H\001\210\001\001\022-\n\010userInfo\030\003 \001(\0132\026.api_message.Ad"
-  "minInfoH\002\210\001\001B\014\n\n_requestIdB\014\n\n_sessionId"
-  "B\013\n\t_userInfo\"}\n\013SetAdminRsp\022\026\n\trequestI"
-  "d\030\001 \001(\tH\000\210\001\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010"
-  "errorMsg\030\003 \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_er"
-  "rorCodeB\013\n\t_errorMsg\"w\n\013GetAdminReq\022\026\n\tr"
-  "equestId\030\001 \001(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001"
-  "\210\001\001\022\022\n\005email\030\003 \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n"
-  "\n_sessionIdB\010\n\006_email\":\n\016GetAdminResult\022"
-  "(\n\010userInfo\030\001 \001(\0132\026.api_message.AdminInf"
-  "o\"\252\001\n\013GetAdminRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001"
+  "g\"\225\001\n\013NewAdminReq\022\026\n\trequestId\030\001 \001(\tH\000\210\001"
+  "\001\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022-\n\010userInfo\030\003 "
+  "\001(\0132\026.api_message.AdminInfoH\002\210\001\001B\014\n\n_req"
+  "uestIdB\014\n\n_sessionIdB\013\n\t_userInfo\"}\n\013New"
+  "AdminRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001\022\026\n\terro"
+  "rCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003 \001(\tH\002\210\001\001B"
+  "\014\n\n_requestIdB\014\n\n_errorCodeB\013\n\t_errorMsg"
+  "\"y\n\013DelAdminReq\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001\022"
+  "\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022\023\n\006userId\030\003 \001(\tH"
+  "\002\210\001\001B\014\n\n_requestIdB\014\n\n_sessionIdB\t\n\007_use"
+  "rId\"}\n\013DelAdminRsp\022\026\n\trequestId\030\001 \001(\tH\000\210"
+  "\001\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003"
+  " \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_errorCodeB\013\n"
+  "\t_errorMsg\"\225\001\n\013SetAdminReq\022\026\n\trequestId\030"
+  "\001 \001(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022-\n\010us"
+  "erInfo\030\003 \001(\0132\026.api_message.AdminInfoH\002\210\001"
+  "\001B\014\n\n_requestIdB\014\n\n_sessionIdB\013\n\t_userIn"
+  "fo\"}\n\013SetAdminRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001"
   "\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003 "
-  "\001(\tH\002\210\001\001\022+\n\006result\030\004 \001(\0132\033.api_message.G"
-  "etAdminResultB\014\n\n_requestIdB\014\n\n_errorCod"
-  "eB\013\n\t_errorMsg\"\321\001\n\017GetAdminListReq\022\026\n\tre"
-  "questId\030\001 \001(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001\210"
-  "\001\001\022\026\n\tpageIndex\030\003 \001(\005H\002\210\001\001\022\026\n\tpageCount\030"
-  "\004 \001(\005H\003\210\001\001\022\027\n\nuserStatus\030\005 \001(\005H\004\210\001\001B\014\n\n_"
-  "requestIdB\014\n\n_sessionIdB\014\n\n_pageIndexB\014\n"
-  "\n_pageCountB\r\n\013_userStatus\"f\n\022GetAdminLi"
-  "stResult\022\027\n\ntotalCount\030\001 \001(\005H\000\210\001\001\022(\n\010use"
-  "rList\030\002 \003(\0132\026.api_message.AdminInfoB\r\n\013_"
-  "totalCount\"\262\001\n\017GetAdminListRsp\022\026\n\treques"
-  "tId\030\001 \001(\tH\000\210\001\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025"
-  "\n\010errorMsg\030\003 \001(\tH\002\210\001\001\022/\n\006result\030\004 \001(\0132\037."
-  "api_message.GetAdminListResultB\014\n\n_reque"
-  "stIdB\014\n\n_errorCodeB\013\n\t_errorMsg2\214\n\n\013User"
-  "Service\022A\n\ttempLogin\022\031.api_message.TempL"
-  "oginReq\032\031.api_message.TempLoginRsp\022J\n\014se"
-  "ssionLogin\022\034.api_message.SessionLoginReq"
-  "\032\034.api_message.SessionLoginRsp\022;\n\007getCod"
-  "e\022\027.api_message.GetCodeReq\032\027.api_message"
-  ".GetCodeRsp\022B\n\nvcodeLogin\022\031.api_message."
-  "CodeLoginReq\032\031.api_message.CodeLoginRsp\022"
-  "K\n\013passwdLogin\022\035.api_message.PasswordLog"
-  "inReq\032\035.api_message.PasswordLoginRsp\0228\n\006"
-  "logout\022\026.api_message.LogoutReq\032\026.api_mes"
-  "sage.LogoutRsp\022A\n\tsetAvatar\022\031.api_messag"
-  "e.SetAvatarReq\032\031.api_message.SetAvatarRs"
-  "p\022G\n\013setNickname\022\033.api_message.SetNickna"
-  "meReq\032\033.api_message.SetNicknameRsp\022G\n\013se"
-  "tPassword\022\033.api_message.SetPasswordReq\032\033"
-  ".api_message.SetPasswordRsp\022I\n\tsetStatus"
-  "\022\035.api_message.SetUserStatusReq\032\035.api_me"
-  "ssage.SetUserStatusRsp\022G\n\013getUserInfo\022\033."
-  "api_message.GetUserInfoReq\032\033.api_message"
-  ".GetUserInfoRsp\022D\n\014newAttention\022\031.api_me"
-  "ssage.NewFollowReq\032\031.api_message.NewFoll"
-  "owRsp\022D\n\014delAttention\022\031.api_message.DelF"
-  "ollowReq\032\031.api_message.DelFollowRsp\022F\n\020n"
-  "ewAdministrator\022\030.api_message.NewAdminRe"
-  "q\032\030.api_message.NewAdminRsp\022F\n\020delAdmini"
-  "strator\022\030.api_message.DelAdminReq\032\030.api_"
-  "message.DelAdminRsp\022F\n\020setAdministrator\022"
-  "\030.api_message.SetAdminReq\032\030.api_message."
-  "SetAdminRsp\022E\n\017getAdminByEmail\022\030.api_mes"
-  "sage.GetAdminReq\032\030.api_message.GetAdminR"
-  "sp\022R\n\024getAdminListByStatus\022\034.api_message"
-  ".GetAdminListReq\032\034.api_message.GetAdminL"
-  "istRspB\003\200\001\001b\006proto3"
+  "\001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_errorCodeB\013\n\t"
+  "_errorMsg\"w\n\013GetAdminReq\022\026\n\trequestId\030\001 "
+  "\001(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022\022\n\005emai"
+  "l\030\003 \001(\tH\002\210\001\001B\014\n\n_requestIdB\014\n\n_sessionId"
+  "B\010\n\006_email\":\n\016GetAdminResult\022(\n\010userInfo"
+  "\030\001 \001(\0132\026.api_message.AdminInfo\"\252\001\n\013GetAd"
+  "minRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001\022\026\n\terrorC"
+  "ode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003 \001(\tH\002\210\001\001\022+\n"
+  "\006result\030\004 \001(\0132\033.api_message.GetAdminResu"
+  "ltB\014\n\n_requestIdB\014\n\n_errorCodeB\013\n\t_error"
+  "Msg\"\321\001\n\017GetAdminListReq\022\026\n\trequestId\030\001 \001"
+  "(\tH\000\210\001\001\022\026\n\tsessionId\030\002 \001(\tH\001\210\001\001\022\026\n\tpageI"
+  "ndex\030\003 \001(\005H\002\210\001\001\022\026\n\tpageCount\030\004 \001(\005H\003\210\001\001\022"
+  "\027\n\nuserStatus\030\005 \001(\005H\004\210\001\001B\014\n\n_requestIdB\014"
+  "\n\n_sessionIdB\014\n\n_pageIndexB\014\n\n_pageCount"
+  "B\r\n\013_userStatus\"f\n\022GetAdminListResult\022\027\n"
+  "\ntotalCount\030\001 \001(\005H\000\210\001\001\022(\n\010userList\030\002 \003(\013"
+  "2\026.api_message.AdminInfoB\r\n\013_totalCount\""
+  "\262\001\n\017GetAdminListRsp\022\026\n\trequestId\030\001 \001(\tH\000"
+  "\210\001\001\022\026\n\terrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030"
+  "\003 \001(\tH\002\210\001\001\022/\n\006result\030\004 \001(\0132\037.api_message"
+  ".GetAdminListResultB\014\n\n_requestIdB\014\n\n_er"
+  "rorCodeB\013\n\t_errorMsg2\214\n\n\013UserService\022A\n\t"
+  "tempLogin\022\031.api_message.TempLoginReq\032\031.a"
+  "pi_message.TempLoginRsp\022J\n\014sessionLogin\022"
+  "\034.api_message.SessionLoginReq\032\034.api_mess"
+  "age.SessionLoginRsp\022;\n\007getCode\022\027.api_mes"
+  "sage.GetCodeReq\032\027.api_message.GetCodeRsp"
+  "\022B\n\nvcodeLogin\022\031.api_message.CodeLoginRe"
+  "q\032\031.api_message.CodeLoginRsp\022K\n\013passwdLo"
+  "gin\022\035.api_message.PasswordLoginReq\032\035.api"
+  "_message.PasswordLoginRsp\0228\n\006logout\022\026.ap"
+  "i_message.LogoutReq\032\026.api_message.Logout"
+  "Rsp\022A\n\tsetAvatar\022\031.api_message.SetAvatar"
+  "Req\032\031.api_message.SetAvatarRsp\022G\n\013setNic"
+  "kname\022\033.api_message.SetNicknameReq\032\033.api"
+  "_message.SetNicknameRsp\022G\n\013setPassword\022\033"
+  ".api_message.SetPasswordReq\032\033.api_messag"
+  "e.SetPasswordRsp\022I\n\tsetStatus\022\035.api_mess"
+  "age.SetUserStatusReq\032\035.api_message.SetUs"
+  "erStatusRsp\022G\n\013getUserInfo\022\033.api_message"
+  ".GetUserInfoReq\032\033.api_message.GetUserInf"
+  "oRsp\022D\n\014newAttention\022\031.api_message.NewFo"
+  "llowReq\032\031.api_message.NewFollowRsp\022D\n\014de"
+  "lAttention\022\031.api_message.DelFollowReq\032\031."
+  "api_message.DelFollowRsp\022F\n\020newAdministr"
+  "ator\022\030.api_message.NewAdminReq\032\030.api_mes"
+  "sage.NewAdminRsp\022F\n\020delAdministrator\022\030.a"
+  "pi_message.DelAdminReq\032\030.api_message.Del"
+  "AdminRsp\022F\n\020setAdministrator\022\030.api_messa"
+  "ge.SetAdminReq\032\030.api_message.SetAdminRsp"
+  "\022E\n\017getAdminByEmail\022\030.api_message.GetAdm"
+  "inReq\032\030.api_message.GetAdminRsp\022R\n\024getAd"
+  "minListByStatus\022\034.api_message.GetAdminLi"
+  "stReq\032\034.api_message.GetAdminListRspB\003\200\001\001"
+  "b\006proto3"
   ;
 static const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable*const descriptor_table_user_2eproto_deps[1] = {
   &::descriptor_table_base_2eproto,
@@ -1594,7 +1596,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_use
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_user_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_user_2eproto = {
-  false, false, descriptor_table_protodef_user_2eproto, "user.proto", 6819,
+  false, false, descriptor_table_protodef_user_2eproto, "user.proto", 6848,
   &descriptor_table_user_2eproto_once, descriptor_table_user_2eproto_sccs, descriptor_table_user_2eproto_deps, 43, 1,
   schemas, file_default_instances, TableStruct_user_2eproto::offsets,
   file_level_metadata_user_2eproto, 43, file_level_enum_descriptors_user_2eproto, file_level_service_descriptors_user_2eproto,
@@ -2694,17 +2696,12 @@ SessionLoginResult::SessionLoginResult(const SessionLoginResult& from)
   : ::PROTOBUF_NAMESPACE_ID::Message(),
       _has_bits_(from._has_bits_) {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  isguest_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (from._internal_has_isguest()) {
-    isguest_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_isguest(),
-      GetArena());
-  }
+  isguest_ = from.isguest_;
   // @@protoc_insertion_point(copy_constructor:api_message.SessionLoginResult)
 }
 
 void SessionLoginResult::SharedCtor() {
-  ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_SessionLoginResult_user_2eproto.base);
-  isguest_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  isguest_ = false;
 }
 
 SessionLoginResult::~SessionLoginResult() {
@@ -2715,7 +2712,6 @@ SessionLoginResult::~SessionLoginResult() {
 
 void SessionLoginResult::SharedDtor() {
   GOOGLE_DCHECK(GetArena() == nullptr);
-  isguest_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
 
 void SessionLoginResult::ArenaDtor(void* object) {
@@ -2739,10 +2735,7 @@ void SessionLoginResult::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  cached_has_bits = _has_bits_[0];
-  if (cached_has_bits & 0x00000001u) {
-    isguest_.ClearNonDefaultToEmpty();
-  }
+  isguest_ = false;
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -2756,12 +2749,11 @@ const char* SessionLoginResult::_InternalParse(const char* ptr, ::PROTOBUF_NAMES
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     CHK_(ptr);
     switch (tag >> 3) {
-      // string isGuest = 1;
+      // bool isGuest = 1;
       case 1:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 10)) {
-          auto str = _internal_mutable_isguest();
-          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "api_message.SessionLoginResult.isGuest"));
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          _Internal::set_has_isguest(&has_bits);
+          isguest_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -2794,14 +2786,10 @@ failure:
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // string isGuest = 1;
+  // bool isGuest = 1;
   if (_internal_has_isguest()) {
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_isguest().data(), static_cast<int>(this->_internal_isguest().length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "api_message.SessionLoginResult.isGuest");
-    target = stream->WriteStringMaybeAliased(
-        1, this->_internal_isguest(), target);
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(1, this->_internal_isguest(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -2820,12 +2808,10 @@ size_t SessionLoginResult::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // string isGuest = 1;
+  // bool isGuest = 1;
   cached_has_bits = _has_bits_[0];
   if (cached_has_bits & 0x00000001u) {
-    total_size += 1 +
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-        this->_internal_isguest());
+    total_size += 1 + 1;
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -2886,7 +2872,7 @@ void SessionLoginResult::InternalSwap(SessionLoginResult* other) {
   using std::swap;
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
   swap(_has_bits_[0], other->_has_bits_[0]);
-  isguest_.Swap(&other->isguest_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  swap(isguest_, other->isguest_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SessionLoginResult::GetMetadata() const {
@@ -10985,6 +10971,8 @@ void DelFollowRsp::InternalSwap(DelFollowRsp* other) {
 // ===================================================================
 
 void NewAdminReq::InitAsDefaultInstance() {
+  ::api_message::_NewAdminReq_default_instance_._instance.get_mutable()->userinfo_ = const_cast< ::api_message::AdminInfo*>(
+      ::api_message::AdminInfo::internal_default_instance());
 }
 class NewAdminReq::_Internal {
  public:
@@ -10995,11 +10983,23 @@ class NewAdminReq::_Internal {
   static void set_has_sessionid(HasBits* has_bits) {
     (*has_bits)[0] |= 2u;
   }
-  static void set_has_userid(HasBits* has_bits) {
+  static const ::api_message::AdminInfo& userinfo(const NewAdminReq* msg);
+  static void set_has_userinfo(HasBits* has_bits) {
     (*has_bits)[0] |= 4u;
   }
 };
 
+const ::api_message::AdminInfo&
+NewAdminReq::_Internal::userinfo(const NewAdminReq* msg) {
+  return *msg->userinfo_;
+}
+void NewAdminReq::clear_userinfo() {
+  if (GetArena() == nullptr && userinfo_ != nullptr) {
+    delete userinfo_;
+  }
+  userinfo_ = nullptr;
+  _has_bits_[0] &= ~0x00000004u;
+}
 NewAdminReq::NewAdminReq(::PROTOBUF_NAMESPACE_ID::Arena* arena)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena) {
   SharedCtor();
@@ -11020,10 +11020,10 @@ NewAdminReq::NewAdminReq(const NewAdminReq& from)
     sessionid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_sessionid(),
       GetArena());
   }
-  userid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  if (from._internal_has_userid()) {
-    userid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_userid(),
-      GetArena());
+  if (from._internal_has_userinfo()) {
+    userinfo_ = new ::api_message::AdminInfo(*from.userinfo_);
+  } else {
+    userinfo_ = nullptr;
   }
   // @@protoc_insertion_point(copy_constructor:api_message.NewAdminReq)
 }
@@ -11032,7 +11032,7 @@ void NewAdminReq::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_NewAdminReq_user_2eproto.base);
   requestid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   sessionid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  userid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  userinfo_ = nullptr;
 }
 
 NewAdminReq::~NewAdminReq() {
@@ -11045,7 +11045,7 @@ void NewAdminReq::SharedDtor() {
   GOOGLE_DCHECK(GetArena() == nullptr);
   requestid_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   sessionid_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
-  userid_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (this != internal_default_instance()) delete userinfo_;
 }
 
 void NewAdminReq::ArenaDtor(void* object) {
@@ -11078,7 +11078,10 @@ void NewAdminReq::Clear() {
       sessionid_.ClearNonDefaultToEmpty();
     }
     if (cached_has_bits & 0x00000004u) {
-      userid_.ClearNonDefaultToEmpty();
+      if (GetArena() == nullptr && userinfo_ != nullptr) {
+        delete userinfo_;
+      }
+      userinfo_ = nullptr;
     }
   }
   _has_bits_.Clear();
@@ -11112,12 +11115,10 @@ const char* NewAdminReq::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // string userId = 3;
+      // .api_message.AdminInfo userInfo = 3;
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 26)) {
-          auto str = _internal_mutable_userid();
-          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
-          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "api_message.NewAdminReq.userId"));
+          ptr = ctx->ParseMessage(_internal_mutable_userinfo(), ptr);
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -11170,14 +11171,12 @@ failure:
         2, this->_internal_sessionid(), target);
   }
 
-  // string userId = 3;
-  if (_internal_has_userid()) {
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_userid().data(), static_cast<int>(this->_internal_userid().length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "api_message.NewAdminReq.userId");
-    target = stream->WriteStringMaybeAliased(
-        3, this->_internal_userid(), target);
+  // .api_message.AdminInfo userInfo = 3;
+  if (_internal_has_userinfo()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(
+        3, _Internal::userinfo(this), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -11212,11 +11211,11 @@ size_t NewAdminReq::ByteSizeLong() const {
           this->_internal_sessionid());
     }
 
-    // string userId = 3;
+    // .api_message.AdminInfo userInfo = 3;
     if (cached_has_bits & 0x00000004u) {
       total_size += 1 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-          this->_internal_userid());
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *userinfo_);
     }
 
   }
@@ -11260,7 +11259,7 @@ void NewAdminReq::MergeFrom(const NewAdminReq& from) {
       _internal_set_sessionid(from._internal_sessionid());
     }
     if (cached_has_bits & 0x00000004u) {
-      _internal_set_userid(from._internal_userid());
+      _internal_mutable_userinfo()->::api_message::AdminInfo::MergeFrom(from._internal_userinfo());
     }
   }
 }
@@ -11289,7 +11288,7 @@ void NewAdminReq::InternalSwap(NewAdminReq* other) {
   swap(_has_bits_[0], other->_has_bits_[0]);
   requestid_.Swap(&other->requestid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   sessionid_.Swap(&other->sessionid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  userid_.Swap(&other->userid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  swap(userinfo_, other->userinfo_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata NewAdminReq::GetMetadata() const {

@@ -9,7 +9,7 @@ namespace vp_data
 
     SessionData::SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis)
         : _db(mtx.database()), _redis(redis) {}
-    SessionData::SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, vp_data::RemoveCache::ptr sync)
+    SessionData::SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, vp_sync::CacheSync::ptr sync)
         : _db(mtx.database()), _redis(redis), _sync(sync) {}
     // 1. 向数据库新增会话
     void SessionData::insert(Session& session)
@@ -36,7 +36,7 @@ namespace vp_data
             }
             ss->set_user_id(session.user_id());
             updateToDb(*ss);
-            _sync->syncCache({this->getCacheKey(session.session_id())});
+            _sync->sync(getCacheKey(session.session_id()));
         } catch (const vp_error::VPException& e) 
         {
             throw;
@@ -49,7 +49,7 @@ namespace vp_data
         try 
         {
             removeBySidFromDb(session_id);
-            _sync->syncCache({this->getCacheKey(session_id)});
+            _sync->sync(getCacheKey(session_id));
         } 
         catch (const vp_error::VPException& e) 
         {
@@ -74,7 +74,7 @@ namespace vp_data
             for (auto& session : list) 
             {
                 DBG("删除用户 {} 原有会话: {}", user_id, session->session_id());
-                _sync->syncCache({this->getCacheKey(session->session_id())});
+                _sync->sync(getCacheKey(session->session_id()));
             }
         }
         catch (const vp_error::VPException& e)

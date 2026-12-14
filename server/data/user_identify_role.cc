@@ -6,7 +6,7 @@ namespace vp_data
     const std::string UserIdentifyRoleData::_prefix = "user_indentify_role_";
     UserIdentifyRoleData::UserIdentifyRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis)
         : _mysql(mtx.database()), _redis(redis) {}
-    UserIdentifyRoleData::UserIdentifyRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync)
+    UserIdentifyRoleData::UserIdentifyRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const vp_sync::CacheSync::ptr& sync)
         : _mysql(mtx.database()), _redis(redis), _sync(sync) {}
     // 1. 新增用户身份角色关系
     void UserIdentifyRoleData::insert(const std::string& uid, IdentifyType itype, RoleType rtype)
@@ -17,7 +17,7 @@ namespace vp_data
             // 1. 从缓存删除数据
             removeFromCache(uid);
             // 3. 进行缓存数据延迟同步删除
-            _sync->syncCache({getCacheKey(uid)});
+            _sync->sync(getCacheKey(uid));
         } 
         catch (const vp_error::VPException& e) 
         {
@@ -45,7 +45,7 @@ namespace vp_data
             // 2. 从缓存删除数据
             removeFromCache(uid);
             // 3. 进行缓存数据延迟同步删除
-            _sync->syncCache({getCacheKey(uid)});
+            _sync->sync(getCacheKey(uid));
         } 
         catch (const vp_error::VPException& e) 
         {

@@ -1080,33 +1080,17 @@ class SessionLoginResult PROTOBUF_FINAL :
   enum : int {
     kIsGuestFieldNumber = 1,
   };
-  // string isGuest = 1;
+  // bool isGuest = 1;
   bool has_isguest() const;
   private:
   bool _internal_has_isguest() const;
   public:
   void clear_isguest();
-  const std::string& isguest() const;
-  void set_isguest(const std::string& value);
-  void set_isguest(std::string&& value);
-  void set_isguest(const char* value);
-  void set_isguest(const char* value, size_t size);
-  std::string* mutable_isguest();
-  std::string* release_isguest();
-  void set_allocated_isguest(std::string* isguest);
-  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
-  "    string fields are deprecated and will be removed in a"
-  "    future release.")
-  std::string* unsafe_arena_release_isguest();
-  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
-  "    string fields are deprecated and will be removed in a"
-  "    future release.")
-  void unsafe_arena_set_allocated_isguest(
-      std::string* isguest);
+  bool isguest() const;
+  void set_isguest(bool value);
   private:
-  const std::string& _internal_isguest() const;
-  void _internal_set_isguest(const std::string& value);
-  std::string* _internal_mutable_isguest();
+  bool _internal_isguest() const;
+  void _internal_set_isguest(bool value);
   public:
 
   // @@protoc_insertion_point(class_scope:api_message.SessionLoginResult)
@@ -1118,7 +1102,7 @@ class SessionLoginResult PROTOBUF_FINAL :
   typedef void DestructorSkippable_;
   ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr isguest_;
+  bool isguest_;
   friend struct ::TableStruct_user_2eproto;
 };
 // -------------------------------------------------------------------
@@ -6725,7 +6709,7 @@ class NewAdminReq PROTOBUF_FINAL :
   enum : int {
     kRequestIdFieldNumber = 1,
     kSessionIdFieldNumber = 2,
-    kUserIdFieldNumber = 3,
+    kUserInfoFieldNumber = 3,
   };
   // string requestId = 1;
   bool has_requestid() const;
@@ -6785,34 +6769,23 @@ class NewAdminReq PROTOBUF_FINAL :
   std::string* _internal_mutable_sessionid();
   public:
 
-  // string userId = 3;
-  bool has_userid() const;
+  // .api_message.AdminInfo userInfo = 3;
+  bool has_userinfo() const;
   private:
-  bool _internal_has_userid() const;
+  bool _internal_has_userinfo() const;
   public:
-  void clear_userid();
-  const std::string& userid() const;
-  void set_userid(const std::string& value);
-  void set_userid(std::string&& value);
-  void set_userid(const char* value);
-  void set_userid(const char* value, size_t size);
-  std::string* mutable_userid();
-  std::string* release_userid();
-  void set_allocated_userid(std::string* userid);
-  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
-  "    string fields are deprecated and will be removed in a"
-  "    future release.")
-  std::string* unsafe_arena_release_userid();
-  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
-  "    string fields are deprecated and will be removed in a"
-  "    future release.")
-  void unsafe_arena_set_allocated_userid(
-      std::string* userid);
+  void clear_userinfo();
+  const ::api_message::AdminInfo& userinfo() const;
+  ::api_message::AdminInfo* release_userinfo();
+  ::api_message::AdminInfo* mutable_userinfo();
+  void set_allocated_userinfo(::api_message::AdminInfo* userinfo);
   private:
-  const std::string& _internal_userid() const;
-  void _internal_set_userid(const std::string& value);
-  std::string* _internal_mutable_userid();
+  const ::api_message::AdminInfo& _internal_userinfo() const;
+  ::api_message::AdminInfo* _internal_mutable_userinfo();
   public:
+  void unsafe_arena_set_allocated_userinfo(
+      ::api_message::AdminInfo* userinfo);
+  ::api_message::AdminInfo* unsafe_arena_release_userinfo();
 
   // @@protoc_insertion_point(class_scope:api_message.NewAdminReq)
  private:
@@ -6825,7 +6798,7 @@ class NewAdminReq PROTOBUF_FINAL :
   mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr requestid_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr sessionid_;
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr userid_;
+  ::api_message::AdminInfo* userinfo_;
   friend struct ::TableStruct_user_2eproto;
 };
 // -------------------------------------------------------------------
@@ -9968,7 +9941,7 @@ inline void SessionLoginReq::unsafe_arena_set_allocated_sessionid(
 
 // SessionLoginResult
 
-// string isGuest = 1;
+// bool isGuest = 1;
 inline bool SessionLoginResult::_internal_has_isguest() const {
   bool value = (_has_bits_[0] & 0x00000001u) != 0;
   return value;
@@ -9977,88 +9950,23 @@ inline bool SessionLoginResult::has_isguest() const {
   return _internal_has_isguest();
 }
 inline void SessionLoginResult::clear_isguest() {
-  isguest_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  isguest_ = false;
   _has_bits_[0] &= ~0x00000001u;
 }
-inline const std::string& SessionLoginResult::isguest() const {
+inline bool SessionLoginResult::_internal_isguest() const {
+  return isguest_;
+}
+inline bool SessionLoginResult::isguest() const {
   // @@protoc_insertion_point(field_get:api_message.SessionLoginResult.isGuest)
   return _internal_isguest();
 }
-inline void SessionLoginResult::set_isguest(const std::string& value) {
+inline void SessionLoginResult::_internal_set_isguest(bool value) {
+  _has_bits_[0] |= 0x00000001u;
+  isguest_ = value;
+}
+inline void SessionLoginResult::set_isguest(bool value) {
   _internal_set_isguest(value);
   // @@protoc_insertion_point(field_set:api_message.SessionLoginResult.isGuest)
-}
-inline std::string* SessionLoginResult::mutable_isguest() {
-  // @@protoc_insertion_point(field_mutable:api_message.SessionLoginResult.isGuest)
-  return _internal_mutable_isguest();
-}
-inline const std::string& SessionLoginResult::_internal_isguest() const {
-  return isguest_.Get();
-}
-inline void SessionLoginResult::_internal_set_isguest(const std::string& value) {
-  _has_bits_[0] |= 0x00000001u;
-  isguest_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
-}
-inline void SessionLoginResult::set_isguest(std::string&& value) {
-  _has_bits_[0] |= 0x00000001u;
-  isguest_.Set(
-    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
-  // @@protoc_insertion_point(field_set_rvalue:api_message.SessionLoginResult.isGuest)
-}
-inline void SessionLoginResult::set_isguest(const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _has_bits_[0] |= 0x00000001u;
-  isguest_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
-              GetArena());
-  // @@protoc_insertion_point(field_set_char:api_message.SessionLoginResult.isGuest)
-}
-inline void SessionLoginResult::set_isguest(const char* value,
-    size_t size) {
-  _has_bits_[0] |= 0x00000001u;
-  isguest_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
-      reinterpret_cast<const char*>(value), size), GetArena());
-  // @@protoc_insertion_point(field_set_pointer:api_message.SessionLoginResult.isGuest)
-}
-inline std::string* SessionLoginResult::_internal_mutable_isguest() {
-  _has_bits_[0] |= 0x00000001u;
-  return isguest_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-}
-inline std::string* SessionLoginResult::release_isguest() {
-  // @@protoc_insertion_point(field_release:api_message.SessionLoginResult.isGuest)
-  if (!_internal_has_isguest()) {
-    return nullptr;
-  }
-  _has_bits_[0] &= ~0x00000001u;
-  return isguest_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-}
-inline void SessionLoginResult::set_allocated_isguest(std::string* isguest) {
-  if (isguest != nullptr) {
-    _has_bits_[0] |= 0x00000001u;
-  } else {
-    _has_bits_[0] &= ~0x00000001u;
-  }
-  isguest_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), isguest,
-      GetArena());
-  // @@protoc_insertion_point(field_set_allocated:api_message.SessionLoginResult.isGuest)
-}
-inline std::string* SessionLoginResult::unsafe_arena_release_isguest() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:api_message.SessionLoginResult.isGuest)
-  GOOGLE_DCHECK(GetArena() != nullptr);
-  _has_bits_[0] &= ~0x00000001u;
-  return isguest_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      GetArena());
-}
-inline void SessionLoginResult::unsafe_arena_set_allocated_isguest(
-    std::string* isguest) {
-  GOOGLE_DCHECK(GetArena() != nullptr);
-  if (isguest != nullptr) {
-    _has_bits_[0] |= 0x00000001u;
-  } else {
-    _has_bits_[0] &= ~0x00000001u;
-  }
-  isguest_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      isguest, GetArena());
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:api_message.SessionLoginResult.isGuest)
 }
 
 // -------------------------------------------------------------------
@@ -16791,97 +16699,81 @@ inline void NewAdminReq::unsafe_arena_set_allocated_sessionid(
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:api_message.NewAdminReq.sessionId)
 }
 
-// string userId = 3;
-inline bool NewAdminReq::_internal_has_userid() const {
+// .api_message.AdminInfo userInfo = 3;
+inline bool NewAdminReq::_internal_has_userinfo() const {
   bool value = (_has_bits_[0] & 0x00000004u) != 0;
+  PROTOBUF_ASSUME(!value || userinfo_ != nullptr);
   return value;
 }
-inline bool NewAdminReq::has_userid() const {
-  return _internal_has_userid();
+inline bool NewAdminReq::has_userinfo() const {
+  return _internal_has_userinfo();
 }
-inline void NewAdminReq::clear_userid() {
-  userid_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  _has_bits_[0] &= ~0x00000004u;
+inline const ::api_message::AdminInfo& NewAdminReq::_internal_userinfo() const {
+  const ::api_message::AdminInfo* p = userinfo_;
+  return p != nullptr ? *p : *reinterpret_cast<const ::api_message::AdminInfo*>(
+      &::api_message::_AdminInfo_default_instance_);
 }
-inline const std::string& NewAdminReq::userid() const {
-  // @@protoc_insertion_point(field_get:api_message.NewAdminReq.userId)
-  return _internal_userid();
+inline const ::api_message::AdminInfo& NewAdminReq::userinfo() const {
+  // @@protoc_insertion_point(field_get:api_message.NewAdminReq.userInfo)
+  return _internal_userinfo();
 }
-inline void NewAdminReq::set_userid(const std::string& value) {
-  _internal_set_userid(value);
-  // @@protoc_insertion_point(field_set:api_message.NewAdminReq.userId)
-}
-inline std::string* NewAdminReq::mutable_userid() {
-  // @@protoc_insertion_point(field_mutable:api_message.NewAdminReq.userId)
-  return _internal_mutable_userid();
-}
-inline const std::string& NewAdminReq::_internal_userid() const {
-  return userid_.Get();
-}
-inline void NewAdminReq::_internal_set_userid(const std::string& value) {
-  _has_bits_[0] |= 0x00000004u;
-  userid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
-}
-inline void NewAdminReq::set_userid(std::string&& value) {
-  _has_bits_[0] |= 0x00000004u;
-  userid_.Set(
-    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
-  // @@protoc_insertion_point(field_set_rvalue:api_message.NewAdminReq.userId)
-}
-inline void NewAdminReq::set_userid(const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _has_bits_[0] |= 0x00000004u;
-  userid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
-              GetArena());
-  // @@protoc_insertion_point(field_set_char:api_message.NewAdminReq.userId)
-}
-inline void NewAdminReq::set_userid(const char* value,
-    size_t size) {
-  _has_bits_[0] |= 0x00000004u;
-  userid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
-      reinterpret_cast<const char*>(value), size), GetArena());
-  // @@protoc_insertion_point(field_set_pointer:api_message.NewAdminReq.userId)
-}
-inline std::string* NewAdminReq::_internal_mutable_userid() {
-  _has_bits_[0] |= 0x00000004u;
-  return userid_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-}
-inline std::string* NewAdminReq::release_userid() {
-  // @@protoc_insertion_point(field_release:api_message.NewAdminReq.userId)
-  if (!_internal_has_userid()) {
-    return nullptr;
+inline void NewAdminReq::unsafe_arena_set_allocated_userinfo(
+    ::api_message::AdminInfo* userinfo) {
+  if (GetArena() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(userinfo_);
   }
-  _has_bits_[0] &= ~0x00000004u;
-  return userid_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-}
-inline void NewAdminReq::set_allocated_userid(std::string* userid) {
-  if (userid != nullptr) {
+  userinfo_ = userinfo;
+  if (userinfo) {
     _has_bits_[0] |= 0x00000004u;
   } else {
     _has_bits_[0] &= ~0x00000004u;
   }
-  userid_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), userid,
-      GetArena());
-  // @@protoc_insertion_point(field_set_allocated:api_message.NewAdminReq.userId)
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:api_message.NewAdminReq.userInfo)
 }
-inline std::string* NewAdminReq::unsafe_arena_release_userid() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:api_message.NewAdminReq.userId)
-  GOOGLE_DCHECK(GetArena() != nullptr);
+inline ::api_message::AdminInfo* NewAdminReq::release_userinfo() {
+  auto temp = unsafe_arena_release_userinfo();
+  if (GetArena() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+  return temp;
+}
+inline ::api_message::AdminInfo* NewAdminReq::unsafe_arena_release_userinfo() {
+  // @@protoc_insertion_point(field_release:api_message.NewAdminReq.userInfo)
   _has_bits_[0] &= ~0x00000004u;
-  return userid_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      GetArena());
+  ::api_message::AdminInfo* temp = userinfo_;
+  userinfo_ = nullptr;
+  return temp;
 }
-inline void NewAdminReq::unsafe_arena_set_allocated_userid(
-    std::string* userid) {
-  GOOGLE_DCHECK(GetArena() != nullptr);
-  if (userid != nullptr) {
+inline ::api_message::AdminInfo* NewAdminReq::_internal_mutable_userinfo() {
+  _has_bits_[0] |= 0x00000004u;
+  if (userinfo_ == nullptr) {
+    auto* p = CreateMaybeMessage<::api_message::AdminInfo>(GetArena());
+    userinfo_ = p;
+  }
+  return userinfo_;
+}
+inline ::api_message::AdminInfo* NewAdminReq::mutable_userinfo() {
+  // @@protoc_insertion_point(field_mutable:api_message.NewAdminReq.userInfo)
+  return _internal_mutable_userinfo();
+}
+inline void NewAdminReq::set_allocated_userinfo(::api_message::AdminInfo* userinfo) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArena();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(userinfo_);
+  }
+  if (userinfo) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(userinfo)->GetArena();
+    if (message_arena != submessage_arena) {
+      userinfo = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, userinfo, submessage_arena);
+    }
     _has_bits_[0] |= 0x00000004u;
   } else {
     _has_bits_[0] &= ~0x00000004u;
   }
-  userid_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
-      userid, GetArena());
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:api_message.NewAdminReq.userId)
+  userinfo_ = userinfo;
+  // @@protoc_insertion_point(field_set_allocated:api_message.NewAdminReq.userInfo)
 }
 
 // -------------------------------------------------------------------

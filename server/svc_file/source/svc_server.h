@@ -1,8 +1,10 @@
 #include <bite_scaffold/etcd.h>
 #include <bite_scaffold/rpc.h>
+#include <bite_scaffold/util.h>
 #include "svc_rpc.h"
 #include "svc_mq.h"
 #include "svc_data.h"
+#include "svc_sync.h"
 
 namespace svc_file
 {
@@ -41,7 +43,8 @@ namespace svc_file
         FileServerBuilder& withRegistrySettings(const registry_settings& reg_settings);
         FileServerBuilder& withMysqlSettings(const biteodb::mysql_settings& mysql_settings);
         FileServerBuilder& withRedisSettings(const biteredis::redis_settings& redis_settings);
-        FileServerBuilder& withMqSettings(const bitemq::declare_settings& mq_settings);
+        FileServerBuilder& withMqDelFileSettings(const std::string& declare_settings);
+        FileServerBuilder& withMqDelCacheSettings(const std::string& declare_settings);
         FileServerBuilder& withFdfsSettings(const bitefdfs::fdfs_settings& fdfs_settings);
         FileServer::ptr build();
 
@@ -51,7 +54,8 @@ namespace svc_file
         registry_settings _reg_settings;
         biteodb::mysql_settings _mysql_settings;
         biteredis::redis_settings _redis_settings;
-        bitemq::declare_settings _mq_settings;
+        bitemq::declare_settings _del_file_settings;
+        bitemq::declare_settings _del_cache_settings;
         bitefdfs::fdfs_settings _fdfs_settings;
     };
 }

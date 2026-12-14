@@ -16,7 +16,7 @@ namespace vp_data
     const std::string UserData::_key_remark = "userMemo";
     const std::string UserData::_key_reg_time = "userCTime";
 
-    UserData::UserData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync)
+    UserData::UserData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const vp_sync::CacheSync::ptr& sync)
         : _mysql(mtx.database()), _redis(redis), _sync(sync) {}
     // 新增用户信息（用户ID，邮箱）
     void UserData::insert(const std::string& uid, const std::string email)
@@ -146,7 +146,7 @@ namespace vp_data
             user->set_avatar(avatar_fid);
             updateToDB(user);
             // 3. 进行缓存同步
-            _sync->syncCache({getCacheKey(uid)});
+            _sync->sync(getCacheKey(uid));
             // 4. 返回原来的头像文件ID
             if (old_avatar)
             {
@@ -175,7 +175,7 @@ namespace vp_data
             user->set_status(status);
             updateToDB(user);
             // 3. 进行缓存同步
-            _sync->syncCache({getCacheKey(uid)});
+            _sync->sync(getCacheKey(uid));
         } 
         catch (const vp_error::VPException& e) 
         {
@@ -204,7 +204,7 @@ namespace vp_data
             user->set_nickname(nickname);
             updateToDB(user);
             // 3. 进行缓存同步
-            _sync->syncCache({getCacheKey(uid)});
+            _sync->sync(getCacheKey(uid));
         } 
         catch (const vp_error::VPException& e) 
         {
@@ -287,7 +287,7 @@ namespace vp_data
             user->set_status(status);
             updateToDB(user);
             // 3. 进行缓存同步
-            _sync->syncCache({getCacheKey(uid)});
+            _sync->sync(getCacheKey(uid));
         } 
         catch (const vp_error::VPException& e) 
         {

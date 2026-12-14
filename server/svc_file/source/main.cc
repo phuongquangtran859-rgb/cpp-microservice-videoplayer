@@ -35,6 +35,7 @@ DEFINE_string(fdfs_tracker_host, "192.168.42.130:22122", "fdfs服务器地址");
 
 int main(int argc, char* argv[])
 {
+    google::ParseCommandLineFlags(&argc, &argv, true);
     biteodb::mysql_settings msettings = {
         .host = FLAGS_mysql_host,
         .user = FLAGS_mysql_user,
@@ -84,7 +85,8 @@ int main(int argc, char* argv[])
         .withRegistrySettings(reg_settings)
         .withMysqlSettings(msettings)
         .withRedisSettings(rsettings)
-        .withMqSettings(dsettings)
+        .withMqDelFileSettings(FLAGS_delete_file_queue_info)
+        .withMqDelCacheSettings(FLAGS_cache_del_queue_info)
         .withFdfsSettings(fsettings)
         .build();
     // 启动服务
