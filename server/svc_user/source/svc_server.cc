@@ -77,7 +77,7 @@ namespace svc_user
         auto redis = biteredis::RedisFactory::create(_redis_settings);
         auto mq_client = bitemq::MQFactory::create<bitemq::MQClient>(_mq_url);
         auto del_file_publisher = bitemq::MQFactory::create<bitemq::Publisher>(mq_client, _del_file_settings);
-        auto del_cache = vp_data::RemoveCacheFactory::create(mq_client, redis);
+        auto del_cache = std::make_shared<svc_user::CacheDelete>(redis, mq_client, _del_cache_settings);
         auto svc_data = std::make_shared<SvcData>(redis, mysql, del_cache);
         auto mail_client = std::make_shared<bitecode::MailClient>(_mail_settings);
         auto provider = std::make_shared<bitesvc::SvcProvider>(_reg_settings.registry_center_addr, _reg_settings.service_name, _reg_settings.service_addr);

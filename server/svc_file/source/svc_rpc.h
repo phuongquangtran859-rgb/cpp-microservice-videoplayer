@@ -19,8 +19,8 @@ namespace svc_file
                             ::api_message::DownloadImageRsp* response,
                             ::google::protobuf::Closure* done);
         virtual void uploadVideo(::google::protobuf::RpcController* controller,
-                            const ::api_message::UploadVideoReq* request,
-                            ::api_message::UploadVideoRsp* response,
+                            const ::api_message::HttpUploadVideoReq* request,
+                            ::api_message::HttpUploadVideoRsp* response,
                             ::google::protobuf::Closure* done);
         virtual void downloadVideo(::google::protobuf::RpcController* controller,
                             const ::api_message::DownloadVideoReq* request,

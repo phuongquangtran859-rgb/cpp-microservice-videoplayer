@@ -1,7 +1,9 @@
 #pragma once
 #include <file.h>
+#include <odb/database.hxx>
 #include <session.h>
-#include <remove_cache.h>
+#include <error.h>
+#include <sync.h>
 
 namespace svc_file
 {
@@ -9,9 +11,9 @@ namespace svc_file
     {
     public:
         using ptr = std::shared_ptr<SvcData>;
-        SvcData(const biteodb::mysql_settings& ms, 
-                const biteredis::redis_settings& rs, 
-                const bitemq::MQClient::ptr& mq);
+        SvcData(const std::shared_ptr<sw::redis::Redis>& redis, 
+            const std::shared_ptr<odb::database>& mysql, 
+            const vp_sync::CacheSync::ptr& cache_sync);
         std::optional<std::string> getSessionUser(const std::string& session_id);
         bool newFileMeta(vp_data::File& file);
         bool removeFileMeta(const std::string& file_id);
@@ -20,6 +22,6 @@ namespace svc_file
     private:
         std::shared_ptr<sw::redis::Redis> _redis;
         std::shared_ptr<odb::database> _mysql;
-        vp_data::RemoveCache::ptr _cache_sync;
+        vp_sync::CacheSync::ptr _cache_sync;
     };
 }

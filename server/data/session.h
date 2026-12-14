@@ -20,7 +20,7 @@ namespace vp_data
         // db是database操作句柄创建事务对象所构造的db对象
         // redis是redis操作句柄创建事务对象所构造的redis对象
         SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis); // 这种方式实例化的对象只能进行新增和获取
-        SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, vp_data::RemoveCache::ptr sync);
+        SessionData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, vp_sync::CacheSync::ptr sync);
         // 1. 向数据库新增会话
         void insert(Session& session);
         // 2. 更新数据库会话，并删除会话缓存，发布删除消息
@@ -60,6 +60,6 @@ namespace vp_data
         static const std::string _field_user_id;
         odb::database& _db;
         std::shared_ptr<sw::redis::Redis> _redis;
-        RemoveCache::ptr _sync;
+        vp_sync::CacheSync::ptr _sync;
     };
 }

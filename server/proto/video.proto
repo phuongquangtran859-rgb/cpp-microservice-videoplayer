@@ -167,6 +167,7 @@ message userVideoListReq
 };
 message userVideoListResult
 {
+    optional int32 totalCount = 1;
     repeated VideoInfo videoList = 2;
 };
 message userVideoListRsp
@@ -189,6 +190,7 @@ message StatusVideoListReq
 };
 message StatusVideoListResult
 {
+    optional int32 totalCount = 1;
     repeated VideoInfo videoList = 2;
 };
 message StatusVideoListRsp

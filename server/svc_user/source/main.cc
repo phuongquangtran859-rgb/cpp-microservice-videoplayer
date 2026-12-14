@@ -13,13 +13,13 @@ DEFINE_bool(log_async, false, "日志是否异步");
 DEFINE_string(log_format, "[%H:%M:%S][%-7l]: %v", "日志格式");
 DEFINE_string(log_path, "stdout", "日志输出目标");
 
-DEFINE_int32(listen_port, 9001, "用户文件子服务监听端口");
+DEFINE_int32(listen_port, 9002, "用户文件子服务监听端口");
 
 DEFINE_string(mq_url, "amqp://admin:123456@192.168.42.130:5672/", "消息队列地址");
 
 DEFINE_string(registry_center_addr, "http://192.168.42.130:2379", "注册中心地址");
 DEFINE_string(service_name, "user", "服务名称");
-DEFINE_string(service_addr, "192.168.42.130:9001", "服务地址");
+DEFINE_string(service_addr, "192.168.42.130:9002", "服务地址");
 
 DEFINE_int32(mysql_port, 3306, "mysql端口");
 DEFINE_int32(mysql_connection_pool_size, 5, "mysql连接池大小");

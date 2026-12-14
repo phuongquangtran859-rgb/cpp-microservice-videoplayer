@@ -6,7 +6,7 @@ namespace vp_data
     const std::string PermissionRoleData::_prefix = "permission_role_";
     PermissionRoleData::PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis)
         : _mysql(mtx.database()), _redis(redis) {}
-    PermissionRoleData::PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync)
+    PermissionRoleData::PermissionRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const vp_sync::CacheSync::ptr& sync)
         : _mysql(mtx.database()), _redis(redis), _sync(sync) {}
     // 1. 新增权限角色关系
     void PermissionRoleData::insert(const std::string& url, RoleType role)
@@ -45,7 +45,7 @@ namespace vp_data
             // 2. 删除缓存
             removeFromCache(url);
             // 3. 发布延迟同步消息
-            _sync->syncCache({getCacheKey(url)});
+            _sync->sync(getCacheKey(url));
         }
         catch (const vp_error::VPException& e) 
         {
@@ -62,7 +62,7 @@ namespace vp_data
             // 2. 删除缓存
             removeFromCache(url);
             // 3. 发布延迟同步消息
-            _sync->syncCache({getCacheKey(url)});
+            _sync->sync(getCacheKey(url));
         }
         catch (const vp_error::VPException& e) 
         {

@@ -153,7 +153,6 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_base_2eproto::offsets[] PROTOB
   2,
   ~0u,
   ~0u,
-  5,
   6,
   7,
   8,
@@ -162,6 +161,7 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_base_2eproto::offsets[] PROTOB
   11,
   3,
   4,
+  5,
   PROTOBUF_FIELD_OFFSET(::api_message::AdminInfo, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::api_message::AdminInfo, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -300,7 +300,7 @@ const char descriptor_table_protodef_base_2eproto[] PROTOBUF_SECTION_VARIABLE(pr
   "\005H\003\210\001\001\022\026\n\tplayCount\030\007 \001(\005H\004\210\001\001\022\032\n\rfollow"
   "edCount\030\010 \001(\005H\005\210\001\001\022\032\n\rfollowerCount\030\t \001("
   "\005H\006\210\001\001\022\027\n\nuserStatus\030\n \001(\005H\007\210\001\001\022\030\n\013isFol"
-  "lowing\030\013 \001(\010H\010\210\001\001\022\025\n\010userMemo\030\014 \001(\005H\t\210\001\001"
+  "lowing\030\013 \001(\010H\010\210\001\001\022\025\n\010userMemo\030\014 \001(\tH\t\210\001\001"
   "\022\026\n\tuserCTime\030\r \001(\tH\n\210\001\001\022\031\n\014avatarFileId"
   "\030\016 \001(\tH\013\210\001\001B\t\n\007_userIdB\010\n\006_emailB\013\n\t_nic"
   "knameB\014\n\n_likeCountB\014\n\n_playCountB\020\n\016_fo"
@@ -501,31 +501,31 @@ class UserInfo::_Internal {
     (*has_bits)[0] |= 4u;
   }
   static void set_has_likecount(HasBits* has_bits) {
-    (*has_bits)[0] |= 32u;
-  }
-  static void set_has_playcount(HasBits* has_bits) {
     (*has_bits)[0] |= 64u;
   }
-  static void set_has_followedcount(HasBits* has_bits) {
+  static void set_has_playcount(HasBits* has_bits) {
     (*has_bits)[0] |= 128u;
   }
-  static void set_has_followercount(HasBits* has_bits) {
+  static void set_has_followedcount(HasBits* has_bits) {
     (*has_bits)[0] |= 256u;
   }
-  static void set_has_userstatus(HasBits* has_bits) {
+  static void set_has_followercount(HasBits* has_bits) {
     (*has_bits)[0] |= 512u;
   }
-  static void set_has_isfollowing(HasBits* has_bits) {
+  static void set_has_userstatus(HasBits* has_bits) {
     (*has_bits)[0] |= 1024u;
   }
-  static void set_has_usermemo(HasBits* has_bits) {
+  static void set_has_isfollowing(HasBits* has_bits) {
     (*has_bits)[0] |= 2048u;
   }
-  static void set_has_userctime(HasBits* has_bits) {
+  static void set_has_usermemo(HasBits* has_bits) {
     (*has_bits)[0] |= 8u;
   }
-  static void set_has_avatarfileid(HasBits* has_bits) {
+  static void set_has_userctime(HasBits* has_bits) {
     (*has_bits)[0] |= 16u;
+  }
+  static void set_has_avatarfileid(HasBits* has_bits) {
+    (*has_bits)[0] |= 32u;
   }
 };
 
@@ -558,6 +558,11 @@ UserInfo::UserInfo(const UserInfo& from)
     nickname_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_nickname(),
       GetArena());
   }
+  usermemo_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  if (from._internal_has_usermemo()) {
+    usermemo_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_usermemo(),
+      GetArena());
+  }
   userctime_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   if (from._internal_has_userctime()) {
     userctime_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), from._internal_userctime(),
@@ -569,8 +574,8 @@ UserInfo::UserInfo(const UserInfo& from)
       GetArena());
   }
   ::memcpy(&likecount_, &from.likecount_,
-    static_cast<size_t>(reinterpret_cast<char*>(&usermemo_) -
-    reinterpret_cast<char*>(&likecount_)) + sizeof(usermemo_));
+    static_cast<size_t>(reinterpret_cast<char*>(&isfollowing_) -
+    reinterpret_cast<char*>(&likecount_)) + sizeof(isfollowing_));
   // @@protoc_insertion_point(copy_constructor:api_message.UserInfo)
 }
 
@@ -579,11 +584,12 @@ void UserInfo::SharedCtor() {
   userid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   email_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   nickname_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  usermemo_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   userctime_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   avatarfileid_.UnsafeSetDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   ::memset(&likecount_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&usermemo_) -
-      reinterpret_cast<char*>(&likecount_)) + sizeof(usermemo_));
+      reinterpret_cast<char*>(&isfollowing_) -
+      reinterpret_cast<char*>(&likecount_)) + sizeof(isfollowing_));
 }
 
 UserInfo::~UserInfo() {
@@ -597,6 +603,7 @@ void UserInfo::SharedDtor() {
   userid_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   email_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   nickname_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
+  usermemo_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   userctime_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
   avatarfileid_.DestroyNoArena(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited());
 }
@@ -625,7 +632,7 @@ void UserInfo::Clear() {
   roletype_.Clear();
   identifytype_.Clear();
   cached_has_bits = _has_bits_[0];
-  if (cached_has_bits & 0x0000001fu) {
+  if (cached_has_bits & 0x0000003fu) {
     if (cached_has_bits & 0x00000001u) {
       userid_.ClearNonDefaultToEmpty();
     }
@@ -636,21 +643,24 @@ void UserInfo::Clear() {
       nickname_.ClearNonDefaultToEmpty();
     }
     if (cached_has_bits & 0x00000008u) {
-      userctime_.ClearNonDefaultToEmpty();
+      usermemo_.ClearNonDefaultToEmpty();
     }
     if (cached_has_bits & 0x00000010u) {
+      userctime_.ClearNonDefaultToEmpty();
+    }
+    if (cached_has_bits & 0x00000020u) {
       avatarfileid_.ClearNonDefaultToEmpty();
     }
   }
-  if (cached_has_bits & 0x000000e0u) {
+  if (cached_has_bits & 0x000000c0u) {
     ::memset(&likecount_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&followedcount_) -
-        reinterpret_cast<char*>(&likecount_)) + sizeof(followedcount_));
+        reinterpret_cast<char*>(&playcount_) -
+        reinterpret_cast<char*>(&likecount_)) + sizeof(playcount_));
   }
   if (cached_has_bits & 0x00000f00u) {
-    ::memset(&followercount_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&usermemo_) -
-        reinterpret_cast<char*>(&followercount_)) + sizeof(usermemo_));
+    ::memset(&followedcount_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&isfollowing_) -
+        reinterpret_cast<char*>(&followedcount_)) + sizeof(isfollowing_));
   }
   _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -760,11 +770,12 @@ const char* UserInfo::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::i
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
-      // int32 userMemo = 12;
+      // string userMemo = 12;
       case 12:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 96)) {
-          _Internal::set_has_usermemo(&has_bits);
-          usermemo_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 98)) {
+          auto str = _internal_mutable_usermemo();
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(::PROTOBUF_NAMESPACE_ID::internal::VerifyUTF8(str, "api_message.UserInfo.userMemo"));
           CHK_(ptr);
         } else goto handle_unusual;
         continue;
@@ -899,10 +910,14 @@ failure:
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteBoolToArray(11, this->_internal_isfollowing(), target);
   }
 
-  // int32 userMemo = 12;
+  // string userMemo = 12;
   if (_internal_has_usermemo()) {
-    target = stream->EnsureSpace(target);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(12, this->_internal_usermemo(), target);
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_usermemo().data(), static_cast<int>(this->_internal_usermemo().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "api_message.UserInfo.userMemo");
+    target = stream->WriteStringMaybeAliased(
+        12, this->_internal_usermemo(), target);
   }
 
   // string userCTime = 13;
@@ -994,67 +1009,67 @@ size_t UserInfo::ByteSizeLong() const {
           this->_internal_nickname());
     }
 
-    // string userCTime = 13;
+    // string userMemo = 12;
     if (cached_has_bits & 0x00000008u) {
+      total_size += 1 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+          this->_internal_usermemo());
+    }
+
+    // string userCTime = 13;
+    if (cached_has_bits & 0x00000010u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
           this->_internal_userctime());
     }
 
     // string avatarFileId = 14;
-    if (cached_has_bits & 0x00000010u) {
+    if (cached_has_bits & 0x00000020u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
           this->_internal_avatarfileid());
     }
 
     // int32 likeCount = 6;
-    if (cached_has_bits & 0x00000020u) {
+    if (cached_has_bits & 0x00000040u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_likecount());
     }
 
     // int32 playCount = 7;
-    if (cached_has_bits & 0x00000040u) {
+    if (cached_has_bits & 0x00000080u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_playcount());
     }
 
+  }
+  if (cached_has_bits & 0x00000f00u) {
     // int32 followedCount = 8;
-    if (cached_has_bits & 0x00000080u) {
+    if (cached_has_bits & 0x00000100u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_followedcount());
     }
 
-  }
-  if (cached_has_bits & 0x00000f00u) {
     // int32 followerCount = 9;
-    if (cached_has_bits & 0x00000100u) {
+    if (cached_has_bits & 0x00000200u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_followercount());
     }
 
     // int32 userStatus = 10;
-    if (cached_has_bits & 0x00000200u) {
+    if (cached_has_bits & 0x00000400u) {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
           this->_internal_userstatus());
     }
 
     // bool isFollowing = 11;
-    if (cached_has_bits & 0x00000400u) {
-      total_size += 1 + 1;
-    }
-
-    // int32 userMemo = 12;
     if (cached_has_bits & 0x00000800u) {
-      total_size += 1 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
-          this->_internal_usermemo());
+      total_size += 1 + 1;
     }
 
   }
@@ -1103,34 +1118,34 @@ void UserInfo::MergeFrom(const UserInfo& from) {
       _internal_set_nickname(from._internal_nickname());
     }
     if (cached_has_bits & 0x00000008u) {
-      _internal_set_userctime(from._internal_userctime());
+      _internal_set_usermemo(from._internal_usermemo());
     }
     if (cached_has_bits & 0x00000010u) {
-      _internal_set_avatarfileid(from._internal_avatarfileid());
+      _internal_set_userctime(from._internal_userctime());
     }
     if (cached_has_bits & 0x00000020u) {
-      likecount_ = from.likecount_;
+      _internal_set_avatarfileid(from._internal_avatarfileid());
     }
     if (cached_has_bits & 0x00000040u) {
-      playcount_ = from.playcount_;
+      likecount_ = from.likecount_;
     }
     if (cached_has_bits & 0x00000080u) {
-      followedcount_ = from.followedcount_;
+      playcount_ = from.playcount_;
     }
     _has_bits_[0] |= cached_has_bits;
   }
   if (cached_has_bits & 0x00000f00u) {
     if (cached_has_bits & 0x00000100u) {
-      followercount_ = from.followercount_;
+      followedcount_ = from.followedcount_;
     }
     if (cached_has_bits & 0x00000200u) {
-      userstatus_ = from.userstatus_;
+      followercount_ = from.followercount_;
     }
     if (cached_has_bits & 0x00000400u) {
-      isfollowing_ = from.isfollowing_;
+      userstatus_ = from.userstatus_;
     }
     if (cached_has_bits & 0x00000800u) {
-      usermemo_ = from.usermemo_;
+      isfollowing_ = from.isfollowing_;
     }
     _has_bits_[0] |= cached_has_bits;
   }
@@ -1163,11 +1178,12 @@ void UserInfo::InternalSwap(UserInfo* other) {
   userid_.Swap(&other->userid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   email_.Swap(&other->email_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   nickname_.Swap(&other->nickname_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  usermemo_.Swap(&other->usermemo_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   userctime_.Swap(&other->userctime_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   avatarfileid_.Swap(&other->avatarfileid_, &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(UserInfo, usermemo_)
-      + sizeof(UserInfo::usermemo_)
+      PROTOBUF_FIELD_OFFSET(UserInfo, isfollowing_)
+      + sizeof(UserInfo::isfollowing_)
       - PROTOBUF_FIELD_OFFSET(UserInfo, likecount_)>(
           reinterpret_cast<char*>(&likecount_),
           reinterpret_cast<char*>(&other->likecount_));

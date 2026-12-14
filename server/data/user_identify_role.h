@@ -12,8 +12,8 @@
 #include <bite_scaffold/mq.h>
 #include <bite_scaffold/log.h>
 #include <bite_scaffold/util.h>
+#include "../common/sync.h"
 #include "../common/error.h"
-#include "remove_cache.h"
 
 #include "data.h"
 #include <data-odb.hxx>
@@ -25,7 +25,7 @@ namespace vp_data
     public:
         using ptr = std::shared_ptr<UserIdentifyRoleData>;
         UserIdentifyRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis);
-        UserIdentifyRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const RemoveCache::ptr& sync);
+        UserIdentifyRoleData(odb::transaction& mtx, const std::shared_ptr<sw::redis::Redis>& redis, const vp_sync::CacheSync::ptr& sync);
         // 1. 新增用户身份角色关系
         void insert(const std::string& uid, IdentifyType itype, RoleType rtype);
         // 2. 删除用户身份角色关系
@@ -63,6 +63,6 @@ namespace vp_data
         // 缓存操作句柄
         std::shared_ptr<sw::redis::Redis> _redis;
         // 缓存同步对象
-        RemoveCache::ptr _sync;
+        vp_sync::CacheSync::ptr _sync;
     };
 }

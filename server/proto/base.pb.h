@@ -367,6 +367,7 @@ class UserInfo PROTOBUF_FINAL :
     kUserIdFieldNumber = 1,
     kEmailFieldNumber = 2,
     kNicknameFieldNumber = 3,
+    kUserMemoFieldNumber = 12,
     kUserCTimeFieldNumber = 13,
     kAvatarFileIdFieldNumber = 14,
     kLikeCountFieldNumber = 6,
@@ -375,7 +376,6 @@ class UserInfo PROTOBUF_FINAL :
     kFollowerCountFieldNumber = 9,
     kUserStatusFieldNumber = 10,
     kIsFollowingFieldNumber = 11,
-    kUserMemoFieldNumber = 12,
   };
   // repeated int32 roleType = 4;
   int roletype_size() const;
@@ -506,6 +506,35 @@ class UserInfo PROTOBUF_FINAL :
   const std::string& _internal_nickname() const;
   void _internal_set_nickname(const std::string& value);
   std::string* _internal_mutable_nickname();
+  public:
+
+  // string userMemo = 12;
+  bool has_usermemo() const;
+  private:
+  bool _internal_has_usermemo() const;
+  public:
+  void clear_usermemo();
+  const std::string& usermemo() const;
+  void set_usermemo(const std::string& value);
+  void set_usermemo(std::string&& value);
+  void set_usermemo(const char* value);
+  void set_usermemo(const char* value, size_t size);
+  std::string* mutable_usermemo();
+  std::string* release_usermemo();
+  void set_allocated_usermemo(std::string* usermemo);
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  std::string* unsafe_arena_release_usermemo();
+  GOOGLE_PROTOBUF_RUNTIME_DEPRECATED("The unsafe_arena_ accessors for"
+  "    string fields are deprecated and will be removed in a"
+  "    future release.")
+  void unsafe_arena_set_allocated_usermemo(
+      std::string* usermemo);
+  private:
+  const std::string& _internal_usermemo() const;
+  void _internal_set_usermemo(const std::string& value);
+  std::string* _internal_mutable_usermemo();
   public:
 
   // string userCTime = 13;
@@ -644,19 +673,6 @@ class UserInfo PROTOBUF_FINAL :
   void _internal_set_isfollowing(bool value);
   public:
 
-  // int32 userMemo = 12;
-  bool has_usermemo() const;
-  private:
-  bool _internal_has_usermemo() const;
-  public:
-  void clear_usermemo();
-  ::PROTOBUF_NAMESPACE_ID::int32 usermemo() const;
-  void set_usermemo(::PROTOBUF_NAMESPACE_ID::int32 value);
-  private:
-  ::PROTOBUF_NAMESPACE_ID::int32 _internal_usermemo() const;
-  void _internal_set_usermemo(::PROTOBUF_NAMESPACE_ID::int32 value);
-  public:
-
   // @@protoc_insertion_point(class_scope:api_message.UserInfo)
  private:
   class _Internal;
@@ -673,6 +689,7 @@ class UserInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr userid_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr email_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr nickname_;
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr usermemo_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr userctime_;
   ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr avatarfileid_;
   ::PROTOBUF_NAMESPACE_ID::int32 likecount_;
@@ -681,7 +698,6 @@ class UserInfo PROTOBUF_FINAL :
   ::PROTOBUF_NAMESPACE_ID::int32 followercount_;
   ::PROTOBUF_NAMESPACE_ID::int32 userstatus_;
   bool isfollowing_;
-  ::PROTOBUF_NAMESPACE_ID::int32 usermemo_;
   friend struct ::TableStruct_base_2eproto;
 };
 // -------------------------------------------------------------------
@@ -2814,7 +2830,7 @@ UserInfo::mutable_identifytype() {
 
 // int32 likeCount = 6;
 inline bool UserInfo::_internal_has_likecount() const {
-  bool value = (_has_bits_[0] & 0x00000020u) != 0;
+  bool value = (_has_bits_[0] & 0x00000040u) != 0;
   return value;
 }
 inline bool UserInfo::has_likecount() const {
@@ -2822,7 +2838,7 @@ inline bool UserInfo::has_likecount() const {
 }
 inline void UserInfo::clear_likecount() {
   likecount_ = 0;
-  _has_bits_[0] &= ~0x00000020u;
+  _has_bits_[0] &= ~0x00000040u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::_internal_likecount() const {
   return likecount_;
@@ -2832,7 +2848,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::likecount() const {
   return _internal_likecount();
 }
 inline void UserInfo::_internal_set_likecount(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000020u;
+  _has_bits_[0] |= 0x00000040u;
   likecount_ = value;
 }
 inline void UserInfo::set_likecount(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -2842,7 +2858,7 @@ inline void UserInfo::set_likecount(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 playCount = 7;
 inline bool UserInfo::_internal_has_playcount() const {
-  bool value = (_has_bits_[0] & 0x00000040u) != 0;
+  bool value = (_has_bits_[0] & 0x00000080u) != 0;
   return value;
 }
 inline bool UserInfo::has_playcount() const {
@@ -2850,7 +2866,7 @@ inline bool UserInfo::has_playcount() const {
 }
 inline void UserInfo::clear_playcount() {
   playcount_ = 0;
-  _has_bits_[0] &= ~0x00000040u;
+  _has_bits_[0] &= ~0x00000080u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::_internal_playcount() const {
   return playcount_;
@@ -2860,7 +2876,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::playcount() const {
   return _internal_playcount();
 }
 inline void UserInfo::_internal_set_playcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000040u;
+  _has_bits_[0] |= 0x00000080u;
   playcount_ = value;
 }
 inline void UserInfo::set_playcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -2870,7 +2886,7 @@ inline void UserInfo::set_playcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 followedCount = 8;
 inline bool UserInfo::_internal_has_followedcount() const {
-  bool value = (_has_bits_[0] & 0x00000080u) != 0;
+  bool value = (_has_bits_[0] & 0x00000100u) != 0;
   return value;
 }
 inline bool UserInfo::has_followedcount() const {
@@ -2878,7 +2894,7 @@ inline bool UserInfo::has_followedcount() const {
 }
 inline void UserInfo::clear_followedcount() {
   followedcount_ = 0;
-  _has_bits_[0] &= ~0x00000080u;
+  _has_bits_[0] &= ~0x00000100u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::_internal_followedcount() const {
   return followedcount_;
@@ -2888,7 +2904,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::followedcount() const {
   return _internal_followedcount();
 }
 inline void UserInfo::_internal_set_followedcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000080u;
+  _has_bits_[0] |= 0x00000100u;
   followedcount_ = value;
 }
 inline void UserInfo::set_followedcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -2898,7 +2914,7 @@ inline void UserInfo::set_followedcount(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 followerCount = 9;
 inline bool UserInfo::_internal_has_followercount() const {
-  bool value = (_has_bits_[0] & 0x00000100u) != 0;
+  bool value = (_has_bits_[0] & 0x00000200u) != 0;
   return value;
 }
 inline bool UserInfo::has_followercount() const {
@@ -2906,7 +2922,7 @@ inline bool UserInfo::has_followercount() const {
 }
 inline void UserInfo::clear_followercount() {
   followercount_ = 0;
-  _has_bits_[0] &= ~0x00000100u;
+  _has_bits_[0] &= ~0x00000200u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::_internal_followercount() const {
   return followercount_;
@@ -2916,7 +2932,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::followercount() const {
   return _internal_followercount();
 }
 inline void UserInfo::_internal_set_followercount(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000100u;
+  _has_bits_[0] |= 0x00000200u;
   followercount_ = value;
 }
 inline void UserInfo::set_followercount(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -2926,7 +2942,7 @@ inline void UserInfo::set_followercount(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // int32 userStatus = 10;
 inline bool UserInfo::_internal_has_userstatus() const {
-  bool value = (_has_bits_[0] & 0x00000200u) != 0;
+  bool value = (_has_bits_[0] & 0x00000400u) != 0;
   return value;
 }
 inline bool UserInfo::has_userstatus() const {
@@ -2934,7 +2950,7 @@ inline bool UserInfo::has_userstatus() const {
 }
 inline void UserInfo::clear_userstatus() {
   userstatus_ = 0;
-  _has_bits_[0] &= ~0x00000200u;
+  _has_bits_[0] &= ~0x00000400u;
 }
 inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::_internal_userstatus() const {
   return userstatus_;
@@ -2944,7 +2960,7 @@ inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::userstatus() const {
   return _internal_userstatus();
 }
 inline void UserInfo::_internal_set_userstatus(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000200u;
+  _has_bits_[0] |= 0x00000400u;
   userstatus_ = value;
 }
 inline void UserInfo::set_userstatus(::PROTOBUF_NAMESPACE_ID::int32 value) {
@@ -2954,7 +2970,7 @@ inline void UserInfo::set_userstatus(::PROTOBUF_NAMESPACE_ID::int32 value) {
 
 // bool isFollowing = 11;
 inline bool UserInfo::_internal_has_isfollowing() const {
-  bool value = (_has_bits_[0] & 0x00000400u) != 0;
+  bool value = (_has_bits_[0] & 0x00000800u) != 0;
   return value;
 }
 inline bool UserInfo::has_isfollowing() const {
@@ -2962,7 +2978,7 @@ inline bool UserInfo::has_isfollowing() const {
 }
 inline void UserInfo::clear_isfollowing() {
   isfollowing_ = false;
-  _has_bits_[0] &= ~0x00000400u;
+  _has_bits_[0] &= ~0x00000800u;
 }
 inline bool UserInfo::_internal_isfollowing() const {
   return isfollowing_;
@@ -2972,7 +2988,7 @@ inline bool UserInfo::isfollowing() const {
   return _internal_isfollowing();
 }
 inline void UserInfo::_internal_set_isfollowing(bool value) {
-  _has_bits_[0] |= 0x00000400u;
+  _has_bits_[0] |= 0x00000800u;
   isfollowing_ = value;
 }
 inline void UserInfo::set_isfollowing(bool value) {
@@ -2980,37 +2996,102 @@ inline void UserInfo::set_isfollowing(bool value) {
   // @@protoc_insertion_point(field_set:api_message.UserInfo.isFollowing)
 }
 
-// int32 userMemo = 12;
+// string userMemo = 12;
 inline bool UserInfo::_internal_has_usermemo() const {
-  bool value = (_has_bits_[0] & 0x00000800u) != 0;
+  bool value = (_has_bits_[0] & 0x00000008u) != 0;
   return value;
 }
 inline bool UserInfo::has_usermemo() const {
   return _internal_has_usermemo();
 }
 inline void UserInfo::clear_usermemo() {
-  usermemo_ = 0;
-  _has_bits_[0] &= ~0x00000800u;
+  usermemo_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+  _has_bits_[0] &= ~0x00000008u;
 }
-inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::_internal_usermemo() const {
-  return usermemo_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::int32 UserInfo::usermemo() const {
+inline const std::string& UserInfo::usermemo() const {
   // @@protoc_insertion_point(field_get:api_message.UserInfo.userMemo)
   return _internal_usermemo();
 }
-inline void UserInfo::_internal_set_usermemo(::PROTOBUF_NAMESPACE_ID::int32 value) {
-  _has_bits_[0] |= 0x00000800u;
-  usermemo_ = value;
-}
-inline void UserInfo::set_usermemo(::PROTOBUF_NAMESPACE_ID::int32 value) {
+inline void UserInfo::set_usermemo(const std::string& value) {
   _internal_set_usermemo(value);
   // @@protoc_insertion_point(field_set:api_message.UserInfo.userMemo)
+}
+inline std::string* UserInfo::mutable_usermemo() {
+  // @@protoc_insertion_point(field_mutable:api_message.UserInfo.userMemo)
+  return _internal_mutable_usermemo();
+}
+inline const std::string& UserInfo::_internal_usermemo() const {
+  return usermemo_.Get();
+}
+inline void UserInfo::_internal_set_usermemo(const std::string& value) {
+  _has_bits_[0] |= 0x00000008u;
+  usermemo_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
+}
+inline void UserInfo::set_usermemo(std::string&& value) {
+  _has_bits_[0] |= 0x00000008u;
+  usermemo_.Set(
+    &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
+  // @@protoc_insertion_point(field_set_rvalue:api_message.UserInfo.userMemo)
+}
+inline void UserInfo::set_usermemo(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _has_bits_[0] |= 0x00000008u;
+  usermemo_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
+              GetArena());
+  // @@protoc_insertion_point(field_set_char:api_message.UserInfo.userMemo)
+}
+inline void UserInfo::set_usermemo(const char* value,
+    size_t size) {
+  _has_bits_[0] |= 0x00000008u;
+  usermemo_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
+      reinterpret_cast<const char*>(value), size), GetArena());
+  // @@protoc_insertion_point(field_set_pointer:api_message.UserInfo.userMemo)
+}
+inline std::string* UserInfo::_internal_mutable_usermemo() {
+  _has_bits_[0] |= 0x00000008u;
+  return usermemo_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline std::string* UserInfo::release_usermemo() {
+  // @@protoc_insertion_point(field_release:api_message.UserInfo.userMemo)
+  if (!_internal_has_usermemo()) {
+    return nullptr;
+  }
+  _has_bits_[0] &= ~0x00000008u;
+  return usermemo_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
+}
+inline void UserInfo::set_allocated_usermemo(std::string* usermemo) {
+  if (usermemo != nullptr) {
+    _has_bits_[0] |= 0x00000008u;
+  } else {
+    _has_bits_[0] &= ~0x00000008u;
+  }
+  usermemo_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), usermemo,
+      GetArena());
+  // @@protoc_insertion_point(field_set_allocated:api_message.UserInfo.userMemo)
+}
+inline std::string* UserInfo::unsafe_arena_release_usermemo() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:api_message.UserInfo.userMemo)
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  _has_bits_[0] &= ~0x00000008u;
+  return usermemo_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      GetArena());
+}
+inline void UserInfo::unsafe_arena_set_allocated_usermemo(
+    std::string* usermemo) {
+  GOOGLE_DCHECK(GetArena() != nullptr);
+  if (usermemo != nullptr) {
+    _has_bits_[0] |= 0x00000008u;
+  } else {
+    _has_bits_[0] &= ~0x00000008u;
+  }
+  usermemo_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
+      usermemo, GetArena());
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:api_message.UserInfo.userMemo)
 }
 
 // string userCTime = 13;
 inline bool UserInfo::_internal_has_userctime() const {
-  bool value = (_has_bits_[0] & 0x00000008u) != 0;
+  bool value = (_has_bits_[0] & 0x00000010u) != 0;
   return value;
 }
 inline bool UserInfo::has_userctime() const {
@@ -3018,7 +3099,7 @@ inline bool UserInfo::has_userctime() const {
 }
 inline void UserInfo::clear_userctime() {
   userctime_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  _has_bits_[0] &= ~0x00000008u;
+  _has_bits_[0] &= ~0x00000010u;
 }
 inline const std::string& UserInfo::userctime() const {
   // @@protoc_insertion_point(field_get:api_message.UserInfo.userCTime)
@@ -3036,31 +3117,31 @@ inline const std::string& UserInfo::_internal_userctime() const {
   return userctime_.Get();
 }
 inline void UserInfo::_internal_set_userctime(const std::string& value) {
-  _has_bits_[0] |= 0x00000008u;
+  _has_bits_[0] |= 0x00000010u;
   userctime_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
 }
 inline void UserInfo::set_userctime(std::string&& value) {
-  _has_bits_[0] |= 0x00000008u;
+  _has_bits_[0] |= 0x00000010u;
   userctime_.Set(
     &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
   // @@protoc_insertion_point(field_set_rvalue:api_message.UserInfo.userCTime)
 }
 inline void UserInfo::set_userctime(const char* value) {
   GOOGLE_DCHECK(value != nullptr);
-  _has_bits_[0] |= 0x00000008u;
+  _has_bits_[0] |= 0x00000010u;
   userctime_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
               GetArena());
   // @@protoc_insertion_point(field_set_char:api_message.UserInfo.userCTime)
 }
 inline void UserInfo::set_userctime(const char* value,
     size_t size) {
-  _has_bits_[0] |= 0x00000008u;
+  _has_bits_[0] |= 0x00000010u;
   userctime_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
       reinterpret_cast<const char*>(value), size), GetArena());
   // @@protoc_insertion_point(field_set_pointer:api_message.UserInfo.userCTime)
 }
 inline std::string* UserInfo::_internal_mutable_userctime() {
-  _has_bits_[0] |= 0x00000008u;
+  _has_bits_[0] |= 0x00000010u;
   return userctime_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
 inline std::string* UserInfo::release_userctime() {
@@ -3068,14 +3149,14 @@ inline std::string* UserInfo::release_userctime() {
   if (!_internal_has_userctime()) {
     return nullptr;
   }
-  _has_bits_[0] &= ~0x00000008u;
+  _has_bits_[0] &= ~0x00000010u;
   return userctime_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
 inline void UserInfo::set_allocated_userctime(std::string* userctime) {
   if (userctime != nullptr) {
-    _has_bits_[0] |= 0x00000008u;
+    _has_bits_[0] |= 0x00000010u;
   } else {
-    _has_bits_[0] &= ~0x00000008u;
+    _has_bits_[0] &= ~0x00000010u;
   }
   userctime_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), userctime,
       GetArena());
@@ -3084,7 +3165,7 @@ inline void UserInfo::set_allocated_userctime(std::string* userctime) {
 inline std::string* UserInfo::unsafe_arena_release_userctime() {
   // @@protoc_insertion_point(field_unsafe_arena_release:api_message.UserInfo.userCTime)
   GOOGLE_DCHECK(GetArena() != nullptr);
-  _has_bits_[0] &= ~0x00000008u;
+  _has_bits_[0] &= ~0x00000010u;
   return userctime_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       GetArena());
 }
@@ -3092,9 +3173,9 @@ inline void UserInfo::unsafe_arena_set_allocated_userctime(
     std::string* userctime) {
   GOOGLE_DCHECK(GetArena() != nullptr);
   if (userctime != nullptr) {
-    _has_bits_[0] |= 0x00000008u;
+    _has_bits_[0] |= 0x00000010u;
   } else {
-    _has_bits_[0] &= ~0x00000008u;
+    _has_bits_[0] &= ~0x00000010u;
   }
   userctime_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       userctime, GetArena());
@@ -3103,7 +3184,7 @@ inline void UserInfo::unsafe_arena_set_allocated_userctime(
 
 // string avatarFileId = 14;
 inline bool UserInfo::_internal_has_avatarfileid() const {
-  bool value = (_has_bits_[0] & 0x00000010u) != 0;
+  bool value = (_has_bits_[0] & 0x00000020u) != 0;
   return value;
 }
 inline bool UserInfo::has_avatarfileid() const {
@@ -3111,7 +3192,7 @@ inline bool UserInfo::has_avatarfileid() const {
 }
 inline void UserInfo::clear_avatarfileid() {
   avatarfileid_.ClearToEmpty(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
-  _has_bits_[0] &= ~0x00000010u;
+  _has_bits_[0] &= ~0x00000020u;
 }
 inline const std::string& UserInfo::avatarfileid() const {
   // @@protoc_insertion_point(field_get:api_message.UserInfo.avatarFileId)
@@ -3129,31 +3210,31 @@ inline const std::string& UserInfo::_internal_avatarfileid() const {
   return avatarfileid_.Get();
 }
 inline void UserInfo::_internal_set_avatarfileid(const std::string& value) {
-  _has_bits_[0] |= 0x00000010u;
+  _has_bits_[0] |= 0x00000020u;
   avatarfileid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), value, GetArena());
 }
 inline void UserInfo::set_avatarfileid(std::string&& value) {
-  _has_bits_[0] |= 0x00000010u;
+  _has_bits_[0] |= 0x00000020u;
   avatarfileid_.Set(
     &::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::move(value), GetArena());
   // @@protoc_insertion_point(field_set_rvalue:api_message.UserInfo.avatarFileId)
 }
 inline void UserInfo::set_avatarfileid(const char* value) {
   GOOGLE_DCHECK(value != nullptr);
-  _has_bits_[0] |= 0x00000010u;
+  _has_bits_[0] |= 0x00000020u;
   avatarfileid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(value),
               GetArena());
   // @@protoc_insertion_point(field_set_char:api_message.UserInfo.avatarFileId)
 }
 inline void UserInfo::set_avatarfileid(const char* value,
     size_t size) {
-  _has_bits_[0] |= 0x00000010u;
+  _has_bits_[0] |= 0x00000020u;
   avatarfileid_.Set(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), ::std::string(
       reinterpret_cast<const char*>(value), size), GetArena());
   // @@protoc_insertion_point(field_set_pointer:api_message.UserInfo.avatarFileId)
 }
 inline std::string* UserInfo::_internal_mutable_avatarfileid() {
-  _has_bits_[0] |= 0x00000010u;
+  _has_bits_[0] |= 0x00000020u;
   return avatarfileid_.Mutable(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
 inline std::string* UserInfo::release_avatarfileid() {
@@ -3161,14 +3242,14 @@ inline std::string* UserInfo::release_avatarfileid() {
   if (!_internal_has_avatarfileid()) {
     return nullptr;
   }
-  _has_bits_[0] &= ~0x00000010u;
+  _has_bits_[0] &= ~0x00000020u;
   return avatarfileid_.ReleaseNonDefault(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), GetArena());
 }
 inline void UserInfo::set_allocated_avatarfileid(std::string* avatarfileid) {
   if (avatarfileid != nullptr) {
-    _has_bits_[0] |= 0x00000010u;
+    _has_bits_[0] |= 0x00000020u;
   } else {
-    _has_bits_[0] &= ~0x00000010u;
+    _has_bits_[0] &= ~0x00000020u;
   }
   avatarfileid_.SetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(), avatarfileid,
       GetArena());
@@ -3177,7 +3258,7 @@ inline void UserInfo::set_allocated_avatarfileid(std::string* avatarfileid) {
 inline std::string* UserInfo::unsafe_arena_release_avatarfileid() {
   // @@protoc_insertion_point(field_unsafe_arena_release:api_message.UserInfo.avatarFileId)
   GOOGLE_DCHECK(GetArena() != nullptr);
-  _has_bits_[0] &= ~0x00000010u;
+  _has_bits_[0] &= ~0x00000020u;
   return avatarfileid_.UnsafeArenaRelease(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       GetArena());
 }
@@ -3185,9 +3266,9 @@ inline void UserInfo::unsafe_arena_set_allocated_avatarfileid(
     std::string* avatarfileid) {
   GOOGLE_DCHECK(GetArena() != nullptr);
   if (avatarfileid != nullptr) {
-    _has_bits_[0] |= 0x00000010u;
+    _has_bits_[0] |= 0x00000020u;
   } else {
-    _has_bits_[0] &= ~0x00000010u;
+    _has_bits_[0] &= ~0x00000020u;
   }
   avatarfileid_.UnsafeArenaSetAllocated(&::PROTOBUF_NAMESPACE_ID::internal::GetEmptyStringAlreadyInited(),
       avatarfileid, GetArena());

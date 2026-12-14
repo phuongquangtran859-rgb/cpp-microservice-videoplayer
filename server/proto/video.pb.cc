@@ -1027,12 +1027,15 @@ const ::PROTOBUF_NAMESPACE_ID::uint32 TableStruct_video_2eproto::offsets[] PROTO
   3,
   4,
   5,
-  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::api_message::userVideoListResult, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::api_message::userVideoListResult, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
+  PROTOBUF_FIELD_OFFSET(::api_message::userVideoListResult, totalcount_),
   PROTOBUF_FIELD_OFFSET(::api_message::userVideoListResult, videolist_),
+  0,
+  ~0u,
   PROTOBUF_FIELD_OFFSET(::api_message::userVideoListRsp, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::api_message::userVideoListRsp, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1241,23 +1244,23 @@ static const ::PROTOBUF_NAMESPACE_ID::internal::MigrationSchema schemas[] PROTOB
   { 219, 227, sizeof(::api_message::haltVideoReq)},
   { 230, 238, sizeof(::api_message::haltVideoRsp)},
   { 241, 252, sizeof(::api_message::userVideoListReq)},
-  { 258, -1, sizeof(::api_message::userVideoListResult)},
-  { 264, 273, sizeof(::api_message::userVideoListRsp)},
-  { 277, 288, sizeof(::api_message::StatusVideoListReq)},
-  { 294, -1, sizeof(::api_message::StatusVideoListResult)},
-  { 300, 309, sizeof(::api_message::StatusVideoListRsp)},
-  { 313, 322, sizeof(::api_message::AllVideoListReq)},
-  { 326, -1, sizeof(::api_message::AllVideoListResult)},
-  { 332, 341, sizeof(::api_message::AllVideoListRsp)},
-  { 345, 355, sizeof(::api_message::TypeVideoListReq)},
-  { 360, -1, sizeof(::api_message::TypevideoList)},
-  { 366, 375, sizeof(::api_message::TypeVideoListRsp)},
-  { 379, 389, sizeof(::api_message::TagVideoListReq)},
-  { 394, -1, sizeof(::api_message::TagVideoListResult)},
-  { 400, 409, sizeof(::api_message::TagVideoListRsp)},
-  { 413, 423, sizeof(::api_message::KeyVideoListReq)},
-  { 428, -1, sizeof(::api_message::KeyVideoListResult)},
-  { 434, 443, sizeof(::api_message::KeyVideoListRsp)},
+  { 258, 265, sizeof(::api_message::userVideoListResult)},
+  { 267, 276, sizeof(::api_message::userVideoListRsp)},
+  { 280, 291, sizeof(::api_message::StatusVideoListReq)},
+  { 297, -1, sizeof(::api_message::StatusVideoListResult)},
+  { 303, 312, sizeof(::api_message::StatusVideoListRsp)},
+  { 316, 325, sizeof(::api_message::AllVideoListReq)},
+  { 329, -1, sizeof(::api_message::AllVideoListResult)},
+  { 335, 344, sizeof(::api_message::AllVideoListRsp)},
+  { 348, 358, sizeof(::api_message::TypeVideoListReq)},
+  { 363, -1, sizeof(::api_message::TypevideoList)},
+  { 369, 378, sizeof(::api_message::TypeVideoListRsp)},
+  { 382, 392, sizeof(::api_message::TagVideoListReq)},
+  { 397, -1, sizeof(::api_message::TagVideoListResult)},
+  { 403, 412, sizeof(::api_message::TagVideoListRsp)},
+  { 416, 426, sizeof(::api_message::KeyVideoListReq)},
+  { 431, -1, sizeof(::api_message::KeyVideoListResult)},
+  { 437, 446, sizeof(::api_message::KeyVideoListRsp)},
 };
 
 static ::PROTOBUF_NAMESPACE_ID::Message const * const file_default_instances[] = {
@@ -1384,8 +1387,9 @@ const char descriptor_table_protodef_video_2eproto[] PROTOBUF_SECTION_VARIABLE(p
   "ount\030\005 \001(\005H\004\210\001\001\022\030\n\013videoStatus\030\006 \001(\005H\005\210\001"
   "\001B\014\n\n_requestIdB\014\n\n_sessionIdB\t\n\007_userId"
   "B\014\n\n_pageIndexB\014\n\n_pageCountB\016\n\014_videoSt"
-  "atus\"@\n\023userVideoListResult\022)\n\tvideoList"
-  "\030\002 \003(\0132\026.api_message.VideoInfo\"\264\001\n\020userV"
+  "atus\"h\n\023userVideoListResult\022\027\n\ntotalCoun"
+  "t\030\001 \001(\005H\000\210\001\001\022)\n\tvideoList\030\002 \003(\0132\026.api_me"
+  "ssage.VideoInfoB\r\n\013_totalCount\"\264\001\n\020userV"
   "ideoListRsp\022\026\n\trequestId\030\001 \001(\tH\000\210\001\001\022\026\n\te"
   "rrorCode\030\002 \001(\005H\001\210\001\001\022\025\n\010errorMsg\030\003 \001(\tH\002\210"
   "\001\001\0220\n\006result\030\004 \001(\0132 .api_message.userVid"
@@ -1526,7 +1530,7 @@ static ::PROTOBUF_NAMESPACE_ID::internal::SCCInfoBase*const descriptor_table_vid
 };
 static ::PROTOBUF_NAMESPACE_ID::internal::once_flag descriptor_table_video_2eproto_once;
 const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table_video_2eproto = {
-  false, false, descriptor_table_protodef_video_2eproto, "video.proto", 6930,
+  false, false, descriptor_table_protodef_video_2eproto, "video.proto", 6970,
   &descriptor_table_video_2eproto_once, descriptor_table_video_2eproto_sccs, descriptor_table_video_2eproto_deps, 40, 1,
   schemas, file_default_instances, TableStruct_video_2eproto::offsets,
   file_level_metadata_video_2eproto, 40, file_level_enum_descriptors_video_2eproto, file_level_service_descriptors_video_2eproto,
@@ -8753,6 +8757,10 @@ void userVideoListResult::InitAsDefaultInstance() {
 }
 class userVideoListResult::_Internal {
  public:
+  using HasBits = decltype(std::declval<userVideoListResult>()._has_bits_);
+  static void set_has_totalcount(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
 };
 
 void userVideoListResult::clear_videolist() {
@@ -8767,13 +8775,16 @@ userVideoListResult::userVideoListResult(::PROTOBUF_NAMESPACE_ID::Arena* arena)
 }
 userVideoListResult::userVideoListResult(const userVideoListResult& from)
   : ::PROTOBUF_NAMESPACE_ID::Message(),
+      _has_bits_(from._has_bits_),
       videolist_(from.videolist_) {
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  totalcount_ = from.totalcount_;
   // @@protoc_insertion_point(copy_constructor:api_message.userVideoListResult)
 }
 
 void userVideoListResult::SharedCtor() {
   ::PROTOBUF_NAMESPACE_ID::internal::InitSCC(&scc_info_userVideoListResult_video_2eproto.base);
+  totalcount_ = 0;
 }
 
 userVideoListResult::~userVideoListResult() {
@@ -8808,17 +8819,28 @@ void userVideoListResult::Clear() {
   (void) cached_has_bits;
 
   videolist_.Clear();
+  totalcount_ = 0;
+  _has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
 const char* userVideoListResult::_InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
   ::PROTOBUF_NAMESPACE_ID::Arena* arena = GetArena(); (void)arena;
   while (!ctx->Done(&ptr)) {
     ::PROTOBUF_NAMESPACE_ID::uint32 tag;
     ptr = ::PROTOBUF_NAMESPACE_ID::internal::ReadTag(ptr, &tag);
     CHK_(ptr);
     switch (tag >> 3) {
+      // int32 totalCount = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 8)) {
+          _Internal::set_has_totalcount(&has_bits);
+          totalcount_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else goto handle_unusual;
+        continue;
       // repeated .api_message.VideoInfo videoList = 2;
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<::PROTOBUF_NAMESPACE_ID::uint8>(tag) == 18)) {
@@ -8846,6 +8868,7 @@ const char* userVideoListResult::_InternalParse(const char* ptr, ::PROTOBUF_NAME
     }  // switch
   }  // while
 success:
+  _has_bits_.Or(has_bits);
   return ptr;
 failure:
   ptr = nullptr;
@@ -8858,6 +8881,12 @@ failure:
   // @@protoc_insertion_point(serialize_to_array_start:api_message.userVideoListResult)
   ::PROTOBUF_NAMESPACE_ID::uint32 cached_has_bits = 0;
   (void) cached_has_bits;
+
+  // int32 totalCount = 1;
+  if (_internal_has_totalcount()) {
+    target = stream->EnsureSpace(target);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::WriteInt32ToArray(1, this->_internal_totalcount(), target);
+  }
 
   // repeated .api_message.VideoInfo videoList = 2;
   for (unsigned int i = 0,
@@ -8888,6 +8917,14 @@ size_t userVideoListResult::ByteSizeLong() const {
   for (const auto& msg : this->videolist_) {
     total_size +=
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // int32 totalCount = 1;
+  cached_has_bits = _has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::Int32Size(
+        this->_internal_totalcount());
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -8922,6 +8959,9 @@ void userVideoListResult::MergeFrom(const userVideoListResult& from) {
   (void) cached_has_bits;
 
   videolist_.MergeFrom(from.videolist_);
+  if (from._internal_has_totalcount()) {
+    _internal_set_totalcount(from._internal_totalcount());
+  }
 }
 
 void userVideoListResult::CopyFrom(const ::PROTOBUF_NAMESPACE_ID::Message& from) {
@@ -8945,7 +8985,9 @@ bool userVideoListResult::IsInitialized() const {
 void userVideoListResult::InternalSwap(userVideoListResult* other) {
   using std::swap;
   _internal_metadata_.Swap<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(&other->_internal_metadata_);
+  swap(_has_bits_[0], other->_has_bits_[0]);
   videolist_.InternalSwap(&other->videolist_);
+  swap(totalcount_, other->totalcount_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata userVideoListResult::GetMetadata() const {
