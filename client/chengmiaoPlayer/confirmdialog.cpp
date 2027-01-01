@@ -1,0 +1,80 @@
+#include "confirmdialog.h"
+#include "chengmiaoplayer.h"
+#include <QFrame>
+#include <QPushButton>
+
+ConfirmDialog::ConfirmDialog(QWidget *parent)
+    : QDialog{parent}
+{
+    setWindowFlag(Qt::FramelessWindowHint);
+    setAttribute(Qt::WA_TranslucentBackground);
+    setFixedSize(1450, 860);
+
+    chengmiaoPlayer* bitplayer = chengmiaoPlayer::getInstance();
+    QPoint pos = bitplayer->mapToGlobal(QPoint(0, 0));
+    move(pos);
+
+    // 遮罩层
+    QWidget* bg = new QWidget(this);
+    bg->setObjectName("bg");
+    bg->setFixedSize(maximumSize());
+    bg->setStyleSheet("#bg{background-color: rgba(0, 0, 0, 0.3);}");
+
+    // 白色窗口区域
+    QFrame* frame = new QFrame(bg);
+    frame->setObjectName("container");
+    frame->setFixedSize(358, 169);
+    frame->move(546, 346);
+    frame->setStyleSheet("#container {"
+                         "background-color: #FFFFFF;"
+                         "border-radius: 10px;}"
+                         "*{font-size: 16px;"
+                         "font-family: 微软雅黑;}");
+
+    // 窗口文本
+    textLabel = new QLabel("确认退出吗?", frame);
+    textLabel->setStyleSheet("QLabel{color: #000000;}");
+    textLabel->move(115, 40);
+
+    // 确定和取消按钮
+    QPushButton* confirmBtn = new QPushButton("确认", frame);
+    QPushButton* cancelBtn = new QPushButton("取消", frame);
+    confirmBtn->setStyleSheet("background-color: #3ECEFF;"
+                              "border-radius: 8px;"
+                              "color: #FFFFFF;");
+    confirmBtn->setFixedSize(100, 38);
+    confirmBtn->move(194, 111);
+    connect(confirmBtn, &QPushButton::clicked, this, [=] {
+        isConfirm = true;
+        confirmBtn->setStyleSheet("background-color: #3ECEFF;"
+                                  "border-radius: 8px;"
+                                  "color: #FFFFFF;");
+        cancelBtn->setStyleSheet("border-radius: 8px;"
+                                 "border: 1px solid #DEDEDE;");
+        close();
+    });
+
+    cancelBtn->setStyleSheet("border-radius: 8px;"
+                             "border: 1px solid #DEDEDE;");
+    cancelBtn->setFixedSize(100, 38);
+    cancelBtn->move(64, 111);
+    connect(cancelBtn, &QPushButton::clicked, this, [=] {
+        isConfirm = false;
+        cancelBtn->setStyleSheet("background-color: #3ECEFF;"
+                                 "border-radius: 8px;"
+                                 "color: #FFFFFF;");
+        confirmBtn->setStyleSheet("border-radius: 8px;"
+                                  "border: 1px solid #DEDEDE;");
+        close();
+    });
+}
+
+bool ConfirmDialog::getConfirm() const
+{
+    return isConfirm;
+}
+
+void ConfirmDialog::setText(const QString &text)
+{
+    textLabel->setText(text);
+}
